@@ -5,13 +5,7 @@
   "expect": {
     "category": "storytelling",
     "task": "design",
-    "intensity": [
-      3,
-      5
-    ],
-    "include": [
-      "disciplines/data-visualization",
-      "motion/scroll-choreography"
-    ]
+    "intensity": [3, 5],
+    "include": ["disciplines/data-visualization", "motion/scroll-choreography"]
   }
 }

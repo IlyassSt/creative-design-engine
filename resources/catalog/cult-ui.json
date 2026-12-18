@@ -17,53 +17,23 @@
   "packages": [],
   "registry": "https://www.cult-ui.com/r/registry.json",
   "mcp": null,
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "tailwindcss",
-    "motion"
-  ],
-  "techniques": [
-    "tactile buttons",
-    "dynamic island",
-    "textures",
-    "animated cards"
-  ],
-  "categories": [
-    "marketing",
-    "saas",
-    "portfolio",
-    "ai-assistant"
-  ],
-  "avoid_categories": [
-    "dashboard"
-  ],
-  "intensity": [
-    2,
-    4
-  ],
+  "frameworks": ["react", "next"],
+  "dependencies": ["tailwindcss", "motion"],
+  "techniques": ["tactile buttons", "dynamic island", "textures", "animated cards"],
+  "categories": ["marketing", "saas", "portfolio", "ai-assistant"],
+  "avoid_categories": ["dashboard"],
+  "intensity": [2, 4],
   "role": "effect-components",
-  "alternatives": [
-    "magic-ui",
-    "motion-primitives"
-  ],
+  "alternatives": ["magic-ui", "motion-primitives"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Verify per component."
   },
-  "verified_facts": [
-    "Registry listed 307 items on 2026-12-18."
-  ],
-  "recommendations": [
-    "Useful when a product identity is tactile and playful; restyle to avoid recognizable defaults."
-  ],
+  "verified_facts": ["Registry listed 307 items on 2026-12-18."],
+  "recommendations": ["Useful when a product identity is tactile and playful; restyle to avoid recognizable defaults."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.cult-ui.com/r/registry.json"
-    ],
+    "sources": ["https://www.cult-ui.com/r/registry.json"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

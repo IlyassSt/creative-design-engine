@@ -14,49 +14,25 @@
     "restrictions": "Libraries are MIT; on-device ML models require Pro/Business for commercial use; Studio is paid."
   },
   "distribution": "npm",
-  "packages": [
-    "border-beam",
-    "thinking-orbs"
-  ],
+  "packages": ["border-beam", "thinking-orbs"],
   "registry": null,
   "mcp": null,
-  "frameworks": [
-    "react"
-  ],
+  "frameworks": ["react"],
   "dependencies": [],
-  "techniques": [
-    "ai thinking indicators",
-    "border effects"
-  ],
-  "categories": [
-    "ai-assistant",
-    "saas",
-    "marketing"
-  ],
-  "intensity": [
-    2,
-    4
-  ],
+  "techniques": ["ai thinking indicators", "border effects"],
+  "categories": ["ai-assistant", "saas", "marketing"],
+  "intensity": [2, 4],
   "role": "discovery",
-  "alternatives": [
-    "twenty-first-dev"
-  ],
+  "alternatives": ["twenty-first-dev"],
   "accessibility": {
     "reduced_motion": "unknown",
     "notes": "Not verified."
   },
-  "verified_facts": [
-    "border-beam and thinking-orbs are MIT packages on npm."
-  ],
-  "recommendations": [
-    "Relevant for AI-assistant state visuals (thinking, listening); verify reduced-motion handling."
-  ],
+  "verified_facts": ["border-beam and thinking-orbs are MIT packages on npm."],
+  "recommendations": ["Relevant for AI-assistant state visuals (thinking, listening); verify reduced-motion handling."],
   "provenance": {
     "retrieval_method": "html",
-    "sources": [
-      "https://libraries.dev",
-      "https://www.npmjs.com/package/thinking-orbs"
-    ],
+    "sources": ["https://libraries.dev", "https://www.npmjs.com/package/thinking-orbs"],
     "verified": "2026-12-18",
     "confidence": "medium",
     "status": "partial",

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { planInstall, applyInstall, uninstall } from '../../lib/install.mjs';
 
 /** Snapshot every file (path → content) under a directory. */
@@ -45,8 +46,19 @@ test('init: dry run writes nothing; install is idempotent; uninstall restores ex
   assert.match(fs.readFileSync(path.join(dir, 'CREATIVE.md'), 'utf8'), /Mobile application/);
   assert.equal(fs.readFileSync(path.join(dir, '.cursor/rules/team.mdc'), 'utf8'), before['.cursor/rules/team.mdc']);
 
+  // The installed copy is self-sufficient: its own CLI routes, validates and diagnoses.
+  const installed = path.join(dir, '.claude/skills/creative-design-engine/bin/creative.mjs');
+  for (const args of [['route', 'conference schedule app'], ['validate', '--quiet'], ['doctor']]) {
+    const run = spawnSync(process.execPath, [installed, ...args], { cwd: dir, encoding: 'utf8' });
+    assert.equal(run.status, 0, `${args[0]}: ${run.stdout}${run.stderr}`);
+  }
+
   const second = planInstall({ target: dir, agents });
-  assert.deepEqual(second.actions.filter((a) => a.status !== 'unchanged').map((a) => a.path), [], 'second run must be a no-op');
+  assert.deepEqual(
+    second.actions.filter((a) => a.status !== 'unchanged').map((a) => a.path),
+    [],
+    'second run must be a no-op',
+  );
 
   uninstall({ target: dir });
   assert.deepEqual(snapshot(dir), before);
@@ -76,7 +88,11 @@ test('global install targets home skill folders', () => {
   process.env.CREATIVE_HOME = home;
   try {
     const plan = planInstall({ global: true, agents: ['claude', 'agents'] });
-    assert.deepEqual(plan.actions.map((a) => path.relative(home, a.abs).split(path.sep).join('/')).sort(), ['.agents/skills/creative-design-engine', '.claude/skills/creative-design-engine', '.gemini/config/skills/creative-design-engine']);
+    assert.deepEqual(plan.actions.map((a) => path.relative(home, a.abs).split(path.sep).join('/')).sort(), [
+      '.agents/skills/creative-design-engine',
+      '.claude/skills/creative-design-engine',
+      '.gemini/config/skills/creative-design-engine',
+    ]);
     applyInstall(plan);
     assert.ok(planInstall({ global: true, agents: ['claude', 'agents'] }).actions.every((a) => a.status === 'unchanged'));
   } finally {

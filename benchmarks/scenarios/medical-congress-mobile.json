@@ -3,29 +3,11 @@
   "brief": "A mobile app for a 3-day medical congress: attendees need the session schedule, room maps, speaker bios and live session alerts. Many users are senior clinicians.",
   "holdout": false,
   "expect": {
-    "category_any": [
-      "event-platform",
-      "mobile-app"
-    ],
+    "category_any": ["event-platform", "mobile-app"],
     "task": "design",
-    "intensity": [
-      1,
-      2
-    ],
-    "include": [
-      "disciplines/platform-conventions",
-      "disciplines/accessibility",
-      "motion/interface-motion"
-    ],
-    "exclude": [
-      "styles/lens-distortion",
-      "styles/iridescent-3d",
-      "motion/deterministic-rendering",
-      "techniques/three-d-scenes"
-    ],
-    "resources_exclude": [
-      "threejs",
-      "lenis"
-    ]
+    "intensity": [1, 2],
+    "include": ["disciplines/platform-conventions", "disciplines/accessibility", "motion/interface-motion"],
+    "exclude": ["styles/lens-distortion", "styles/iridescent-3d", "motion/deterministic-rendering", "techniques/three-d-scenes"],
+    "resources_exclude": ["threejs", "lenis"]
   }
 }

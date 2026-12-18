@@ -17,52 +17,23 @@
   "packages": [],
   "registry": "https://motion-primitives.com/c/registry.json",
   "mcp": null,
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "tailwindcss",
-    "motion"
-  ],
-  "techniques": [
-    "morphing dialog",
-    "text effects",
-    "shared layout transitions"
-  ],
-  "categories": [
-    "saas",
-    "marketing",
-    "portfolio",
-    "ai-assistant"
-  ],
-  "avoid_categories": [
-    "dashboard"
-  ],
-  "intensity": [
-    1,
-    4
-  ],
+  "frameworks": ["react", "next"],
+  "dependencies": ["tailwindcss", "motion"],
+  "techniques": ["morphing dialog", "text effects", "shared layout transitions"],
+  "categories": ["saas", "marketing", "portfolio", "ai-assistant"],
+  "avoid_categories": ["dashboard"],
+  "intensity": [1, 4],
   "role": "effect-components",
-  "alternatives": [
-    "animate-ui",
-    "magic-ui"
-  ],
+  "alternatives": ["animate-ui", "magic-ui"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Motion supports MotionConfig reducedMotion=\"user\"; wrap the app with it."
   },
-  "verified_facts": [
-    "Registry path uses /c/ instead of /r/: https://motion-primitives.com/c/registry.json listed 33 items on 2026-12-18."
-  ],
-  "recommendations": [
-    "Good reference for restrained, physically plausible UI motion."
-  ],
+  "verified_facts": ["Registry path uses /c/ instead of /r/: https://motion-primitives.com/c/registry.json listed 33 items on 2026-12-18."],
+  "recommendations": ["Good reference for restrained, physically plausible UI motion."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://motion-primitives.com/c/registry.json"
-    ],
+    "sources": ["https://motion-primitives.com/c/registry.json"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

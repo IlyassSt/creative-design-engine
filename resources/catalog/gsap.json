@@ -15,54 +15,16 @@
     "restrictions": "Webflow \"Standard No Charge\" license, not OSI open source. Free including all plugins; prohibited in no-code visual animation builders that compete with Webflow."
   },
   "distribution": "npm",
-  "packages": [
-    "gsap",
-    "@gsap/react"
-  ],
-  "frameworks": [
-    "vanilla",
-    "react",
-    "next",
-    "vue",
-    "svelte",
-    "astro",
-    "angular"
-  ],
+  "packages": ["gsap", "@gsap/react"],
+  "frameworks": ["vanilla", "react", "next", "vue", "svelte", "astro", "angular"],
   "dependencies": [],
-  "techniques": [
-    "timeline",
-    "scroll choreography",
-    "scrolltrigger",
-    "split text",
-    "kinetic typography",
-    "svg morph",
-    "flip transitions"
-  ],
-  "categories": [
-    "marketing",
-    "portfolio",
-    "ecommerce",
-    "storytelling",
-    "motion-graphics",
-    "immersive-3d",
-    "event-platform"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "desktop-app"
-  ],
-  "intensity": [
-    2,
-    5
-  ],
+  "techniques": ["timeline", "scroll choreography", "scrolltrigger", "split text", "kinetic typography", "svg morph", "flip transitions"],
+  "categories": ["marketing", "portfolio", "ecommerce", "storytelling", "motion-graphics", "immersive-3d", "event-platform"],
+  "avoid_categories": ["dashboard", "desktop-app"],
+  "intensity": [2, 5],
   "role": "animation-engine",
-  "conflicts_with": [
-    "animejs"
-  ],
-  "alternatives": [
-    "motion",
-    "animejs"
-  ],
+  "conflicts_with": ["animejs"],
+  "alternatives": ["motion", "animejs"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Use gsap.matchMedia() with (prefers-reduced-motion: reduce) to provide a static path."
@@ -81,11 +43,7 @@
   ],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.npmjs.com/package/gsap",
-      "https://gsap.com/pricing",
-      "https://gsap.com/standard-license"
-    ],
+    "sources": ["https://www.npmjs.com/package/gsap", "https://gsap.com/pricing", "https://gsap.com/standard-license"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

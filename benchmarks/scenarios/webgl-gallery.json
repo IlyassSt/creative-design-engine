@@ -5,15 +5,8 @@
   "expect": {
     "category": "immersive-3d",
     "task": "design",
-    "intensity": [
-      4,
-      5
-    ],
-    "include": [
-      "techniques/three-d-scenes"
-    ],
-    "resources_include": [
-      "threejs"
-    ]
+    "intensity": [4, 5],
+    "include": ["techniques/three-d-scenes"],
+    "resources_include": ["threejs"]
   }
 }

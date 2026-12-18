@@ -14,26 +14,12 @@
     "restrictions": "Apache-2.0; a paid Pro tier may exist (not verified)."
   },
   "distribution": "mixed",
-  "packages": [
-    "impeccable"
-  ],
-  "frameworks": [
-    "any"
-  ],
+  "packages": ["impeccable"],
+  "frameworks": ["any"],
   "dependencies": [],
-  "techniques": [
-    "design critique",
-    "anti-pattern detection",
-    "polish",
-    "typography"
-  ],
-  "categories": [
-    "all"
-  ],
-  "intensity": [
-    0,
-    5
-  ],
+  "techniques": ["design critique", "anti-pattern detection", "polish", "typography"],
+  "categories": ["all"],
+  "intensity": [0, 5],
   "role": "guidance",
   "accessibility": {
     "reduced_motion": "not-applicable",
@@ -42,19 +28,11 @@
   "integration": {
     "example": "npx impeccable detect --json"
   },
-  "verified_facts": [
-    "Apache-2.0 repository with 24 commands and a detector of 63 deterministic rules (JSON/SARIF output).",
-    "Uses PRODUCT.md and DESIGN.md context files."
-  ],
-  "recommendations": [
-    "Complementary, not competing: run its detector in CI next to `creative audit`, and keep CREATIVE.md compatible with an existing DESIGN.md."
-  ],
+  "verified_facts": ["Apache-2.0 repository with 24 commands and a detector of 63 deterministic rules (JSON/SARIF output).", "Uses PRODUCT.md and DESIGN.md context files."],
+  "recommendations": ["Complementary, not competing: run its detector in CI next to `creative audit`, and keep CREATIVE.md compatible with an existing DESIGN.md."],
   "provenance": {
     "retrieval_method": "github",
-    "sources": [
-      "https://github.com/pbakaus/impeccable",
-      "https://impeccable.style"
-    ],
+    "sources": ["https://github.com/pbakaus/impeccable", "https://impeccable.style"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

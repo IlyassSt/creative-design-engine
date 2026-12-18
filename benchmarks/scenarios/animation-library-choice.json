@@ -5,10 +5,6 @@
   "expect": {
     "task": "discover-resources",
     "category": "marketing",
-    "resources_any": [
-      "gsap",
-      "motion",
-      "css-scroll-driven-animations"
-    ]
+    "resources_any": ["gsap", "motion", "css-scroll-driven-animations"]
   }
 }

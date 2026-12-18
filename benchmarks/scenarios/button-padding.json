@@ -6,14 +6,7 @@
     "task": "quick",
     "size": "micro",
     "include": [],
-    "exclude": [
-      "styles/*",
-      "workflows/explore-directions",
-      "methodologies/art-direction"
-    ],
-    "prompt_tokens": [
-      0,
-      250
-    ]
+    "exclude": ["styles/*", "workflows/explore-directions", "methodologies/art-direction"],
+    "prompt_tokens": [0, 250]
   }
 }

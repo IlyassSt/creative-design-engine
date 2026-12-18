@@ -14,49 +14,17 @@
     "restrictions": "Free components are MIT; a separate paid Pro templates offering has its own terms."
   },
   "distribution": "registry",
-  "packages": [
-    "@magicuidesign/mcp"
-  ],
+  "packages": ["@magicuidesign/mcp"],
   "registry": "https://magicui.design/r/registry.json",
   "mcp": "@magicuidesign/mcp",
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "tailwindcss",
-    "motion"
-  ],
-  "techniques": [
-    "animated backgrounds",
-    "text effects",
-    "marquee",
-    "number ticker",
-    "shimmer"
-  ],
-  "categories": [
-    "marketing",
-    "saas",
-    "ecommerce",
-    "portfolio",
-    "event-platform"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "desktop-app"
-  ],
-  "intensity": [
-    2,
-    4
-  ],
+  "frameworks": ["react", "next"],
+  "dependencies": ["tailwindcss", "motion"],
+  "techniques": ["animated backgrounds", "text effects", "marquee", "number ticker", "shimmer"],
+  "categories": ["marketing", "saas", "ecommerce", "portfolio", "event-platform"],
+  "avoid_categories": ["dashboard", "desktop-app"],
+  "intensity": [2, 4],
   "role": "effect-components",
-  "alternatives": [
-    "aceternity-ui",
-    "react-bits",
-    "animate-ui",
-    "motion-primitives",
-    "cult-ui"
-  ],
+  "alternatives": ["aceternity-ui", "react-bits", "animate-ui", "motion-primitives", "cult-ui"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Check each component for prefers-reduced-motion handling before shipping; add it where missing."
@@ -74,10 +42,7 @@
   ],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://magicui.design/r/registry.json",
-      "https://www.npmjs.com/package/@magicuidesign/mcp"
-    ],
+    "sources": ["https://magicui.design/r/registry.json", "https://www.npmjs.com/package/@magicuidesign/mcp"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

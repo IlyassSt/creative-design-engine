@@ -5,13 +5,7 @@
   "expect": {
     "category": "ecommerce",
     "task": "design",
-    "intensity": [
-      3,
-      5
-    ],
-    "include": [
-      "motion/scroll-choreography",
-      "disciplines/composition-hierarchy"
-    ]
+    "intensity": [3, 5],
+    "include": ["motion/scroll-choreography", "disciplines/composition-hierarchy"]
   }
 }

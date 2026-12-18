@@ -17,48 +17,23 @@
   "packages": [],
   "registry": "https://www.affectui.com/r/registry.json",
   "mcp": null,
-  "frameworks": [
-    "react",
-    "next"
-  ],
+  "frameworks": ["react", "next"],
   "dependencies": [],
-  "techniques": [
-    "self-contained animations",
-    "micro-interactions",
-    "text effects"
-  ],
-  "categories": [
-    "marketing",
-    "saas",
-    "portfolio"
-  ],
-  "avoid_categories": [
-    "dashboard"
-  ],
-  "intensity": [
-    2,
-    4
-  ],
+  "techniques": ["self-contained animations", "micro-interactions", "text effects"],
+  "categories": ["marketing", "saas", "portfolio"],
+  "avoid_categories": ["dashboard"],
+  "intensity": [2, 4],
   "role": "effect-components",
-  "alternatives": [
-    "magic-ui",
-    "animate-ui"
-  ],
+  "alternatives": ["magic-ui", "animate-ui"],
   "accessibility": {
     "reduced_motion": "unknown",
     "notes": "Not verified."
   },
-  "verified_facts": [
-    "Registry listed 128 entries on 2026-12-18; components have no external dependencies."
-  ],
-  "recommendations": [
-    "Consider when you want an effect without adding Tailwind or Motion to the project."
-  ],
+  "verified_facts": ["Registry listed 128 entries on 2026-12-18; components have no external dependencies."],
+  "recommendations": ["Consider when you want an effect without adding Tailwind or Motion to the project."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.affectui.com/r/registry.json"
-    ],
+    "sources": ["https://www.affectui.com/r/registry.json"],
     "verified": "2026-12-18",
     "confidence": "medium",
     "status": "partial",

@@ -4,8 +4,6 @@
   "holdout": false,
   "expect": {
     "task": "recreate",
-    "include": [
-      "methodologies/visual-specification-engineering"
-    ]
+    "include": ["methodologies/visual-specification-engineering"]
   }
 }

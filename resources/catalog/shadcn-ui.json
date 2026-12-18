@@ -14,45 +14,16 @@
     "restrictions": "None beyond MIT. Components become your source code."
   },
   "distribution": "registry",
-  "packages": [
-    "shadcn"
-  ],
+  "packages": ["shadcn"],
   "registry": "https://ui.shadcn.com/r/index.json",
   "mcp": "npx shadcn@latest mcp init --client claude|cursor|vscode|opencode",
-  "frameworks": [
-    "react",
-    "next",
-    "astro"
-  ],
-  "dependencies": [
-    "tailwindcss",
-    "radix-ui | base-ui | react-aria",
-    "class-variance-authority"
-  ],
-  "techniques": [
-    "accessible primitives",
-    "design tokens",
-    "oklch theming",
-    "component registry"
-  ],
-  "categories": [
-    "saas",
-    "dashboard",
-    "marketing",
-    "corporate",
-    "ecommerce",
-    "ai-assistant",
-    "event-platform",
-    "desktop-app"
-  ],
-  "intensity": [
-    0,
-    3
-  ],
+  "frameworks": ["react", "next", "astro"],
+  "dependencies": ["tailwindcss", "radix-ui | base-ui | react-aria", "class-variance-authority"],
+  "techniques": ["accessible primitives", "design tokens", "oklch theming", "component registry"],
+  "categories": ["saas", "dashboard", "marketing", "corporate", "ecommerce", "ai-assistant", "event-platform", "desktop-app"],
+  "intensity": [0, 3],
   "role": "component-primitives",
-  "alternatives": [
-    "radix-ui"
-  ],
+  "alternatives": ["radix-ui"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Inherits keyboard and ARIA behavior from Radix, Base UI or React Aria primitives; custom styling can still break focus visibility."
@@ -72,11 +43,7 @@
   ],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://ui.shadcn.com/r/index.json",
-      "https://ui.shadcn.com/docs/mcp",
-      "https://github.com/shadcn-ui/ui"
-    ],
+    "sources": ["https://ui.shadcn.com/r/index.json", "https://ui.shadcn.com/docs/mcp", "https://github.com/shadcn-ui/ui"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

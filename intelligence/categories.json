@@ -3,23 +3,10 @@
   "version": 1,
   "motion_profiles": {
     "$comment": "Motion modules that carry each motion profile. Modules listed here get a routing bonus for categories with that profile.",
-    "functional": [
-      "motion/interface-motion"
-    ],
-    "expressive": [
-      "motion/interface-motion",
-      "motion/scroll-choreography"
-    ],
-    "cinematic": [
-      "motion/scroll-choreography",
-      "motion/camera-language",
-      "motion/kinetic-typography"
-    ],
-    "production": [
-      "motion/deterministic-rendering",
-      "motion/audiovisual-sync",
-      "motion/kinetic-typography"
-    ]
+    "functional": ["motion/interface-motion"],
+    "expressive": ["motion/interface-motion", "motion/scroll-choreography"],
+    "cinematic": ["motion/scroll-choreography", "motion/camera-language", "motion/kinetic-typography"],
+    "production": ["motion/deterministic-rendering", "motion/audiovisual-sync", "motion/kinetic-typography"]
   },
   "categories": [
     {
@@ -32,13 +19,7 @@
         "max": 5
       },
       "motion_profile": "expressive",
-      "priorities": [
-        "clear proposition above the fold",
-        "distinctive art direction",
-        "conversion path",
-        "loading performance",
-        "scannable narrative"
-      ],
+      "priorities": ["clear proposition above the fold", "distinctive art direction", "conversion path", "loading performance", "scannable narrative"],
       "disciplines": [
         "disciplines/typography",
         "disciplines/composition-hierarchy",
@@ -48,20 +29,7 @@
         "disciplines/accessibility"
       ],
       "signals": {
-        "keywords": [
-          "landing page",
-          "landing",
-          "marketing",
-          "campaign",
-          "launch",
-          "homepage",
-          "hero",
-          "waitlist",
-          "pricing page",
-          "conversion",
-          "signup page",
-          "startup site"
-        ],
+        "keywords": ["landing page", "landing", "marketing", "campaign", "launch", "homepage", "hero", "waitlist", "pricing page", "conversion", "signup page", "startup site"],
         "dependencies": [],
         "files": []
       },
@@ -82,13 +50,7 @@
         "max": 3
       },
       "motion_profile": "functional",
-      "priorities": [
-        "credibility",
-        "information architecture",
-        "findability",
-        "consistent brand expression",
-        "accessibility compliance"
-      ],
+      "priorities": ["credibility", "information architecture", "findability", "consistent brand expression", "accessibility compliance"],
       "disciplines": [
         "disciplines/information-architecture",
         "disciplines/typography",
@@ -133,13 +95,7 @@
         "max": 5
       },
       "motion_profile": "cinematic",
-      "priorities": [
-        "signature identity",
-        "work presentation",
-        "art-directed composition",
-        "memorable transitions",
-        "fast access to case studies"
-      ],
+      "priorities": ["signature identity", "work presentation", "art-directed composition", "memorable transitions", "fast access to case studies"],
       "disciplines": [
         "disciplines/typography",
         "disciplines/composition-hierarchy",
@@ -182,13 +138,7 @@
         "max": 5
       },
       "motion_profile": "expressive",
-      "priorities": [
-        "product clarity",
-        "material and detail presentation",
-        "trust signals",
-        "purchase path speed",
-        "mobile performance"
-      ],
+      "priorities": ["product clarity", "material and detail presentation", "trust signals", "purchase path speed", "mobile performance"],
       "disciplines": [
         "disciplines/composition-hierarchy",
         "disciplines/typography",
@@ -213,16 +163,7 @@
           "luxury goods",
           "dtc"
         ],
-        "dependencies": [
-          "@shopify/hydrogen",
-          "@shopify/polaris",
-          "@medusajs/medusa",
-          "@medusajs/js-sdk",
-          "@commercelayer/sdk",
-          "snipcart",
-          "@stripe/stripe-js",
-          "@saleor/sdk"
-        ],
+        "dependencies": ["@shopify/hydrogen", "@shopify/polaris", "@medusajs/medusa", "@medusajs/js-sdk", "@commercelayer/sdk", "snipcart", "@stripe/stripe-js", "@saleor/sdk"],
         "files": []
       },
       "acceptance": [
@@ -242,13 +183,7 @@
         "max": 2
       },
       "motion_profile": "functional",
-      "priorities": [
-        "task efficiency",
-        "consistency",
-        "learnability",
-        "state clarity",
-        "keyboard support"
-      ],
+      "priorities": ["task efficiency", "consistency", "learnability", "state clarity", "keyboard support"],
       "disciplines": [
         "disciplines/interaction-design",
         "disciplines/design-tokens",
@@ -301,13 +236,7 @@
         "max": 2
       },
       "motion_profile": "functional",
-      "priorities": [
-        "information density",
-        "semantic status color",
-        "scan paths",
-        "predictable interaction",
-        "data integrity"
-      ],
+      "priorities": ["information density", "semantic status color", "scan paths", "predictable interaction", "data integrity"],
       "disciplines": [
         "disciplines/data-visualization",
         "disciplines/information-architecture",
@@ -368,13 +297,7 @@
         "max": 3
       },
       "motion_profile": "functional",
-      "priorities": [
-        "platform conventions",
-        "thumb reach",
-        "readable type at small sizes",
-        "touch target size",
-        "offline and slow states"
-      ],
+      "priorities": ["platform conventions", "thumb reach", "readable type at small sizes", "touch target size", "offline and slow states"],
       "disciplines": [
         "disciplines/platform-conventions",
         "disciplines/interaction-design",
@@ -398,24 +321,8 @@
           "app screen",
           "mobile application"
         ],
-        "dependencies": [
-          "react-native",
-          "expo",
-          "expo-router",
-          "@react-navigation/native",
-          "react-native-reanimated",
-          "nativewind",
-          "@ionic/react",
-          "@capacitor/core"
-        ],
-        "files": [
-          "pubspec.yaml",
-          "app.json",
-          "Podfile",
-          "ios/",
-          "android/",
-          "Package.swift"
-        ]
+        "dependencies": ["react-native", "expo", "expo-router", "@react-navigation/native", "react-native-reanimated", "nativewind", "@ionic/react", "@capacitor/core"],
+        "files": ["pubspec.yaml", "app.json", "Podfile", "ios/", "android/", "Package.swift"]
       },
       "acceptance": [
         "Touch targets are at least 44x44pt (iOS) or 48x48dp (Android).",
@@ -434,13 +341,7 @@
         "max": 2
       },
       "motion_profile": "functional",
-      "priorities": [
-        "keyboard shortcuts",
-        "density control",
-        "window and panel layout",
-        "native conventions",
-        "focus management"
-      ],
+      "priorities": ["keyboard shortcuts", "density control", "window and panel layout", "native conventions", "focus management"],
       "disciplines": [
         "disciplines/platform-conventions",
         "disciplines/interaction-design",
@@ -450,33 +351,9 @@
         "disciplines/accessibility"
       ],
       "signals": {
-        "keywords": [
-          "desktop app",
-          "electron",
-          "tauri",
-          "macos app",
-          "windows app",
-          "editor",
-          "ide",
-          "native desktop",
-          "menu bar app",
-          "productivity tool"
-        ],
-        "dependencies": [
-          "electron",
-          "@tauri-apps/api",
-          "@tauri-apps/cli",
-          "electron-builder",
-          "@electron-forge/cli",
-          "@neutralinojs/lib",
-          "wails"
-        ],
-        "files": [
-          "tauri.conf.json",
-          "src-tauri/",
-          "electron-builder.yml",
-          "forge.config.js"
-        ]
+        "keywords": ["desktop app", "electron", "tauri", "macos app", "windows app", "editor", "ide", "native desktop", "menu bar app", "productivity tool"],
+        "dependencies": ["electron", "@tauri-apps/api", "@tauri-apps/cli", "electron-builder", "@electron-forge/cli", "@neutralinojs/lib", "wails"],
+        "files": ["tauri.conf.json", "src-tauri/", "electron-builder.yml", "forge.config.js"]
       },
       "acceptance": [
         "Every frequent command has a keyboard shortcut and appears in a menu or command palette.",
@@ -495,13 +372,7 @@
         "max": 4
       },
       "motion_profile": "expressive",
-      "priorities": [
-        "legible system state",
-        "streaming content readability",
-        "trust and attribution",
-        "interruptibility",
-        "input ergonomics"
-      ],
+      "priorities": ["legible system state", "streaming content readability", "trust and attribution", "interruptibility", "input ergonomics"],
       "disciplines": [
         "disciplines/interaction-design",
         "disciplines/typography",
@@ -528,17 +399,7 @@
           "customer support",
           "support bot"
         ],
-        "dependencies": [
-          "ai",
-          "@ai-sdk/react",
-          "@anthropic-ai/sdk",
-          "openai",
-          "langchain",
-          "@langchain/core",
-          "@livekit/components-react",
-          "assistant-ui",
-          "@assistant-ui/react"
-        ],
+        "dependencies": ["ai", "@ai-sdk/react", "@anthropic-ai/sdk", "openai", "langchain", "@langchain/core", "@livekit/components-react", "assistant-ui", "@assistant-ui/react"],
         "files": []
       },
       "acceptance": [
@@ -558,13 +419,7 @@
         "max": 4
       },
       "motion_profile": "functional",
-      "priorities": [
-        "schedule legibility",
-        "wayfinding",
-        "time and location clarity",
-        "registration path",
-        "on-site mobile use"
-      ],
+      "priorities": ["schedule legibility", "wayfinding", "time and location clarity", "registration path", "on-site mobile use"],
       "disciplines": [
         "disciplines/information-architecture",
         "disciplines/typography",
@@ -574,21 +429,7 @@
         "disciplines/grid-systems"
       ],
       "signals": {
-        "keywords": [
-          "congress",
-          "conference",
-          "event",
-          "summit",
-          "festival",
-          "agenda",
-          "schedule",
-          "speakers",
-          "sessions",
-          "venue",
-          "symposium",
-          "meetup",
-          "tickets"
-        ],
+        "keywords": ["congress", "conference", "event", "summit", "festival", "agenda", "schedule", "speakers", "sessions", "venue", "symposium", "meetup", "tickets"],
         "dependencies": [],
         "files": []
       },
@@ -609,13 +450,7 @@
         "max": 5
       },
       "motion_profile": "cinematic",
-      "priorities": [
-        "narrative pacing",
-        "reading comfort",
-        "scroll choreography",
-        "editorial typography",
-        "meaningful transitions"
-      ],
+      "priorities": ["narrative pacing", "reading comfort", "scroll choreography", "editorial typography", "meaningful transitions"],
       "disciplines": [
         "disciplines/typography",
         "disciplines/composition-hierarchy",
@@ -639,10 +474,7 @@
           "magazine",
           "journalism"
         ],
-        "dependencies": [
-          "scrollama",
-          "@scrollama/scrollama"
-        ],
+        "dependencies": ["scrollama", "@scrollama/scrollama"],
         "files": []
       },
       "acceptance": [
@@ -662,19 +494,8 @@
         "max": 5
       },
       "motion_profile": "production",
-      "priorities": [
-        "concept and constraint",
-        "choreography and timing",
-        "frame-level quality",
-        "audio synchronization",
-        "deterministic rendering"
-      ],
-      "disciplines": [
-        "disciplines/composition-hierarchy",
-        "disciplines/typography",
-        "disciplines/color",
-        "disciplines/grid-systems"
-      ],
+      "priorities": ["concept and constraint", "choreography and timing", "frame-level quality", "audio synchronization", "deterministic rendering"],
+      "disciplines": ["disciplines/composition-hierarchy", "disciplines/typography", "disciplines/color", "disciplines/grid-systems"],
       "signals": {
         "keywords": [
           "showreel",
@@ -692,17 +513,8 @@
           "frames",
           "storyboard"
         ],
-        "dependencies": [
-          "remotion",
-          "@remotion/cli",
-          "@motion-canvas/core",
-          "theatre",
-          "@theatre/core",
-          "fluent-ffmpeg"
-        ],
-        "files": [
-          "remotion.config.ts"
-        ]
+        "dependencies": ["remotion", "@remotion/cli", "@motion-canvas/core", "theatre", "@theatre/core", "fluent-ffmpeg"],
+        "files": ["remotion.config.ts"]
       },
       "acceptance": [
         "Rendering is deterministic: the same time t always produces the same frame.",
@@ -721,35 +533,10 @@
         "max": 5
       },
       "motion_profile": "cinematic",
-      "priorities": [
-        "spatial concept",
-        "materials and lighting",
-        "frame budget",
-        "progressive loading",
-        "fallbacks for low-end and reduced motion"
-      ],
-      "disciplines": [
-        "disciplines/composition-hierarchy",
-        "disciplines/color",
-        "disciplines/interaction-design",
-        "disciplines/accessibility"
-      ],
+      "priorities": ["spatial concept", "materials and lighting", "frame budget", "progressive loading", "fallbacks for low-end and reduced motion"],
+      "disciplines": ["disciplines/composition-hierarchy", "disciplines/color", "disciplines/interaction-design", "disciplines/accessibility"],
       "signals": {
-        "keywords": [
-          "3d",
-          "webgl",
-          "webgpu",
-          "three.js",
-          "threejs",
-          "immersive",
-          "shader",
-          "spatial",
-          "virtual gallery",
-          "experimental",
-          "metaverse",
-          "particles",
-          "r3f"
-        ],
+        "keywords": ["3d", "webgl", "webgpu", "three.js", "threejs", "immersive", "shader", "spatial", "virtual gallery", "experimental", "metaverse", "particles", "r3f"],
         "dependencies": [
           "three",
           "@react-three/fiber",

@@ -1,0 +1,9 @@
+node_modules/
+research/notes/
+research/staging/
+knowledge-index.json
+package-lock.json
+test-results/
+playwright-report/
+render-output/
+.creative-cache/

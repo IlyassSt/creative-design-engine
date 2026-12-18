@@ -15,24 +15,11 @@
   },
   "distribution": "binary",
   "packages": [],
-  "frameworks": [
-    "any"
-  ],
+  "frameworks": ["any"],
   "dependencies": [],
-  "techniques": [
-    "video encoding",
-    "gif encoding",
-    "audio muxing",
-    "contact sheets",
-    "seamless loops"
-  ],
-  "categories": [
-    "motion-graphics"
-  ],
-  "intensity": [
-    0,
-    5
-  ],
+  "techniques": ["video encoding", "gif encoding", "audio muxing", "contact sheets", "seamless loops"],
+  "categories": ["motion-graphics"],
+  "intensity": [0, 5],
   "role": "encoding",
   "accessibility": {
     "reduced_motion": "not-applicable",
@@ -41,17 +28,11 @@
   "integration": {
     "example": "ffmpeg -framerate 60 -i frames/%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 out.mp4"
   },
-  "verified_facts": [
-    "FFmpeg is LGPL-2.1-or-later, becoming GPL when built with optional GPL parts."
-  ],
-  "recommendations": [
-    "Use yuv420p for compatibility and a palettegen/paletteuse pass for GIFs."
-  ],
+  "verified_facts": ["FFmpeg is LGPL-2.1-or-later, becoming GPL when built with optional GPL parts."],
+  "recommendations": ["Use yuv420p for compatibility and a palettegen/paletteuse pass for GIFs."],
   "provenance": {
     "retrieval_method": "documentation",
-    "sources": [
-      "https://ffmpeg.org/legal.html"
-    ],
+    "sources": ["https://ffmpeg.org/legal.html"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

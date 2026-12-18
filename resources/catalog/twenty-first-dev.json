@@ -14,36 +14,16 @@
     "restrictions": "Each community component carries its author's terms; MCP generation features need an account/API key with paid tiers."
   },
   "distribution": "hosted-service",
-  "packages": [
-    "@21st-dev/cli"
-  ],
+  "packages": ["@21st-dev/cli"],
   "registry": null,
   "mcp": "https://21st.dev/api/mcp",
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "tailwindcss"
-  ],
-  "techniques": [
-    "component discovery",
-    "ai component generation"
-  ],
-  "categories": [
-    "marketing",
-    "saas",
-    "portfolio",
-    "ecommerce"
-  ],
-  "intensity": [
-    1,
-    4
-  ],
+  "frameworks": ["react", "next"],
+  "dependencies": ["tailwindcss"],
+  "techniques": ["component discovery", "ai component generation"],
+  "categories": ["marketing", "saas", "portfolio", "ecommerce"],
+  "intensity": [1, 4],
   "role": "discovery",
-  "alternatives": [
-    "libraries-dev"
-  ],
+  "alternatives": ["libraries-dev"],
   "accessibility": {
     "reduced_motion": "unknown",
     "notes": "Community components vary widely; audit each."
@@ -55,15 +35,10 @@
     "The former Magic MCP was replaced by the 21st MCP at https://21st.dev/api/mcp (OAuth or x-api-key); old Magic API keys were reset.",
     "No public /r/registry.json (404)."
   ],
-  "recommendations": [
-    "Use for browsing ideas; check each component's license and accessibility individually before adopting it."
-  ],
+  "recommendations": ["Use for browsing ideas; check each component's license and accessibility individually before adopting it."],
   "provenance": {
     "retrieval_method": "html",
-    "sources": [
-      "https://21st.dev",
-      "https://github.com/21st-dev/magic-mcp"
-    ],
+    "sources": ["https://21st.dev", "https://github.com/21st-dev/magic-mcp"],
     "verified": "2026-12-18",
     "confidence": "medium",
     "status": "partial"

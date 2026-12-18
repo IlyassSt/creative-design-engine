@@ -5,7 +5,8 @@
   "verified": "2026-12-18",
   "sources": [
     "https://agentskills.io/specification",
-    "https://learn.chatgpt.com/docs/build-skills", "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    "https://learn.chatgpt.com/docs/build-skills",
+    "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
     "https://opencode.ai/docs/skills/",
     "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills",
     "https://geminicli.com/docs/cli/skills/"

@@ -15,30 +15,12 @@
   },
   "distribution": "mixed",
   "packages": [],
-  "frameworks": [
-    "react",
-    "vanilla"
-  ],
+  "frameworks": ["react", "vanilla"],
   "dependencies": [],
-  "techniques": [
-    "cinematic landing pages",
-    "video backgrounds",
-    "scroll storytelling",
-    "screenshot review"
-  ],
-  "categories": [
-    "marketing",
-    "portfolio",
-    "ecommerce"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "techniques": ["cinematic landing pages", "video backgrounds", "scroll storytelling", "screenshot review"],
+  "categories": ["marketing", "portfolio", "ecommerce"],
+  "avoid_categories": ["dashboard", "saas"],
+  "intensity": [3, 5],
   "role": "guidance",
   "accessibility": {
     "reduced_motion": "unknown",
@@ -47,14 +29,10 @@
   "verified_facts": [
     "Workflow: three mood words, pick one reference, adapt to brand, build, then one desktop+mobile screenshot pass fixing blockers plus the two weakest checklist items."
   ],
-  "recommendations": [
-    "Its start-from-a-reference-template approach conflicts with identity-first design if used verbatim; borrow the screenshot review loop instead."
-  ],
+  "recommendations": ["Its start-from-a-reference-template approach conflicts with identity-first design if used verbatim; borrow the screenshot review loop instead."],
   "provenance": {
     "retrieval_method": "github",
-    "sources": [
-      "https://github.com/Motionsites-AI/claude-skill"
-    ],
+    "sources": ["https://github.com/Motionsites-AI/claude-skill"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

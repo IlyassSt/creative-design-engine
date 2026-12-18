@@ -5,14 +5,7 @@
   "expect": {
     "category": "ai-assistant",
     "task": "design",
-    "intensity": [
-      1,
-      2
-    ],
-    "exclude": [
-      "styles/iridescent-3d",
-      "styles/lens-distortion",
-      "techniques/three-d-scenes"
-    ]
+    "intensity": [1, 2],
+    "exclude": ["styles/iridescent-3d", "styles/lens-distortion", "techniques/three-d-scenes"]
   }
 }

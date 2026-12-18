@@ -14,40 +14,14 @@
     "restrictions": "None beyond MIT."
   },
   "distribution": "npm",
-  "packages": [
-    "radix-ui"
-  ],
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "react"
-  ],
-  "techniques": [
-    "accessible primitives",
-    "focus management",
-    "headless components"
-  ],
-  "categories": [
-    "saas",
-    "dashboard",
-    "marketing",
-    "corporate",
-    "ecommerce",
-    "ai-assistant",
-    "desktop-app",
-    "event-platform",
-    "portfolio"
-  ],
-  "intensity": [
-    0,
-    5
-  ],
+  "packages": ["radix-ui"],
+  "frameworks": ["react", "next"],
+  "dependencies": ["react"],
+  "techniques": ["accessible primitives", "focus management", "headless components"],
+  "categories": ["saas", "dashboard", "marketing", "corporate", "ecommerce", "ai-assistant", "desktop-app", "event-platform", "portfolio"],
+  "intensity": [0, 5],
   "role": "component-primitives",
-  "alternatives": [
-    "shadcn-ui"
-  ],
+  "alternatives": ["shadcn-ui"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Handles WAI-ARIA patterns and focus trapping; animation is left to you, so reduced motion must be handled in your CSS."
@@ -55,19 +29,11 @@
   "integration": {
     "install": "npm i radix-ui"
   },
-  "verified_facts": [
-    "Used as one of the three primitive bases supported by shadcn/ui.",
-    "MIT licensed on GitHub."
-  ],
-  "recommendations": [
-    "Use headless primitives under any bespoke, art-directed UI so expressive visuals never cost keyboard or screen-reader access."
-  ],
+  "verified_facts": ["Used as one of the three primitive bases supported by shadcn/ui.", "MIT licensed on GitHub."],
+  "recommendations": ["Use headless primitives under any bespoke, art-directed UI so expressive visuals never cost keyboard or screen-reader access."],
   "provenance": {
     "retrieval_method": "github",
-    "sources": [
-      "https://github.com/radix-ui/primitives",
-      "https://www.radix-ui.com/primitives"
-    ],
+    "sources": ["https://github.com/radix-ui/primitives", "https://www.radix-ui.com/primitives"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "partial",

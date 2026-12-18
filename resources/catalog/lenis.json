@@ -14,39 +14,13 @@
     "restrictions": "None beyond MIT."
   },
   "distribution": "npm",
-  "packages": [
-    "lenis"
-  ],
-  "frameworks": [
-    "vanilla",
-    "react",
-    "next",
-    "vue",
-    "astro"
-  ],
+  "packages": ["lenis"],
+  "frameworks": ["vanilla", "react", "next", "vue", "astro"],
   "dependencies": [],
-  "techniques": [
-    "smooth scroll",
-    "scroll choreography",
-    "scroll snapping"
-  ],
-  "categories": [
-    "portfolio",
-    "storytelling",
-    "marketing",
-    "ecommerce"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas",
-    "desktop-app",
-    "mobile-app",
-    "corporate"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "techniques": ["smooth scroll", "scroll choreography", "scroll snapping"],
+  "categories": ["portfolio", "storytelling", "marketing", "ecommerce"],
+  "avoid_categories": ["dashboard", "saas", "desktop-app", "mobile-app", "corporate"],
+  "intensity": [3, 5],
   "role": "smooth-scroll",
   "accessibility": {
     "reduced_motion": "manual",
@@ -55,19 +29,11 @@
   "integration": {
     "install": "npm i lenis"
   },
-  "verified_facts": [
-    "The package is now \"lenis\" (1.3.31); @studio-freight/lenis is deprecated.",
-    "README documents no reduced-motion option."
-  ],
-  "recommendations": [
-    "Use only on narrative, scroll-led experiences; never on apps, dashboards or long documents where native scroll physics matter."
-  ],
+  "verified_facts": ["The package is now \"lenis\" (1.3.31); @studio-freight/lenis is deprecated.", "README documents no reduced-motion option."],
+  "recommendations": ["Use only on narrative, scroll-led experiences; never on apps, dashboards or long documents where native scroll physics matter."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.npmjs.com/package/lenis",
-      "https://github.com/darkroomengineering/lenis"
-    ],
+    "sources": ["https://www.npmjs.com/package/lenis", "https://github.com/darkroomengineering/lenis"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

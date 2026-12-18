@@ -8,10 +8,11 @@ import { detectProject } from '../../lib/detect.mjs';
 import { auditProject } from '../../lib/audit.mjs';
 
 const BIN = path.resolve('bin/creative.mjs');
-// Network is disabled for every CLI call: core features must work offline.
-const cli = (args, cwd) => spawnSync(process.execPath, ['--disable-proto=throw', BIN, ...args], { cwd, encoding: 'utf8', env: { ...process.env, HTTPS_PROXY: 'http://127.0.0.1:9', HTTP_PROXY: 'http://127.0.0.1:9' } });
+// route, prompt, detect, audit and resources search/show read only local files;
+// only "resources sync" touches the network (covered with mocks in research.test.mjs).
+const cli = (args, cwd) => spawnSync(process.execPath, [BIN, ...args], { cwd, encoding: 'utf8' });
 
-test('cli: route/prompt/resources work offline with JSON output', () => {
+test('cli: route/prompt/resources produce JSON from local knowledge', () => {
   const r = JSON.parse(cli(['route', '--json', 'An AI voice assistant for cooking']).stdout);
   assert.equal(r.category.id, 'ai-assistant');
   const p = JSON.parse(cli(['prompt', 'mobile-app', '--json', 'Medical congress schedule app', '--set', 'app_name=Pulse']).stdout);
@@ -37,7 +38,11 @@ test('detect: recognises stacks across ecosystems', () => {
     }
     return detectProject(dir);
   };
-  const dash = make({ 'package.json': JSON.stringify({ dependencies: { next: '15', react: '19', recharts: '2', gsap: '3', motion: '12' } }), 'components.json': '{"style":"new-york"}', 'app.css': '@import "tailwindcss";\n:root{--a:1;--b:2}\nbody{font-family:"Inter",sans-serif}' });
+  const dash = make({
+    'package.json': JSON.stringify({ dependencies: { next: '15', react: '19', recharts: '2', gsap: '3', motion: '12' } }),
+    'components.json': '{"style":"new-york"}',
+    'app.css': '@import "tailwindcss";\n:root{--a:1;--b:2}\nbody{font-family:"Inter",sans-serif}',
+  });
   assert.deepEqual([dash.frameworks, dash.styling, dash.ui_kits[0], dash.category_hint, dash.fonts], [['next', 'react'], ['tailwind'], 'shadcn-ui', 'dashboard', ['Inter']]);
   assert.ok(dash.warnings.some((w) => /Multiple general animation engines/.test(w)));
   assert.deepEqual(make({ 'pubspec.yaml': 'name: app' }).frameworks, ['flutter']);

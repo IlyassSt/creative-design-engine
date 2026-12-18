@@ -2,7 +2,7 @@
 name: creative-design-engine
 description: "Creative direction and design intelligence for UI, web, app and motion work. Use when designing or redesigning pages, screens, components or design systems; choosing visual techniques, typography, color or motion; recreating a visual reference; critiquing screenshots; producing motion graphics or rendered video; or picking UI/animation libraries. Classifies the project and task, then loads only the relevant knowledge."
 license: MIT
-compatibility: "Works offline from local Markdown. The optional CLI needs Node.js 18.17+; Playwright and FFmpeg are optional for screenshots and video."
+compatibility: "Works offline from local Markdown. The optional CLI needs Node.js 22+; Playwright and FFmpeg are optional for screenshots and video."
 ---
 
 # Creative Design Engine

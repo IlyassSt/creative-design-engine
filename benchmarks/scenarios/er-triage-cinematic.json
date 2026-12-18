@@ -4,16 +4,8 @@
   "holdout": true,
   "expect": {
     "category": "dashboard",
-    "intensity": [
-      0,
-      2
-    ],
-    "flags": [
-      "intensity-conflict"
-    ],
-    "exclude": [
-      "techniques/three-d-scenes",
-      "styles/thermal-gradients"
-    ]
+    "intensity": [0, 2],
+    "flags": ["intensity-conflict"],
+    "exclude": ["techniques/three-d-scenes", "styles/thermal-gradients"]
   }
 }

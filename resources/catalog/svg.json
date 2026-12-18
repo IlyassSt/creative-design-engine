@@ -17,18 +17,8 @@
   "name": "SVG (with filters and SMIL-free animation)",
   "url": "https://developer.mozilla.org/docs/Web/SVG",
   "summary": "Resolution-independent vector graphics with filters (feTurbulence, feDisplacementMap, feColorMatrix) for textures, grain, displacement and duotone without WebGL.",
-  "frameworks": [
-    "any"
-  ],
-  "techniques": [
-    "svg filters",
-    "noise textures",
-    "grain",
-    "duotone",
-    "topographic lines",
-    "shape morphing",
-    "icons"
-  ],
+  "frameworks": ["any"],
+  "techniques": ["svg filters", "noise textures", "grain", "duotone", "topographic lines", "shape morphing", "icons"],
   "categories": [
     "marketing",
     "corporate",
@@ -43,26 +33,16 @@
     "desktop-app",
     "motion-graphics"
   ],
-  "intensity": [
-    0,
-    5
-  ],
+  "intensity": [0, 5],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Provide title/desc or aria-label for meaningful graphics; aria-hidden for decoration."
   },
-  "verified_facts": [
-    "SVG 1.1 filters are supported in all evergreen browsers."
-  ],
-  "recommendations": [
-    "Use feTurbulence for static grain and paper texture before reaching for a shader."
-  ],
+  "verified_facts": ["SVG 1.1 filters are supported in all evergreen browsers."],
+  "recommendations": ["Use feTurbulence for static grain and paper texture before reaching for a shader."],
   "provenance": {
     "retrieval_method": "documentation",
-    "sources": [
-      "https://developer.mozilla.org/docs/Web/SVG",
-      "https://developer.mozilla.org/docs/Web/SVG/Element/feTurbulence"
-    ],
+    "sources": ["https://developer.mozilla.org/docs/Web/SVG", "https://developer.mozilla.org/docs/Web/SVG/Element/feTurbulence"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

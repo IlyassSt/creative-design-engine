@@ -14,53 +14,23 @@
     "restrictions": "None beyond MIT."
   },
   "distribution": "npm",
-  "packages": [
-    "@react-three/drei"
-  ],
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "@react-three/fiber",
-    "three"
-  ],
-  "techniques": [
-    "environment lighting",
-    "3d text",
-    "camera controls",
-    "materials and lighting"
-  ],
-  "categories": [
-    "immersive-3d",
-    "portfolio",
-    "ecommerce",
-    "marketing"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "packages": ["@react-three/drei"],
+  "frameworks": ["react", "next"],
+  "dependencies": ["@react-three/fiber", "three"],
+  "techniques": ["environment lighting", "3d text", "camera controls", "materials and lighting"],
+  "categories": ["immersive-3d", "portfolio", "ecommerce", "marketing"],
+  "avoid_categories": ["dashboard", "saas"],
+  "intensity": [3, 5],
   "role": "3d-react",
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Disable auto-rotating controls and float animations under reduced motion."
   },
-  "verified_facts": [
-    "@react-three/drei 10.7.9 on npm as of 2026-12-18."
-  ],
-  "recommendations": [
-    "Add only alongside React Three Fiber; it is not useful on its own."
-  ],
+  "verified_facts": ["@react-three/drei 10.7.9 on npm as of 2026-12-18."],
+  "recommendations": ["Add only alongside React Three Fiber; it is not useful on its own."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.npmjs.com/package/@react-three/drei"
-    ],
+    "sources": ["https://www.npmjs.com/package/@react-three/drei"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

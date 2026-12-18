@@ -15,47 +15,14 @@
     "restrictions": "Library is MIT; Motion+ premium components and tools are a separate paid purchase."
   },
   "distribution": "npm",
-  "packages": [
-    "motion",
-    "framer-motion"
-  ],
-  "frameworks": [
-    "react",
-    "next",
-    "vanilla",
-    "vue",
-    "astro"
-  ],
+  "packages": ["motion", "framer-motion"],
+  "frameworks": ["react", "next", "vanilla", "vue", "astro"],
   "dependencies": [],
-  "techniques": [
-    "springs",
-    "layout animation",
-    "shared element transitions",
-    "gestures",
-    "scroll-linked",
-    "exit animations",
-    "interface motion"
-  ],
-  "categories": [
-    "marketing",
-    "saas",
-    "portfolio",
-    "ecommerce",
-    "ai-assistant",
-    "storytelling",
-    "event-platform",
-    "dashboard",
-    "desktop-app"
-  ],
-  "intensity": [
-    1,
-    4
-  ],
+  "techniques": ["springs", "layout animation", "shared element transitions", "gestures", "scroll-linked", "exit animations", "interface motion"],
+  "categories": ["marketing", "saas", "portfolio", "ecommerce", "ai-assistant", "storytelling", "event-platform", "dashboard", "desktop-app"],
+  "intensity": [1, 4],
   "role": "animation-engine",
-  "alternatives": [
-    "gsap",
-    "animejs"
-  ],
+  "alternatives": ["gsap", "animejs"],
   "accessibility": {
     "reduced_motion": "built-in",
     "notes": "MotionConfig reducedMotion=\"user\" and useReducedMotion() respect the OS setting."
@@ -64,20 +31,11 @@
     "install": "npm i motion",
     "example": "import { motion } from \"motion/react\""
   },
-  "verified_facts": [
-    "motion 15.0.3 on npm (framer-motion still published at the same version) as of 2026-12-18.",
-    "MIT license; Motion+ is a separate paid tier."
-  ],
-  "recommendations": [
-    "Default for React interface motion and springs; pair with CSS scroll-driven animations before reaching for a second engine."
-  ],
+  "verified_facts": ["motion 15.0.3 on npm (framer-motion still published at the same version) as of 2026-12-18.", "MIT license; Motion+ is a separate paid tier."],
+  "recommendations": ["Default for React interface motion and springs; pair with CSS scroll-driven animations before reaching for a second engine."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.npmjs.com/package/motion",
-      "https://motion.dev",
-      "https://github.com/motiondivision/motion"
-    ],
+    "sources": ["https://www.npmjs.com/package/motion", "https://motion.dev", "https://github.com/motiondivision/motion"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

@@ -5,17 +5,8 @@
   "expect": {
     "category": "ai-assistant",
     "task": "design",
-    "intensity": [
-      2,
-      4
-    ],
-    "include": [
-      "disciplines/interaction-design",
-      "motion/interface-motion"
-    ],
-    "exclude": [
-      "disciplines/data-visualization",
-      "motion/scroll-choreography"
-    ]
+    "intensity": [2, 4],
+    "include": ["disciplines/interaction-design", "motion/interface-motion"],
+    "exclude": ["disciplines/data-visualization", "motion/scroll-choreography"]
   }
 }

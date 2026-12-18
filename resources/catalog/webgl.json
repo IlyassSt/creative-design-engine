@@ -17,54 +17,21 @@
   "name": "WebGL 2",
   "url": "https://developer.mozilla.org/docs/Web/API/WebGL_API",
   "summary": "Universally available GPU rendering API used directly for fragment-shader backgrounds or through libraries such as three.js and OGL.",
-  "frameworks": [
-    "any"
-  ],
-  "techniques": [
-    "shader backgrounds",
-    "iridescent 3d",
-    "water caustics",
-    "lens distortion",
-    "dithered imagery",
-    "fluted glass",
-    "3d scenes"
-  ],
-  "categories": [
-    "immersive-3d",
-    "portfolio",
-    "marketing",
-    "ecommerce",
-    "storytelling",
-    "motion-graphics"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas",
-    "corporate"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
-  "alternatives": [
-    "webgpu"
-  ],
+  "frameworks": ["any"],
+  "techniques": ["shader backgrounds", "iridescent 3d", "water caustics", "lens distortion", "dithered imagery", "fluted glass", "3d scenes"],
+  "categories": ["immersive-3d", "portfolio", "marketing", "ecommerce", "storytelling", "motion-graphics"],
+  "avoid_categories": ["dashboard", "saas", "corporate"],
+  "intensity": [3, 5],
+  "alternatives": ["webgpu"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Freeze time uniforms under reduced motion; provide a static image fallback when context creation fails."
   },
-  "verified_facts": [
-    "WebGL 2 is supported in all evergreen browsers."
-  ],
-  "recommendations": [
-    "A single full-screen quad shader is often all an atmospheric background needs; reach for three.js only when you need a scene graph."
-  ],
+  "verified_facts": ["WebGL 2 is supported in all evergreen browsers."],
+  "recommendations": ["A single full-screen quad shader is often all an atmospheric background needs; reach for three.js only when you need a scene graph."],
   "provenance": {
     "retrieval_method": "documentation",
-    "sources": [
-      "https://developer.mozilla.org/docs/Web/API/WebGL_API",
-      "https://caniuse.com/webgl2"
-    ],
+    "sources": ["https://developer.mozilla.org/docs/Web/API/WebGL_API", "https://caniuse.com/webgl2"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

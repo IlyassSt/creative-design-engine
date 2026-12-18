@@ -60,10 +60,13 @@ test('one resource per role and framework awareness', () => {
 });
 
 test('templates: size filtering, empty-line dropping and unresolved custom params', () => {
-  const t = { meta: { parameters: ['product'] }, blocks: [
-    { name: 'direction', sizes: ['micro', 'major'], lines: ['Build {{product}}.', 'Stack: {{stack}}', 'Rules:{{acceptance}}'] },
-    { name: 'motion', sizes: ['major'], lines: ['Move.'] },
-  ] };
+  const t = {
+    meta: { parameters: ['product'] },
+    blocks: [
+      { name: 'direction', sizes: ['micro', 'major'], lines: ['Build {{product}}.', 'Stack: {{stack}}', 'Rules:{{acceptance}}'] },
+      { name: 'motion', sizes: ['major'], lines: ['Move.'] },
+    ],
+  };
   const micro = renderTemplate(t, 'micro', { stack: '', acceptance: '- a\n- b' });
   assert.equal(micro, '<direction>\nBuild ‹product›.\nRules:\n- a\n- b\n</direction>');
   assert.match(renderTemplate(t, 'major', { product: 'X' }), /<motion>/);

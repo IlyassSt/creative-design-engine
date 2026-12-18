@@ -56,10 +56,7 @@
       "format": "uri"
     },
     "repo": {
-      "type": [
-        "string",
-        "null"
-      ]
+      "type": ["string", "null"]
     },
     "summary": {
       "type": "string",
@@ -69,16 +66,10 @@
     "license": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "spdx",
-        "restrictions"
-      ],
+      "required": ["spdx", "restrictions"],
       "properties": {
         "spdx": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": ["string", "null"],
           "description": "SPDX identifier, or null when proprietary/unknown."
         },
         "restrictions": {
@@ -87,17 +78,7 @@
       }
     },
     "distribution": {
-      "enum": [
-        "npm",
-        "copy-paste",
-        "registry",
-        "cdn",
-        "native-api",
-        "binary",
-        "hosted-service",
-        "documentation",
-        "mixed"
-      ]
+      "enum": ["npm", "copy-paste", "registry", "cdn", "native-api", "binary", "hosted-service", "documentation", "mixed"]
     },
     "packages": {
       "type": "array",
@@ -107,38 +88,17 @@
       "uniqueItems": true
     },
     "registry": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": ["string", "null"],
       "description": "Public machine-readable registry or index URL, if any."
     },
     "mcp": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": ["string", "null"],
       "description": "Official MCP endpoint or package, if any."
     },
     "frameworks": {
       "type": "array",
       "items": {
-        "enum": [
-          "vanilla",
-          "react",
-          "next",
-          "vue",
-          "nuxt",
-          "svelte",
-          "angular",
-          "solid",
-          "astro",
-          "react-native",
-          "flutter",
-          "swiftui",
-          "compose",
-          "any"
-        ]
+        "enum": ["vanilla", "react", "next", "vue", "nuxt", "svelte", "angular", "solid", "astro", "react-native", "flutter", "swiftui", "compose", "any"]
       },
       "minItems": 1,
       "uniqueItems": true
@@ -214,18 +174,10 @@
     "performance": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "cost",
-        "notes"
-      ],
+      "required": ["cost", "notes"],
       "properties": {
         "cost": {
-          "enum": [
-            "none",
-            "low",
-            "medium",
-            "high"
-          ]
+          "enum": ["none", "low", "medium", "high"]
         },
         "bundle": {
           "type": "string"
@@ -238,18 +190,10 @@
     "accessibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "reduced_motion",
-        "notes"
-      ],
+      "required": ["reduced_motion", "notes"],
       "properties": {
         "reduced_motion": {
-          "enum": [
-            "built-in",
-            "manual",
-            "not-applicable",
-            "unknown"
-          ]
+          "enum": ["built-in", "manual", "not-applicable", "unknown"]
         },
         "notes": {
           "type": "string"
@@ -288,26 +232,10 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "retrieval_method",
-        "sources",
-        "verified",
-        "confidence",
-        "status"
-      ],
+      "required": ["retrieval_method", "sources", "verified", "confidence", "status"],
       "properties": {
         "retrieval_method": {
-          "enum": [
-            "api",
-            "mcp",
-            "registry",
-            "github",
-            "documentation",
-            "sitemap",
-            "html",
-            "browser",
-            "manual"
-          ]
+          "enum": ["api", "mcp", "registry", "github", "documentation", "sitemap", "html", "browser", "manual"]
         },
         "sources": {
           "type": "array",
@@ -322,19 +250,10 @@
           "format": "date"
         },
         "confidence": {
-          "enum": [
-            "high",
-            "medium",
-            "low"
-          ]
+          "enum": ["high", "medium", "low"]
         },
         "status": {
-          "enum": [
-            "verified",
-            "partial",
-            "inferred",
-            "unverified"
-          ]
+          "enum": ["verified", "partial", "inferred", "unverified"]
         },
         "limitations": {
           "type": "string"

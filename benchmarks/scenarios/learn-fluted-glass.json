@@ -4,12 +4,7 @@
   "holdout": false,
   "expect": {
     "task": "learn-technique",
-    "include": [
-      "styles/fluted-glass"
-    ],
-    "prompt_tokens": [
-      0,
-      900
-    ]
+    "include": ["styles/fluted-glass"],
+    "prompt_tokens": [0, 900]
   }
 }

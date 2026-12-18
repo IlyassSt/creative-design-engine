@@ -3,28 +3,156 @@
   "version": 1,
   "sizes": {
     "micro": { "max_modules": 2, "process": ["Understand", "Implement", "Verify"], "prompt_sections": ["direction", "constraints"] },
-    "small": { "max_modules": 5, "process": ["Understand", "Specify", "Implement", "Verify"], "prompt_sections": ["direction", "context", "implementation", "constraints", "verification"] },
-    "standard": { "max_modules": 10, "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"], "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"] },
-    "major": { "max_modules": 14, "process": ["Discover", "Understand", "Art direct", "Explore", "Specify", "Implement", "Inspect", "Refine", "Verify"], "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"] }
+    "small": {
+      "max_modules": 5,
+      "process": ["Understand", "Specify", "Implement", "Verify"],
+      "prompt_sections": ["direction", "context", "implementation", "constraints", "verification"]
+    },
+    "standard": {
+      "max_modules": 10,
+      "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"],
+      "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"]
+    },
+    "major": {
+      "max_modules": 14,
+      "process": ["Discover", "Understand", "Art direct", "Explore", "Specify", "Implement", "Inspect", "Refine", "Verify"],
+      "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"]
+    }
   },
-  "micro_signals": ["button", "padding", "margin", "spacing", "color of", "font size", "typo", "align", "border", "icon size", "hover state", "fix the", "small fix", "tweak", "nudge", "one component", "rename", "tooltip", "focus ring"],
-  "major_signals": ["entire", "whole site", "full redesign", "from scratch", "brand new", "complete", "rebrand", "new product", "multi-page", "end-to-end", "flagship", "showreel", "immersive experience"],
+  "micro_signals": [
+    "button",
+    "padding",
+    "margin",
+    "spacing",
+    "color of",
+    "font size",
+    "typo",
+    "align",
+    "border",
+    "icon size",
+    "hover state",
+    "fix the",
+    "small fix",
+    "tweak",
+    "nudge",
+    "one component",
+    "rename",
+    "tooltip",
+    "focus ring"
+  ],
+  "major_signals": [
+    "entire",
+    "whole site",
+    "full redesign",
+    "from scratch",
+    "brand new",
+    "complete",
+    "rebrand",
+    "new product",
+    "multi-page",
+    "end-to-end",
+    "flagship",
+    "showreel",
+    "immersive experience"
+  ],
   "tasks": [
-    { "id": "initialize", "workflow": "workflows/initialize-project", "size": "standard", "keywords": ["initialize", "init", "set up creative", "bootstrap", "new project", "start a project", "kick off"] },
-    { "id": "audit", "workflow": "workflows/audit-project", "size": "standard", "keywords": ["audit", "assess", "evaluate the design", "what's wrong", "design debt", "health check", "inspect the project"] },
-    { "id": "explore", "workflow": "workflows/explore-directions", "size": "major", "keywords": ["explore", "directions", "concepts", "moodboard", "art direction", "visual identity", "look and feel", "creative direction", "options for"] },
-    { "id": "design-system", "workflow": "workflows/establish-design-system", "size": "major", "keywords": ["design system", "tokens", "design tokens", "component library", "theme", "style guide", "foundations"] },
+    {
+      "id": "initialize",
+      "workflow": "workflows/initialize-project",
+      "size": "standard",
+      "keywords": ["initialize", "init", "set up creative", "bootstrap", "new project", "start a project", "kick off"]
+    },
+    {
+      "id": "audit",
+      "workflow": "workflows/audit-project",
+      "size": "standard",
+      "keywords": ["audit", "assess", "evaluate the design", "what's wrong", "design debt", "health check", "inspect the project"]
+    },
+    {
+      "id": "explore",
+      "workflow": "workflows/explore-directions",
+      "size": "major",
+      "keywords": ["explore", "directions", "concepts", "moodboard", "art direction", "visual identity", "look and feel", "creative direction", "options for"]
+    },
+    {
+      "id": "design-system",
+      "workflow": "workflows/establish-design-system",
+      "size": "major",
+      "keywords": ["design system", "tokens", "design tokens", "component library", "theme", "style guide", "foundations"]
+    },
     { "id": "redesign", "workflow": "workflows/redesign-interface", "size": "major", "keywords": ["redesign", "revamp", "modernize", "refresh the design", "overhaul", "rebrand"] },
-    { "id": "design", "workflow": "workflows/design-page-or-component", "size": "standard", "keywords": ["design", "build", "create a page", "landing page", "screen", "component", "section", "hero", "page", "layout", "make a"] },
-    { "id": "motion", "workflow": "workflows/create-motion", "size": "standard", "keywords": ["animate", "animation", "motion", "transition", "micro-interaction", "scroll animation", "parallax", "hover effect", "page transition"] },
-    { "id": "recreate", "workflow": "workflows/recreate-reference", "size": "standard", "keywords": ["recreate", "replicate", "pixel perfect", "match this design", "from this screenshot", "from figma", "clone the layout", "reproduce"] },
-    { "id": "specify", "workflow": "workflows/generate-specification", "size": "standard", "keywords": ["spec", "specification", "handoff", "implementation plan", "write a prompt", "brief for", "requirements doc"] },
-    { "id": "motion-production", "workflow": "workflows/produce-motion-graphics", "size": "major", "keywords": ["showreel", "render video", "motion graphics", "title sequence", "mp4", "frames", "storyboard", "music video", "audiovisual", "seamless loop", "kinetic typography video"] },
-    { "id": "review", "workflow": "workflows/review-screenshots", "size": "small", "keywords": ["review", "critique", "feedback on", "screenshot", "what do you think", "rate this design", "check this ui"] },
-    { "id": "refine", "workflow": "workflows/refine-implementation", "size": "small", "keywords": ["refine", "polish", "improve", "tighten", "make it better", "elevate", "clean up the ui", "finesse"] },
-    { "id": "discover-resources", "workflow": "workflows/discover-resources", "size": "small", "keywords": ["which library", "recommend a library", "what library", "resources", "component library for", "tools for", "best library"] },
-    { "id": "learn-technique", "workflow": "workflows/learn-technique", "size": "small", "keywords": ["how do i make", "how to create", "teach me", "technique", "how is this effect", "learn"] },
-    { "id": "refresh-resources", "workflow": "workflows/refresh-resources", "size": "small", "keywords": ["refresh resources", "sync resources", "update the catalog", "resource sync"] },
+    {
+      "id": "design",
+      "workflow": "workflows/design-page-or-component",
+      "size": "standard",
+      "keywords": ["design", "build", "create a page", "landing page", "screen", "component", "section", "hero", "page", "layout", "make a"]
+    },
+    {
+      "id": "motion",
+      "workflow": "workflows/create-motion",
+      "size": "standard",
+      "keywords": ["animate", "animation", "motion", "transition", "micro-interaction", "scroll animation", "parallax", "hover effect", "page transition"]
+    },
+    {
+      "id": "recreate",
+      "workflow": "workflows/recreate-reference",
+      "size": "standard",
+      "keywords": ["recreate", "replicate", "pixel perfect", "match this design", "from this screenshot", "from figma", "clone the layout", "reproduce"]
+    },
+    {
+      "id": "specify",
+      "workflow": "workflows/generate-specification",
+      "size": "standard",
+      "keywords": ["spec", "specification", "handoff", "implementation plan", "write a prompt", "brief for", "requirements doc"]
+    },
+    {
+      "id": "motion-production",
+      "workflow": "workflows/produce-motion-graphics",
+      "size": "major",
+      "keywords": [
+        "showreel",
+        "render video",
+        "motion graphics",
+        "title sequence",
+        "mp4",
+        "frames",
+        "storyboard",
+        "music video",
+        "audiovisual",
+        "seamless loop",
+        "kinetic typography video"
+      ]
+    },
+    {
+      "id": "review",
+      "workflow": "workflows/review-screenshots",
+      "size": "small",
+      "keywords": ["review", "critique", "feedback on", "screenshot", "what do you think", "rate this design", "check this ui"]
+    },
+    {
+      "id": "refine",
+      "workflow": "workflows/refine-implementation",
+      "size": "small",
+      "keywords": ["refine", "polish", "improve", "tighten", "make it better", "elevate", "clean up the ui", "finesse"]
+    },
+    {
+      "id": "discover-resources",
+      "workflow": "workflows/discover-resources",
+      "size": "small",
+      "keywords": ["which library", "recommend a library", "what library", "resources", "component library for", "tools for", "best library"]
+    },
+    {
+      "id": "learn-technique",
+      "workflow": "workflows/learn-technique",
+      "size": "small",
+      "keywords": ["how do i make", "how to create", "teach me", "technique", "how is this effect", "learn"]
+    },
+    {
+      "id": "refresh-resources",
+      "workflow": "workflows/refresh-resources",
+      "size": "small",
+      "keywords": ["refresh resources", "sync resources", "update the catalog", "resource sync"]
+    },
     { "id": "quick", "workflow": "workflows/quick-task", "size": "micro", "keywords": [] }
   ]
 }

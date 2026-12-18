@@ -5,17 +5,8 @@
   "expect": {
     "category": "marketing",
     "task": "design",
-    "intensity": [
-      3,
-      5
-    ],
-    "include": [
-      "disciplines/typography",
-      "motion/scroll-choreography",
-      "methodologies/art-direction"
-    ],
-    "exclude": [
-      "disciplines/data-visualization"
-    ]
+    "intensity": [3, 5],
+    "include": ["disciplines/typography", "motion/scroll-choreography", "methodologies/art-direction"],
+    "exclude": ["disciplines/data-visualization"]
   }
 }

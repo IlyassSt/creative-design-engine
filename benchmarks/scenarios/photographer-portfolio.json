@@ -5,13 +5,7 @@
   "expect": {
     "category": "portfolio",
     "task": "design",
-    "intensity": [
-      3,
-      5
-    ],
-    "include": [
-      "disciplines/composition-hierarchy",
-      "disciplines/grid-systems"
-    ]
+    "intensity": [3, 5],
+    "include": ["disciplines/composition-hierarchy", "disciplines/grid-systems"]
   }
 }

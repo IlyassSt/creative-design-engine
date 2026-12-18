@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseRobots, createFetcher } from '../../lib/research/fetcher.mjs';
 import { detectInjection, cleanText, sanitizeObservation } from '../../lib/research/sanitize.mjs';
 import { extractHtmlMetadata, extractSitemap } from '../../lib/research/adapters.mjs';
 import { syncResources, approveStaged, listStaged } from '../../lib/research/sync.mjs';
 
-const FIX = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '../fixtures/research');
+const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), '../fixtures/research');
 const read = (f) => fs.readFileSync(path.join(FIX, f), 'utf8');
 
 /** Mock fetch from a URL→{status, body, headers} table; counts calls. */
@@ -72,12 +73,17 @@ test('sync: stages sanitized observations, dedupes, detects change, approval upd
   fs.mkdirSync(path.join(root, 'research'), { recursive: true });
   fs.mkdirSync(path.join(root, 'resources/catalog'), { recursive: true });
   fs.copyFileSync(path.join(FIX, 'catalog-acme.json'), path.join(root, 'resources/catalog/acme.json'));
-  fs.writeFileSync(path.join(root, 'research/sources.json'), JSON.stringify({ sources: [
-    { resource: 'acme', adapter: 'npm', target: 'acme-motion' },
-    { resource: 'acme', adapter: 'npm', target: 'acme-motion' },
-    { resource: 'acme', adapter: 'manual', target: 'https://acme.dev' },
-    { resource: 'acme', adapter: 'github', target: 'acme/missing' },
-  ] }));
+  fs.writeFileSync(
+    path.join(root, 'research/sources.json'),
+    JSON.stringify({
+      sources: [
+        { resource: 'acme', adapter: 'npm', target: 'acme-motion' },
+        { resource: 'acme', adapter: 'npm', target: 'acme-motion' },
+        { resource: 'acme', adapter: 'manual', target: 'https://acme.dev' },
+        { resource: 'acme', adapter: 'github', target: 'acme/missing' },
+      ],
+    }),
+  );
   let version = '1.0.0';
   const fetch = mockFetch({
     'https://registry.npmjs.org/robots.txt': { status: 404, body: '' },

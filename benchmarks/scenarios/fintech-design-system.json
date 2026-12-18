@@ -4,10 +4,6 @@
   "holdout": false,
   "expect": {
     "task": "design-system",
-    "include": [
-      "disciplines/design-tokens",
-      "disciplines/color",
-      "disciplines/typography"
-    ]
+    "include": ["disciplines/design-tokens", "disciplines/color", "disciplines/typography"]
   }
 }

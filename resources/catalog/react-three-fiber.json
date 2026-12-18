@@ -14,55 +14,23 @@
     "restrictions": "None beyond MIT."
   },
   "distribution": "npm",
-  "packages": [
-    "@react-three/fiber"
-  ],
-  "frameworks": [
-    "react",
-    "next",
-    "react-native"
-  ],
-  "dependencies": [
-    "three",
-    "react"
-  ],
-  "techniques": [
-    "3d scenes",
-    "declarative 3d",
-    "materials and lighting"
-  ],
-  "categories": [
-    "immersive-3d",
-    "portfolio",
-    "ecommerce",
-    "marketing",
-    "storytelling"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas",
-    "corporate"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "packages": ["@react-three/fiber"],
+  "frameworks": ["react", "next", "react-native"],
+  "dependencies": ["three", "react"],
+  "techniques": ["3d scenes", "declarative 3d", "materials and lighting"],
+  "categories": ["immersive-3d", "portfolio", "ecommerce", "marketing", "storytelling"],
+  "avoid_categories": ["dashboard", "saas", "corporate"],
+  "intensity": [3, 5],
   "role": "3d-react",
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "As three.js: DOM equivalents, fallbacks and reduced-motion handling are your responsibility."
   },
-  "verified_facts": [
-    "@react-three/fiber 9.8.2; v9 targets React 19, v8 React 18."
-  ],
-  "recommendations": [
-    "Use in React projects instead of imperative three.js so scene state follows component lifecycle."
-  ],
+  "verified_facts": ["@react-three/fiber 9.8.2; v9 targets React 19, v8 React 18."],
+  "recommendations": ["Use in React projects instead of imperative three.js so scene state follows component lifecycle."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://www.npmjs.com/package/@react-three/fiber"
-    ],
+    "sources": ["https://www.npmjs.com/package/@react-three/fiber"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

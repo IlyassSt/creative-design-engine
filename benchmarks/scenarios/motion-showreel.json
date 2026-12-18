@@ -5,18 +5,8 @@
   "expect": {
     "category": "motion-graphics",
     "task": "motion-production",
-    "intensity": [
-      4,
-      5
-    ],
-    "include": [
-      "methodologies/procedural-motion-engineering",
-      "motion/deterministic-rendering",
-      "motion/audiovisual-sync"
-    ],
-    "resources_include": [
-      "playwright",
-      "ffmpeg"
-    ]
+    "intensity": [4, 5],
+    "include": ["methodologies/procedural-motion-engineering", "motion/deterministic-rendering", "motion/audiovisual-sync"],
+    "resources_include": ["playwright", "ffmpeg"]
   }
 }

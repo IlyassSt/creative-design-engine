@@ -16,37 +16,14 @@
   "distribution": "hosted-service",
   "packages": [],
   "mcp": "https://mcp.getlayers.ai/mcp (OAuth, Full Stack plan only)",
-  "frameworks": [
-    "vanilla",
-    "any"
-  ],
+  "frameworks": ["vanilla", "any"],
   "dependencies": [],
-  "techniques": [
-    "animated backgrounds",
-    "cinematic sections",
-    "3d scenes",
-    "effect generators",
-    "typography techniques"
-  ],
-  "categories": [
-    "marketing",
-    "portfolio",
-    "ecommerce",
-    "immersive-3d"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "saas",
-    "corporate"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "techniques": ["animated backgrounds", "cinematic sections", "3d scenes", "effect generators", "typography techniques"],
+  "categories": ["marketing", "portfolio", "ecommerce", "immersive-3d"],
+  "avoid_categories": ["dashboard", "saas", "corporate"],
+  "intensity": [3, 5],
   "role": "prompts",
-  "alternatives": [
-    "prompt-motion"
-  ],
+  "alternatives": ["prompt-motion"],
   "accessibility": {
     "reduced_motion": "unknown",
     "notes": "Its documentation does not address accessibility or reduced motion; add both when porting."
@@ -60,11 +37,7 @@
   ],
   "provenance": {
     "retrieval_method": "html",
-    "sources": [
-      "https://www.getlayers.ai",
-      "https://www.getlayers.ai/robots.txt",
-      "https://studio.getlayers.ai"
-    ],
+    "sources": ["https://www.getlayers.ai", "https://www.getlayers.ai/robots.txt", "https://studio.getlayers.ai"],
     "verified": "2026-12-18",
     "confidence": "medium",
     "status": "partial",

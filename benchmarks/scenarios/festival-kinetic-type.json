@@ -4,12 +4,7 @@
   "holdout": false,
   "expect": {
     "task": "motion",
-    "category_any": [
-      "event-platform",
-      "marketing"
-    ],
-    "include": [
-      "motion/kinetic-typography"
-    ]
+    "category_any": ["event-platform", "marketing"],
+    "include": ["motion/kinetic-typography"]
   }
 }

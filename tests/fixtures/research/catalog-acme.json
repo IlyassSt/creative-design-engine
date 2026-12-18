@@ -1,1 +1,7 @@
-{"id":"acme","name":"Acme","summary":"Original curated summary that must not be replaced by scraped text.","license":{"spdx":"MIT","restrictions":"none"},"provenance":{"retrieval_method":"manual","sources":["https://acme.dev"],"verified":"2026-01-01","confidence":"low","status":"unverified"}}
+{
+  "id": "acme",
+  "name": "Acme",
+  "summary": "Original curated summary that must not be replaced by scraped text.",
+  "license": { "spdx": "MIT", "restrictions": "none" },
+  "provenance": { "retrieval_method": "manual", "sources": ["https://acme.dev"], "verified": "2026-01-01", "confidence": "low", "status": "unverified" }
+}

@@ -5,9 +5,6 @@
   "expect": {
     "category": "event-platform",
     "task": "design",
-    "intensity": [
-      2,
-      4
-    ]
+    "intensity": [2, 4]
   }
 }

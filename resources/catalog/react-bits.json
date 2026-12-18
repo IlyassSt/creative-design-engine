@@ -17,57 +17,23 @@
   "packages": [],
   "registry": "https://reactbits.dev/r/registry.json",
   "mcp": null,
-  "frameworks": [
-    "react",
-    "next"
-  ],
-  "dependencies": [
-    "motion | gsap | ogl depending on component"
-  ],
-  "techniques": [
-    "text animation",
-    "animated backgrounds",
-    "shader backgrounds",
-    "cursor effects"
-  ],
-  "categories": [
-    "marketing",
-    "portfolio",
-    "storytelling",
-    "event-platform"
-  ],
-  "avoid_categories": [
-    "dashboard",
-    "desktop-app",
-    "corporate"
-  ],
-  "intensity": [
-    3,
-    5
-  ],
+  "frameworks": ["react", "next"],
+  "dependencies": ["motion | gsap | ogl depending on component"],
+  "techniques": ["text animation", "animated backgrounds", "shader backgrounds", "cursor effects"],
+  "categories": ["marketing", "portfolio", "storytelling", "event-platform"],
+  "avoid_categories": ["dashboard", "desktop-app", "corporate"],
+  "intensity": [3, 5],
   "role": "effect-components",
-  "alternatives": [
-    "magic-ui",
-    "aceternity-ui",
-    "animate-ui"
-  ],
+  "alternatives": ["magic-ui", "aceternity-ui", "animate-ui"],
   "accessibility": {
     "reduced_motion": "manual",
     "notes": "Add reduced-motion fallbacks; split-text effects must keep the full string available to screen readers."
   },
-  "verified_facts": [
-    "Registry listed 1362 items (including 4 variants per component) on 2026-12-18.",
-    "LICENSE file is MIT + Commons Clause v1.0; GitHub reports NOASSERTION."
-  ],
-  "recommendations": [
-    "Good for learning how an effect is built; reimplement the idea in your own code when you need to redistribute."
-  ],
+  "verified_facts": ["Registry listed 1362 items (including 4 variants per component) on 2026-12-18.", "LICENSE file is MIT + Commons Clause v1.0; GitHub reports NOASSERTION."],
+  "recommendations": ["Good for learning how an effect is built; reimplement the idea in your own code when you need to redistribute."],
   "provenance": {
     "retrieval_method": "registry",
-    "sources": [
-      "https://reactbits.dev/r/registry.json",
-      "https://github.com/DavidHDev/react-bits"
-    ],
+    "sources": ["https://reactbits.dev/r/registry.json", "https://github.com/DavidHDev/react-bits"],
     "verified": "2026-12-18",
     "confidence": "high",
     "status": "verified"

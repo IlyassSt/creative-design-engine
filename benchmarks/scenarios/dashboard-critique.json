@@ -5,11 +5,7 @@
   "expect": {
     "task": "review",
     "category": "dashboard",
-    "include": [
-      "methodologies/design-critique"
-    ],
-    "exclude": [
-      "styles/*"
-    ]
+    "include": ["methodologies/design-critique"],
+    "exclude": ["styles/*"]
   }
 }
