@@ -9,3 +9,4 @@ render-output/
 Thumbs.db
 .env
 .env.*
+.impeccable/

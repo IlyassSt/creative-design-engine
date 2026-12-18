@@ -1,0 +1,304 @@
+{
+  "brief": "Produce a 4-second seamless motion loop for a type foundry: kinetic typography drawn from topographic contour lines, rendered deterministically to MP4 at 30fps, synchronized to a 120 BPM grid.",
+  "category": {
+    "id": "motion-graphics",
+    "name": "Motion graphics and audiovisual experience",
+    "confidence": 1,
+    "evidence": ["\"loop\"", "\"kinetic\"", "\"mp4\""],
+    "alternates": []
+  },
+  "task": {
+    "id": "motion-production",
+    "workflow": "workflows/produce-motion-graphics",
+    "matched": "seamless loop"
+  },
+  "size": "major",
+  "size_reason": "default size for motion-production tasks",
+  "process": ["Discover", "Understand", "Art direct", "Explore", "Specify", "Implement", "Inspect", "Refine", "Verify"],
+  "intensity": {
+    "value": 5,
+    "label": "experimental",
+    "range": [3, 5],
+    "adjustments": [],
+    "flags": []
+  },
+  "motion_profile": "production",
+  "priorities": ["concept and constraint", "choreography and timing", "frame-level quality", "audio synchronization", "deterministic rendering"],
+  "acceptance": [
+    "Rendering is deterministic: the same time t always produces the same frame.",
+    "Every scene connects to the next through a continuous transformation or a motivated cut.",
+    "Frame-by-frame QA finds no popping, single-frame flashes or unintended tearing.",
+    "Loops are seamless: frame 0 and the frame after the last are visually continuous."
+  ],
+  "modules": [
+    {
+      "id": "workflows/produce-motion-graphics",
+      "type": "workflow",
+      "title": "Produce motion graphics",
+      "summary": "Make a rendered film (launch video, explainer, kinetic type, showreel) from one governing concept through beat storyboard, contact sheet, deterministic seek(t) build, headless render and frame-level QA.",
+      "path": "workflows/produce-motion-graphics.md",
+      "tokens": 887,
+      "reason": "workflow for \"motion-production\" tasks"
+    },
+    {
+      "id": "core/principles",
+      "type": "core",
+      "title": "Design principles",
+      "summary": "The eleven principles that govern every decision the engine makes, each stated with the failure it prevents and how to check you followed it.",
+      "path": "core/principles.md",
+      "tokens": 1274,
+      "reason": "design principles that govern every decision"
+    },
+    {
+      "id": "methodologies/art-direction",
+      "type": "methodology",
+      "title": "Art direction",
+      "summary": "Derive a visual identity from brand, content and audience: three mood words, references read as technique, and a one-paragraph art direction statement that every later decision is checked against.",
+      "path": "methodologies/art-direction.md",
+      "tokens": 2206,
+      "reason": "art direction before decoration at expressive intensity"
+    },
+    {
+      "id": "disciplines/typography",
+      "type": "discipline",
+      "title": "Typography",
+      "summary": "Type scales, measure, leading, optical sizing, x-height pairing, ink width and font loading — the decisions that make text readable first and expressive second.",
+      "path": "disciplines/typography.md",
+      "tokens": 2117,
+      "reason": "brief mentions \"typography\"; priority discipline for motion-graphics"
+    },
+    {
+      "id": "motion/audiovisual-sync",
+      "type": "motion",
+      "title": "Audiovisual Sync",
+      "summary": "Locking motion to sound: BPM to seconds and frames, bar and beat grids, cue sheets, procedural sound with the Web Audio API, offline rendering with OfflineAudioContext, and muxing audio with FFmpeg.",
+      "path": "motion/audiovisual-sync.md",
+      "tokens": 2297,
+      "reason": "brief mentions \"bpm\"; carries the production motion profile; serves motion-production tasks"
+    },
+    {
+      "id": "styles/topographic-lines",
+      "type": "style",
+      "title": "Topographic Lines",
+      "summary": "Contour lines tracing equal elevations of a real or procedural terrain, used as a line-based background pattern that implies landscape, exploration, data and depth.",
+      "path": "styles/topographic-lines.md",
+      "tokens": 1700,
+      "reason": "brief mentions \"topographic\", \"contour lines\""
+    },
+    {
+      "id": "motion/deterministic-rendering",
+      "type": "motion",
+      "title": "Deterministic Rendering",
+      "summary": "Rendering browser-built motion to video frame by frame: a window.seek(t) contract, seeded randomness, Playwright capture, temporal supersampling and velocity motion blur, FFmpeg encodes, seamless loops and frame-level QA.",
+      "path": "motion/deterministic-rendering.md",
+      "tokens": 2733,
+      "reason": "brief mentions \"seamless loop\"; carries the production motion profile; serves motion-production tasks"
+    },
+    {
+      "id": "motion/kinetic-typography",
+      "type": "motion",
+      "title": "Kinetic Typography",
+      "summary": "Moving type that stays readable: reading-time budgets, splitting text by line/word/glyph, variable-axis animation, beat-locked type for video, and accessible markup for split text.",
+      "path": "motion/kinetic-typography.md",
+      "tokens": 1843,
+      "reason": "brief mentions \"kinetic typography\"; carries the production motion profile; serves motion-production tasks"
+    },
+    {
+      "id": "disciplines/grid-systems",
+      "type": "discipline",
+      "title": "Grid systems",
+      "summary": "Column, modular, baseline and content-out grids in CSS Grid and subgrid: choosing column counts, gutters and margins, and breaking the grid intentionally.",
+      "path": "disciplines/grid-systems.md",
+      "tokens": 1686,
+      "reason": "brief mentions \"grid\"; priority discipline for motion-graphics"
+    },
+    {
+      "id": "disciplines/composition-hierarchy",
+      "type": "discipline",
+      "title": "Composition and hierarchy",
+      "summary": "Arranging elements so the eye reads them in the intended order: one focal point, contrast in few dimensions, grouping, scanning patterns and deliberate tension.",
+      "path": "disciplines/composition-hierarchy.md",
+      "tokens": 1703,
+      "reason": "priority discipline for motion-graphics"
+    },
+    {
+      "id": "disciplines/color",
+      "type": "discipline",
+      "title": "Color",
+      "summary": "Building palettes in OKLCH, assigning semantic roles, balancing dominance (60/30/10 as a flexible guide), and meeting WCAG 2.2 contrast with APCA as an advisory check.",
+      "path": "disciplines/color.md",
+      "tokens": 1978,
+      "reason": "priority discipline for motion-graphics"
+    },
+    {
+      "id": "methodologies/creative-constraints",
+      "type": "methodology",
+      "title": "Creative constraints",
+      "summary": "Choose deliberate limits (palette size, a single typeface, grid rules, a banned-moves list) so a design gains a recognizable voice and an agent stops reaching for generic defaults.",
+      "path": "methodologies/creative-constraints.md",
+      "tokens": 1898,
+      "reason": "serves motion-production tasks"
+    },
+    {
+      "id": "methodologies/procedural-motion-engineering",
+      "type": "methodology",
+      "title": "Procedural motion engineering",
+      "summary": "Build motion as a pure function of time: concept, constraints, storyboard, contact sheet, seek(t) implementation, render and QA, with continuous transformations between scenes and a clear split between interface, cinematic and offline work.",
+      "path": "methodologies/procedural-motion-engineering.md",
+      "tokens": 2028,
+      "reason": "serves motion-production tasks"
+    },
+    {
+      "id": "motion/reduced-motion",
+      "type": "motion",
+      "title": "Reduced Motion",
+      "summary": "Designing the reduced-motion version as a first-class experience: what to remove, what to keep, substitution patterns per motion type, JS and library handling, autoplay and pause controls, and how to test it.",
+      "path": "motion/reduced-motion.md",
+      "tokens": 2027,
+      "reason": "every motion decision needs a reduced-motion counterpart"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "styles/blueprint-grids",
+      "reason": "intensity 5 outside 1–3"
+    },
+    {
+      "id": "styles/blurred-photography",
+      "reason": "intensity 5 outside 1–4"
+    },
+    {
+      "id": "styles/cloudy-skies",
+      "reason": "intensity 5 outside 1–4"
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "reason": "intensity 5 outside 2–4"
+    },
+    {
+      "id": "styles/dot-matrix",
+      "reason": "intensity 5 outside 1–4"
+    },
+    {
+      "id": "styles/duotone-imagery",
+      "reason": "intensity 5 outside 1–4"
+    },
+    {
+      "id": "styles/felt-textures",
+      "reason": "intensity 5 outside 2–4"
+    },
+    {
+      "id": "styles/fluted-glass",
+      "reason": "intensity 5 outside 2–4"
+    },
+    {
+      "id": "styles/grainy-gradients",
+      "reason": "intensity 5 outside 1–3"
+    },
+    {
+      "id": "styles/halftone",
+      "reason": "intensity 5 outside 2–4"
+    },
+    {
+      "id": "styles/impressionist-paintings",
+      "reason": "intensity 5 outside 2–4"
+    },
+    {
+      "id": "styles/monochrome-landscapes",
+      "reason": "intensity 5 outside 1–3"
+    }
+  ],
+  "technique_candidates": [
+    {
+      "id": "styles/liquid-chrome",
+      "title": "Liquid chrome",
+      "summary": "Molten, mirror-polished metal surfaces and type that reflect their environment and flow like mercury; a high-intensity Y2K and futurist material for launches, music and fashion, not for interfaces.",
+      "cost": "high"
+    },
+    {
+      "id": "styles/water-caustics",
+      "title": "Water Caustics",
+      "summary": "Shifting networks of bright, focused light lines cast by a rippling water surface, used as an expressive, animated light layer for atmosphere, summer, calm and immersion.",
+      "cost": "high"
+    },
+    {
+      "id": "styles/ascii-art",
+      "title": "ASCII art",
+      "summary": "Images, motion and ornament built from monospaced text characters mapped by brightness, signaling developer culture, terminals and hacker craft; strongest as a single hero or accent.",
+      "cost": "low"
+    },
+    {
+      "id": "techniques/shader-backgrounds",
+      "title": "Shader Backgrounds",
+      "summary": "Full-bleed GLSL fragment-shader backgrounds (gradients, noise fields, caustics, grain) rendered with a minimal WebGL setup, capped resolution, static fallbacks and pause-when-hidden behaviour.",
+      "cost": "medium"
+    },
+    {
+      "id": "techniques/canvas-2d",
+      "title": "Canvas 2D",
+      "summary": "The Canvas 2D API for generative graphics, particles, data-heavy drawing and pixel effects: DPR-correct setup, a time-based render loop, offscreen and worker rendering, pixel manipulation, and accessible fallbacks.",
+      "cost": "low"
+    }
+  ],
+  "resources": [
+    {
+      "id": "web-audio-api",
+      "name": "Web Audio API",
+      "role": "audio",
+      "license": "web standard",
+      "restrictions": "Web platform standard; no license constraints on use.",
+      "cost": "low",
+      "reason": "covers procedural audio, beat sync, audiovisual sync",
+      "tradeoff": "Runs on a dedicated audio thread; analysers polled per frame are cheap.",
+      "alternatives": []
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "role": "animation-engine",
+      "license": "MIT",
+      "restrictions": "Library is MIT; Motion+ premium components and tools are a separate paid purchase.",
+      "cost": "low",
+      "reason": "named in the brief",
+      "tradeoff": "Uses Web Animations API for hardware acceleration where possible.",
+      "alternatives": ["animejs", "gsap"]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "role": "capture",
+      "license": "Apache-2.0",
+      "restrictions": "None beyond Apache-2.0.",
+      "cost": "none",
+      "reason": "covers deterministic rendering, reduced motion emulation",
+      "tradeoff": "Development-time only.",
+      "alternatives": ["remotion"]
+    },
+    {
+      "id": "canvas-2d",
+      "name": "Canvas 2D",
+      "role": "platform-api",
+      "license": "web standard",
+      "restrictions": "Web platform standard; no license constraints on use.",
+      "cost": "medium",
+      "reason": "covers procedural graphics, ascii art, deterministic rendering",
+      "tradeoff": "CPU-bound; OffscreenCanvas in a worker keeps the main thread free.",
+      "alternatives": ["svg"]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "role": "encoding",
+      "license": "LGPL-2.1-or-later",
+      "restrictions": "Builds that include optional GPL components (e.g. libx264) are GPL-2.0-or-later. Detect it on the user's machine; do not bundle it.",
+      "cost": "none",
+      "reason": "fits motion-graphics at intensity 5",
+      "tradeoff": "Offline tool.",
+      "alternatives": []
+    }
+  ],
+  "prompt_pattern": "templates/prompts/kinetic-typography",
+  "token_budget": 26377,
+  "flags": [],
+  "warnings": []
+}

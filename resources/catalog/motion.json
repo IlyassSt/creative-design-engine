@@ -41,5 +41,21 @@
     "status": "verified"
   },
   "avoid_categories": [],
-  "conflicts_with": []
+  "conflicts_with": [],
+  "observed": {
+    "github": {
+      "license": "MIT",
+      "stars": 36902,
+      "archived": false,
+      "pushed": "2026-12-15",
+      "retrieved": "2026-12-18"
+    },
+    "npm": {
+      "version": "15.0.3",
+      "license": "MIT",
+      "deprecated": null,
+      "modified": "2026-12-15",
+      "retrieved": "2026-12-18"
+    }
+  }
 }

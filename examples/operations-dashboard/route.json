@@ -1,0 +1,237 @@
+{
+  "brief": "Operational dashboard for a regional water utility control room: reservoir levels, pump station status, pressure alarms and crew dispatch.",
+  "category": {
+    "id": "dashboard",
+    "name": "Operational dashboard",
+    "confidence": 1,
+    "evidence": ["\"dashboard\"", "\"control room\""],
+    "alternates": []
+  },
+  "task": {
+    "id": "design",
+    "workflow": "workflows/design-page-or-component",
+    "matched": null
+  },
+  "size": "standard",
+  "size_reason": "default size for design tasks",
+  "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"],
+  "intensity": {
+    "value": 1,
+    "label": "restrained",
+    "range": [0, 2],
+    "adjustments": [],
+    "flags": []
+  },
+  "motion_profile": "functional",
+  "priorities": ["information density", "semantic status color", "scan paths", "predictable interaction", "data integrity"],
+  "acceptance": [
+    "Status is never encoded by color alone: every state also carries an icon, label or pattern.",
+    "Numbers use tabular figures and align on their decimal or right edge.",
+    "Critical alerts are distinguishable in under 2 seconds at a glance and are announced via an ARIA live region.",
+    "No decorative motion; live updates animate only the changed value and at most 200ms."
+  ],
+  "modules": [
+    {
+      "id": "workflows/design-page-or-component",
+      "type": "workflow",
+      "title": "Design a page or component",
+      "summary": "The standard path for building a new page, section or component: understand the job, apply the recorded direction, specify layout and states, implement, then screenshot, critique and verify against acceptance criteria.",
+      "path": "workflows/design-page-or-component.md",
+      "tokens": 882,
+      "reason": "workflow for \"design\" tasks"
+    },
+    {
+      "id": "core/principles",
+      "type": "core",
+      "title": "Design principles",
+      "summary": "The eleven principles that govern every decision the engine makes, each stated with the failure it prevents and how to check you followed it.",
+      "path": "core/principles.md",
+      "tokens": 1274,
+      "reason": "design principles that govern every decision"
+    },
+    {
+      "id": "disciplines/accessibility",
+      "type": "discipline",
+      "title": "Accessibility",
+      "summary": "WCAG 2.2 AA in practice: contrast, target size (2.5.8), focus visibility and appearance, reflow, reduced motion, semantics and keyboard support, verified with axe and manual keyboard testing.",
+      "path": "disciplines/accessibility.md",
+      "tokens": 2145,
+      "reason": "accessibility is non-negotiable on every interface task"
+    },
+    {
+      "id": "disciplines/data-visualization",
+      "type": "discipline",
+      "title": "Data visualization",
+      "summary": "Choosing charts by the question asked, color that encodes data (and status never by color alone), tabular figures, density, labelling and accessible alternatives for dashboards and reports.",
+      "path": "disciplines/data-visualization.md",
+      "tokens": 1966,
+      "reason": "brief mentions \"dashboard\"; priority discipline for dashboard; serves design tasks"
+    },
+    {
+      "id": "motion/interface-motion",
+      "type": "motion",
+      "title": "Interface Motion",
+      "summary": "Functional motion for product UI: durations scaled by distance and size, purposeful motion categories, enter/exit asymmetry, and the line between interface, cinematic and offline video motion.",
+      "path": "motion/interface-motion.md",
+      "tokens": 2342,
+      "reason": "suited to dashboard; carries the functional motion profile; serves design tasks"
+    },
+    {
+      "id": "methodologies/art-direction",
+      "type": "methodology",
+      "title": "Art direction",
+      "summary": "Derive a visual identity from brand, content and audience: three mood words, references read as technique, and a one-paragraph art direction statement that every later decision is checked against.",
+      "path": "methodologies/art-direction.md",
+      "tokens": 2206,
+      "reason": "serves design tasks"
+    },
+    {
+      "id": "disciplines/information-architecture",
+      "type": "discipline",
+      "title": "Information architecture",
+      "summary": "Structuring content and navigation so people can find, understand and predict where things are: content inventories, grouping, labelling, navigation patterns and wayfinding.",
+      "path": "disciplines/information-architecture.md",
+      "tokens": 1750,
+      "reason": "priority discipline for dashboard; serves design tasks"
+    },
+    {
+      "id": "disciplines/color",
+      "type": "discipline",
+      "title": "Color",
+      "summary": "Building palettes in OKLCH, assigning semantic roles, balancing dominance (60/30/10 as a flexible guide), and meeting WCAG 2.2 contrast with APCA as an advisory check.",
+      "path": "disciplines/color.md",
+      "tokens": 1978,
+      "reason": "priority discipline for dashboard; serves design tasks"
+    },
+    {
+      "id": "disciplines/typography",
+      "type": "discipline",
+      "title": "Typography",
+      "summary": "Type scales, measure, leading, optical sizing, x-height pairing, ink width and font loading — the decisions that make text readable first and expressive second.",
+      "path": "disciplines/typography.md",
+      "tokens": 2117,
+      "reason": "priority discipline for dashboard; serves design tasks"
+    },
+    {
+      "id": "motion/easing-and-springs",
+      "type": "motion",
+      "title": "Easing and Springs",
+      "summary": "The physics and tokens behind motion feel: damped spring equation, damping ratio regimes, mapping stiffness and damping to duration, cubic-bezier tokens, Material 3 spring tokens and CSS linear() springs.",
+      "path": "motion/easing-and-springs.md",
+      "tokens": 2155,
+      "reason": "suited to dashboard; serves design tasks"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "styles/ascii-art",
+      "reason": "intensity 1 outside 2–5"
+    },
+    {
+      "id": "styles/blueprint-grids",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/blurred-photography",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/cloudy-skies",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/duotone-imagery",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/felt-textures",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/fluted-glass",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/grainy-gradients",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/grass-textures",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/halftone",
+      "reason": "avoided for dashboard"
+    },
+    {
+      "id": "styles/impressionist-paintings",
+      "reason": "avoided for dashboard"
+    }
+  ],
+  "technique_candidates": [],
+  "resources": [
+    {
+      "id": "motion",
+      "name": "Motion",
+      "role": "animation-engine",
+      "license": "MIT",
+      "restrictions": "Library is MIT; Motion+ premium components and tools are a separate paid purchase.",
+      "cost": "low",
+      "reason": "covers springs, interface motion",
+      "tradeoff": "Uses Web Animations API for hardware acceleration where possible.",
+      "alternatives": []
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "role": "capture",
+      "license": "Apache-2.0",
+      "restrictions": "None beyond Apache-2.0.",
+      "cost": "none",
+      "reason": "covers reduced motion emulation, accessibility testing",
+      "tradeoff": "Development-time only.",
+      "alternatives": []
+    },
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "role": "component-primitives",
+      "license": "MIT",
+      "restrictions": "None beyond MIT. Components become your source code.",
+      "cost": "low",
+      "reason": "covers design tokens, component registry",
+      "tradeoff": "Ships only the components you add; cost is that of the underlying primitives and Tailwind.",
+      "alternatives": []
+    },
+    {
+      "id": "canvas-2d",
+      "name": "Canvas 2D",
+      "role": "platform-api",
+      "license": "web standard",
+      "restrictions": "Web platform standard; no license constraints on use.",
+      "cost": "medium",
+      "reason": "covers ascii art",
+      "tradeoff": "CPU-bound; OffscreenCanvas in a worker keeps the main thread free.",
+      "alternatives": ["web-animations-api"]
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "role": "guidance",
+      "license": "Apache-2.0",
+      "restrictions": "Apache-2.0; a paid Pro tier may exist (not verified).",
+      "cost": "none",
+      "reason": "covers design critique, typography",
+      "tradeoff": "Development-time.",
+      "alternatives": []
+    }
+  ],
+  "prompt_pattern": "templates/prompts/business-dashboard",
+  "token_budget": 18815,
+  "flags": [],
+  "warnings": []
+}

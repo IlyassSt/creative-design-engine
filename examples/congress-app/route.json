@@ -1,0 +1,237 @@
+{
+  "brief": "A mobile app for a 3-day medical congress: attendees need the session schedule, room maps, speaker bios and live session alerts. Many users are senior clinicians.",
+  "category": {
+    "id": "event-platform",
+    "name": "Event and congress platform",
+    "confidence": 0.57,
+    "evidence": ["\"congress\"", "\"schedule\""],
+    "alternates": ["mobile-app"]
+  },
+  "task": {
+    "id": "design",
+    "workflow": "workflows/design-page-or-component",
+    "matched": null
+  },
+  "size": "standard",
+  "size_reason": "default size for design tasks",
+  "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"],
+  "intensity": {
+    "value": 1,
+    "label": "restrained",
+    "range": [1, 4],
+    "adjustments": ["− \"senior\", \"clinicians\", \"medical\""],
+    "flags": []
+  },
+  "motion_profile": "functional",
+  "priorities": ["schedule legibility", "wayfinding", "time and location clarity", "registration path", "on-site mobile use"],
+  "acceptance": [
+    "Session time, room and status (live, upcoming, ended) are readable at arm's length on a phone.",
+    "Time zones are explicit wherever times are shown to remote attendees.",
+    "The schedule is usable offline or on poor venue Wi-Fi once loaded.",
+    "Brand expression lives in the public pages; schedule and logistics views stay calm and dense."
+  ],
+  "modules": [
+    {
+      "id": "workflows/design-page-or-component",
+      "type": "workflow",
+      "title": "Design a page or component",
+      "summary": "The standard path for building a new page, section or component: understand the job, apply the recorded direction, specify layout and states, implement, then screenshot, critique and verify against acceptance criteria.",
+      "path": "workflows/design-page-or-component.md",
+      "tokens": 882,
+      "reason": "workflow for \"design\" tasks"
+    },
+    {
+      "id": "core/principles",
+      "type": "core",
+      "title": "Design principles",
+      "summary": "The eleven principles that govern every decision the engine makes, each stated with the failure it prevents and how to check you followed it.",
+      "path": "core/principles.md",
+      "tokens": 1274,
+      "reason": "design principles that govern every decision"
+    },
+    {
+      "id": "disciplines/accessibility",
+      "type": "discipline",
+      "title": "Accessibility",
+      "summary": "WCAG 2.2 AA in practice: contrast, target size (2.5.8), focus visibility and appearance, reflow, reduced motion, semantics and keyboard support, verified with axe and manual keyboard testing.",
+      "path": "disciplines/accessibility.md",
+      "tokens": 2145,
+      "reason": "accessibility is non-negotiable on every interface task"
+    },
+    {
+      "id": "disciplines/information-architecture",
+      "type": "discipline",
+      "title": "Information architecture",
+      "summary": "Structuring content and navigation so people can find, understand and predict where things are: content inventories, grouping, labelling, navigation patterns and wayfinding.",
+      "path": "disciplines/information-architecture.md",
+      "tokens": 1750,
+      "reason": "priority discipline for event-platform; serves design tasks"
+    },
+    {
+      "id": "motion/interface-motion",
+      "type": "motion",
+      "title": "Interface Motion",
+      "summary": "Functional motion for product UI: durations scaled by distance and size, purposeful motion categories, enter/exit asymmetry, and the line between interface, cinematic and offline video motion.",
+      "path": "motion/interface-motion.md",
+      "tokens": 2342,
+      "reason": "suited to event-platform; carries the functional motion profile; serves design tasks"
+    },
+    {
+      "id": "methodologies/art-direction",
+      "type": "methodology",
+      "title": "Art direction",
+      "summary": "Derive a visual identity from brand, content and audience: three mood words, references read as technique, and a one-paragraph art direction statement that every later decision is checked against.",
+      "path": "methodologies/art-direction.md",
+      "tokens": 2206,
+      "reason": "serves design tasks"
+    },
+    {
+      "id": "disciplines/responsive-layout",
+      "type": "discipline",
+      "title": "Responsive layout",
+      "summary": "Content-driven breakpoints, intrinsic layout, container queries, fluid sizing, viewport units and input-aware adaptation so a design holds from 320px phones to ultrawide desktops.",
+      "path": "disciplines/responsive-layout.md",
+      "tokens": 1738,
+      "reason": "brief mentions \"mobile\"; serves design tasks"
+    },
+    {
+      "id": "disciplines/typography",
+      "type": "discipline",
+      "title": "Typography",
+      "summary": "Type scales, measure, leading, optical sizing, x-height pairing, ink width and font loading — the decisions that make text readable first and expressive second.",
+      "path": "disciplines/typography.md",
+      "tokens": 2117,
+      "reason": "priority discipline for event-platform; serves design tasks"
+    },
+    {
+      "id": "disciplines/platform-conventions",
+      "type": "discipline",
+      "title": "Platform conventions",
+      "summary": "Designing with iOS HIG, Material 3 (and when M3 Expressive fits), macOS/Windows desktop norms and web conventions so interfaces feel native and predictable on each platform.",
+      "path": "disciplines/platform-conventions.md",
+      "tokens": 2068,
+      "reason": "priority discipline for event-platform; serves design tasks"
+    },
+    {
+      "id": "motion/easing-and-springs",
+      "type": "motion",
+      "title": "Easing and Springs",
+      "summary": "The physics and tokens behind motion feel: damped spring equation, damping ratio regimes, mapping stiffness and damping to duration, cubic-bezier tokens, Material 3 spring tokens and CSS linear() springs.",
+      "path": "motion/easing-and-springs.md",
+      "tokens": 2155,
+      "reason": "suited to event-platform; serves design tasks"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "styles/ascii-art",
+      "reason": "intensity 1 outside 2–5"
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "reason": "intensity 1 outside 2–4"
+    },
+    {
+      "id": "styles/felt-textures",
+      "reason": "intensity 1 outside 2–4"
+    },
+    {
+      "id": "styles/fluted-glass",
+      "reason": "intensity 1 outside 2–4"
+    },
+    {
+      "id": "styles/grass-textures",
+      "reason": "intensity 1 outside 3–5"
+    },
+    {
+      "id": "styles/halftone",
+      "reason": "intensity 1 outside 2–4"
+    },
+    {
+      "id": "styles/impressionist-paintings",
+      "reason": "intensity 1 outside 2–4"
+    },
+    {
+      "id": "styles/iridescent-3d",
+      "reason": "intensity 1 outside 3–5"
+    },
+    {
+      "id": "styles/lens-distortion",
+      "reason": "intensity 1 outside 3–5"
+    },
+    {
+      "id": "styles/liquid-chrome",
+      "reason": "intensity 1 outside 3–5"
+    },
+    {
+      "id": "styles/pixel-mosaics",
+      "reason": "intensity 1 outside 2–5"
+    },
+    {
+      "id": "styles/risograph-print",
+      "reason": "intensity 1 outside 2–4"
+    }
+  ],
+  "technique_candidates": [],
+  "resources": [
+    {
+      "id": "motion",
+      "name": "Motion",
+      "role": "animation-engine",
+      "license": "MIT",
+      "restrictions": "Library is MIT; Motion+ premium components and tools are a separate paid purchase.",
+      "cost": "low",
+      "reason": "covers springs, layout animation, interface motion",
+      "tradeoff": "Uses Web Animations API for hardware acceleration where possible.",
+      "alternatives": []
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "role": "capture",
+      "license": "Apache-2.0",
+      "restrictions": "None beyond Apache-2.0.",
+      "cost": "none",
+      "reason": "covers reduced motion emulation, accessibility testing",
+      "tradeoff": "Development-time only.",
+      "alternatives": []
+    },
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "role": "component-primitives",
+      "license": "MIT",
+      "restrictions": "None beyond MIT. Components become your source code.",
+      "cost": "low",
+      "reason": "covers design tokens, component registry",
+      "tradeoff": "Ships only the components you add; cost is that of the underlying primitives and Tailwind.",
+      "alternatives": []
+    },
+    {
+      "id": "view-transitions-api",
+      "name": "View Transitions API",
+      "role": "platform-api",
+      "license": "web standard",
+      "restrictions": "Web platform standard; no license constraints on use.",
+      "cost": "low",
+      "reason": "covers page transition",
+      "tradeoff": "Snapshots are composited; large numbers of named elements increase capture cost.",
+      "alternatives": ["web-animations-api"]
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "role": "guidance",
+      "license": "Apache-2.0",
+      "restrictions": "Apache-2.0; a paid Pro tier may exist (not verified).",
+      "cost": "none",
+      "reason": "covers design critique, typography",
+      "tradeoff": "Development-time.",
+      "alternatives": []
+    }
+  ],
+  "prompt_pattern": "templates/prompts/mobile-app",
+  "token_budget": 18677,
+  "flags": ["ambiguous-category"],
+  "warnings": ["Category is ambiguous between event-platform and mobile-app; confirm with the user if the difference matters."]
+}

@@ -1,0 +1,256 @@
+{
+  "brief": "Cinematic product launch page for Meridian, a hand-assembled mechanical chronometer: an exploded view of the movement on scroll, material close-ups and a pre-order flow.",
+  "category": {
+    "id": "ecommerce",
+    "name": "E-commerce and product showcase",
+    "confidence": 0.75,
+    "evidence": ["\"product page\"", "\"product launch\""],
+    "alternates": ["marketing"]
+  },
+  "task": {
+    "id": "design",
+    "workflow": "workflows/design-page-or-component",
+    "matched": "page"
+  },
+  "size": "standard",
+  "size_reason": "default size for design tasks",
+  "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"],
+  "intensity": {
+    "value": 4,
+    "label": "cinematic",
+    "range": [1, 5],
+    "adjustments": ["+ \"cinematic\""],
+    "flags": []
+  },
+  "motion_profile": "expressive",
+  "priorities": ["product clarity", "material and detail presentation", "trust signals", "purchase path speed", "mobile performance"],
+  "acceptance": [
+    "Price, primary product image and add-to-cart are visible without interaction on a 375px viewport.",
+    "Cinematic product sequences never block the purchase path and can be skipped or scrolled past.",
+    "Product imagery has explicit dimensions so layout shift stays below 0.1 CLS.",
+    "Variant selectors are operable by keyboard and announce state changes to assistive technology."
+  ],
+  "modules": [
+    {
+      "id": "workflows/design-page-or-component",
+      "type": "workflow",
+      "title": "Design a page or component",
+      "summary": "The standard path for building a new page, section or component: understand the job, apply the recorded direction, specify layout and states, implement, then screenshot, critique and verify against acceptance criteria.",
+      "path": "workflows/design-page-or-component.md",
+      "tokens": 882,
+      "reason": "workflow for \"design\" tasks"
+    },
+    {
+      "id": "core/principles",
+      "type": "core",
+      "title": "Design principles",
+      "summary": "The eleven principles that govern every decision the engine makes, each stated with the failure it prevents and how to check you followed it.",
+      "path": "core/principles.md",
+      "tokens": 1274,
+      "reason": "design principles that govern every decision"
+    },
+    {
+      "id": "disciplines/accessibility",
+      "type": "discipline",
+      "title": "Accessibility",
+      "summary": "WCAG 2.2 AA in practice: contrast, target size (2.5.8), focus visibility and appearance, reflow, reduced motion, semantics and keyboard support, verified with axe and manual keyboard testing.",
+      "path": "disciplines/accessibility.md",
+      "tokens": 2145,
+      "reason": "accessibility is non-negotiable on every interface task"
+    },
+    {
+      "id": "methodologies/art-direction",
+      "type": "methodology",
+      "title": "Art direction",
+      "summary": "Derive a visual identity from brand, content and audience: three mood words, references read as technique, and a one-paragraph art direction statement that every later decision is checked against.",
+      "path": "methodologies/art-direction.md",
+      "tokens": 2206,
+      "reason": "art direction before decoration at expressive intensity"
+    },
+    {
+      "id": "disciplines/composition-hierarchy",
+      "type": "discipline",
+      "title": "Composition and hierarchy",
+      "summary": "Arranging elements so the eye reads them in the intended order: one focal point, contrast in few dimensions, grouping, scanning patterns and deliberate tension.",
+      "path": "disciplines/composition-hierarchy.md",
+      "tokens": 1703,
+      "reason": "priority discipline for ecommerce; serves design tasks"
+    },
+    {
+      "id": "motion/scroll-choreography",
+      "type": "motion",
+      "title": "Scroll Choreography",
+      "summary": "Designing motion driven by scroll position: storyboarding scroll as a timeline, pinned scenes, scrub vs trigger, pacing in viewport heights, smooth-scroll trade-offs and reduced-motion fallbacks.",
+      "path": "motion/scroll-choreography.md",
+      "tokens": 1851,
+      "reason": "suited to ecommerce; carries the expressive motion profile; serves design tasks"
+    },
+    {
+      "id": "disciplines/typography",
+      "type": "discipline",
+      "title": "Typography",
+      "summary": "Type scales, measure, leading, optical sizing, x-height pairing, ink width and font loading — the decisions that make text readable first and expressive second.",
+      "path": "disciplines/typography.md",
+      "tokens": 2117,
+      "reason": "priority discipline for ecommerce; serves design tasks"
+    },
+    {
+      "id": "disciplines/color",
+      "type": "discipline",
+      "title": "Color",
+      "summary": "Building palettes in OKLCH, assigning semantic roles, balancing dominance (60/30/10 as a flexible guide), and meeting WCAG 2.2 contrast with APCA as an advisory check.",
+      "path": "disciplines/color.md",
+      "tokens": 1978,
+      "reason": "priority discipline for ecommerce; serves design tasks"
+    },
+    {
+      "id": "disciplines/responsive-layout",
+      "type": "discipline",
+      "title": "Responsive layout",
+      "summary": "Content-driven breakpoints, intrinsic layout, container queries, fluid sizing, viewport units and input-aware adaptation so a design holds from 320px phones to ultrawide desktops.",
+      "path": "disciplines/responsive-layout.md",
+      "tokens": 1738,
+      "reason": "priority discipline for ecommerce; serves design tasks"
+    },
+    {
+      "id": "motion/reduced-motion",
+      "type": "motion",
+      "title": "Reduced Motion",
+      "summary": "Designing the reduced-motion version as a first-class experience: what to remove, what to keep, substitution patterns per motion type, JS and library handling, autoplay and pause controls, and how to test it.",
+      "path": "motion/reduced-motion.md",
+      "tokens": 2027,
+      "reason": "every motion decision needs a reduced-motion counterpart"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "styles/ascii-art",
+      "reason": "avoided for ecommerce"
+    },
+    {
+      "id": "styles/blueprint-grids",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "styles/grainy-gradients",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "styles/monochrome-landscapes",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "styles/noise-textures",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "styles/paper-textures",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "styles/scanline-crt",
+      "reason": "avoided for ecommerce"
+    },
+    {
+      "id": "styles/topographic-lines",
+      "reason": "intensity 4 outside 1–3"
+    },
+    {
+      "id": "motion/interface-motion",
+      "reason": "intensity 4 outside 0–3"
+    }
+  ],
+  "technique_candidates": [
+    {
+      "id": "techniques/scroll-driven-animations",
+      "title": "CSS Scroll-Driven Animations",
+      "summary": "Native scroll-linked animation with animation-timeline scroll() and view(), named timelines and animation-range: compositor-run progress bars, reveals, parallax and pinned scenes without JavaScript, with safe defaults.",
+      "cost": "low"
+    },
+    {
+      "id": "techniques/three-d-scenes",
+      "title": "3D Scenes",
+      "summary": "Real-time 3D on the web with three.js and React Three Fiber: when a scene earns its cost, a minimal renderer setup, lighting and materials, asset compression, on-demand rendering, WebGPU fallback and accessible equivalents.",
+      "cost": "high"
+    },
+    {
+      "id": "techniques/view-transitions",
+      "title": "View Transitions",
+      "summary": "Same-document and cross-document View Transitions: snapshot-based crossfades and shared-element morphs with view-transition-name, custom ::view-transition pseudo-element animations, types, and reduced-motion handling.",
+      "cost": "low"
+    },
+    {
+      "id": "styles/felt-textures",
+      "title": "Felt Textures",
+      "summary": "Soft, fibrous, matte surfaces modeled on wool felt and fabric, giving shapes and scenes a handmade, toy-like, tactile warmth with soft edges and muted color.",
+      "cost": "low"
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "title": "Dithered Imagery",
+      "summary": "Images reduced to a tiny palette, often 1-bit, with tone simulated by ordered or error-diffusion pixel patterns, evoking early computers, e-ink and low-bandwidth web graphics.",
+      "cost": "low"
+    }
+  ],
+  "resources": [
+    {
+      "id": "css-scroll-driven-animations",
+      "name": "CSS scroll-driven animations",
+      "role": "platform-api",
+      "license": "web standard",
+      "restrictions": "Web platform standard; no license constraints on use.",
+      "cost": "low",
+      "reason": "covers scroll choreography, scroll-linked, reveal on scroll",
+      "tradeoff": "Compositor-driven when animating transform and opacity; zero JavaScript.",
+      "alternatives": ["view-transitions-api", "web-animations-api"]
+    },
+    {
+      "id": "lenis",
+      "name": "Lenis",
+      "role": "smooth-scroll",
+      "license": "MIT",
+      "restrictions": "None beyond MIT.",
+      "cost": "low",
+      "reason": "covers smooth scroll, scroll choreography, scroll snapping",
+      "tradeoff": "Adds a per-frame loop; conflicts with CSS scroll-snap and nested scroll containers if not configured.",
+      "alternatives": []
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "role": "animation-engine",
+      "license": "MIT",
+      "restrictions": "Library is MIT; Motion+ premium components and tools are a separate paid purchase.",
+      "cost": "low",
+      "reason": "covers layout animation, scroll-linked, interface motion",
+      "tradeoff": "Uses Web Animations API for hardware acceleration where possible.",
+      "alternatives": ["gsap"]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "role": "capture",
+      "license": "Apache-2.0",
+      "restrictions": "None beyond Apache-2.0.",
+      "cost": "none",
+      "reason": "covers reduced motion emulation, accessibility testing",
+      "tradeoff": "Development-time only.",
+      "alternatives": []
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "role": "guidance",
+      "license": "Apache-2.0",
+      "restrictions": "Apache-2.0; a paid Pro tier may exist (not verified).",
+      "cost": "none",
+      "reason": "covers design critique, typography",
+      "tradeoff": "Development-time.",
+      "alternatives": []
+    }
+  ],
+  "prompt_pattern": "templates/prompts/product-showcase",
+  "token_budget": 17921,
+  "flags": [],
+  "warnings": []
+}

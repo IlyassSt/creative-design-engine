@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { planInstall, applyInstall, uninstall } from '../../lib/install.mjs';
+import { planInstall, applyInstall, uninstall, uninstallGlobal } from '../../lib/install.mjs';
 
 /** Snapshot every file (path → content) under a directory. */
 function snapshot(dir) {
@@ -95,6 +95,10 @@ test('global install targets home skill folders', () => {
     ]);
     applyInstall(plan);
     assert.ok(planInstall({ global: true, agents: ['claude', 'agents'] }).actions.every((a) => a.status === 'unchanged'));
+    fs.mkdirSync(path.join(home, '.cursor/skills/creative-design-engine'), { recursive: true });
+    const removed = uninstallGlobal();
+    assert.equal(removed.filter((r) => r.action === 'delete').length, 3);
+    assert.ok(fs.existsSync(path.join(home, '.cursor/skills/creative-design-engine')), 'folders without the install marker are kept');
   } finally {
     delete process.env.CREATIVE_HOME;
   }

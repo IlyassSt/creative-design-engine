@@ -1,0 +1,24 @@
+{
+  "resource": "getlayers",
+  "adapter": "html-meta",
+  "target": "https://www.getlayers.ai/",
+  "retrieved": "2026-12-18",
+  "trust": "untrusted",
+  "review": "pending",
+  "flags": [],
+  "content_hash": "1331a85dd559df7e712f3b15574606b84741844b96826a498e8de38f4d9e5c55",
+  "observation_hash": "42a64cd16113631d",
+  "previous": null,
+  "observation": {
+    "title": "GetLayers AI — Cinematic AI sites, made easy",
+    "description": "Your AI builds generic — we make it cinematic. A library of web templates, 3D WebGL scenes, animated backgrounds and gradients, each copyable as one prompt.",
+    "og_title": "GetLayers AI — Cinematic AI sites, made easy",
+    "canonical": "https://www.getlayers.ai",
+    "json_ld_types": [
+      "Organization",
+      "WebSite",
+      "WebApplication",
+      "FAQPage"
+    ]
+  }
+}

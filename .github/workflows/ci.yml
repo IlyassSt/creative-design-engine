@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Format
+        run: npx prettier --check "**/*.{mjs,js,json,css,html,yml}"
+      - name: Lint
+        run: npx eslint .
+      - name: Validate knowledge, catalog, adapters and links
+        run: node bin/creative.mjs validate
+      - name: Knowledge index is current
+        run: node scripts/check-index.mjs
+      - name: Unit and integration tests
+        run: node --test --test-reporter=dot "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"
+      - name: Routing benchmarks
+        run: node bin/creative.mjs benchmark
+      - name: Package and run from tarball
+        shell: bash
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          npx --yes --package ./creative-design-engine-*.tgz creative --version
+          npx --yes --package ./creative-design-engine-*.tgz creative validate --quiet
+          mkdir app && cd app && echo '{"name":"smoke","dependencies":{"next":"15"}}' > package.json
+          npx --yes --package ../creative-design-engine-*.tgz creative init --dry-run
+          npx --yes --package ../creative-design-engine-*.tgz creative init
+          npx --yes --package ../creative-design-engine-*.tgz creative init | grep "0 change(s) applied"
+          npx --yes --package ../creative-design-engine-*.tgz creative uninstall
+          test "$(ls -A)" = "package.json"
+
+  e2e:
+    name: Demo checks (Playwright, no pixel diffs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --reporter=dot
+        env:
+          CI: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/

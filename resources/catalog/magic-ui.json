@@ -47,5 +47,11 @@
     "confidence": "high",
     "status": "verified"
   },
-  "conflicts_with": []
+  "conflicts_with": [],
+  "observed": {
+    "shadcn-registry": {
+      "items": 258,
+      "retrieved": "2026-12-18"
+    }
+  }
 }

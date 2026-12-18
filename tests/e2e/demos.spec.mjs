@@ -1,0 +1,94 @@
+// One parameterized spec for every demo: layout overflow, keyboard focus,
+// accessibility (axe), reduced motion, offline assets and console errors.
+// Pixel comparisons run only when a baseline exists for this platform
+// (create them with `npm run e2e:update`); CI does not compare pixels.
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DEMOS = ['product-showcase', 'operations-dashboard', 'congress-app', 'procedural-motion'];
+const WIDTHS = [320, 375, 1440];
+const SHOTS = process.env.CAPTURE_SHOTS === '1';
+
+for (const demo of DEMOS) {
+  test.describe(demo, () => {
+    test('no horizontal overflow, no external requests, no console errors', async ({ page }) => {
+      const errors = [];
+      const external = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      page.on('request', (r) => !r.url().startsWith('http://localhost') && !r.url().startsWith('data:') && external.push(r.url()));
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: width < 800 ? 800 : 900 });
+        await page.goto(`/${demo}/`);
+        await page.waitForLoadState('networkidle');
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+      }
+      expect(external, 'demos must work offline').toEqual([]);
+      expect(errors).toEqual([]);
+    });
+
+    test('keyboard focus is visible and moves', async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/${demo}/`);
+      const seen = new Set();
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press('Tab');
+        const info = await page.evaluate(() => {
+          const el = document.activeElement;
+          if (!el || el === document.body) return null;
+          const s = getComputedStyle(el);
+          const visible = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 ? true : s.boxShadow !== 'none';
+          return { key: el.outerHTML.slice(0, 80), visible };
+        });
+        expect(info, 'Tab must reach an element').not.toBeNull();
+        expect(info.visible, `focus indicator visible on ${info.key}`).toBe(true);
+        seen.add(info.key);
+      }
+      expect(seen.size).toBeGreaterThan(1);
+    });
+
+    test('no serious or critical axe violations', async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/${demo}/`);
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+      expect(serious.map((v) => `${v.id}: ${v.nodes.length} nodes`)).toEqual([]);
+    });
+
+    test('reduced motion: content is complete and nothing animates continuously', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/${demo}/`);
+      await page.waitForTimeout(300);
+      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length);
+      expect(running, 'infinite animations under reduced motion').toBe(0);
+      await expect(page.locator('h1')).toBeVisible();
+    });
+
+    test('visual regression (where a baseline exists for this platform)', async ({ page }, info) => {
+      const baseline = info.snapshotPath(`${demo}.png`);
+      test.skip(!fs.existsSync(baseline) && info.config.updateSnapshots === 'none', `no ${process.platform} baseline; create with npm run e2e:update`);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/${demo}/?still=1`);
+      await page.waitForLoadState('networkidle');
+      await expect(page).toHaveScreenshot(`${demo}.png`);
+    });
+
+    test('screenshots', async ({ page }) => {
+      test.skip(!SHOTS, 'set CAPTURE_SHOTS=1 to write review screenshots');
+      const dir = path.resolve('docs/screenshots');
+      fs.mkdirSync(dir, { recursive: true });
+      for (const [name, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
+        await page.setViewportSize({ width: w, height: h });
+        await page.goto(`/${demo}/?still=1`);
+        await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: path.join(dir, `${demo}-${name}.png`) });
+      }
+    });
+  });
+}
