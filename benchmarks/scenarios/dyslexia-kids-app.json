@@ -1,7 +1,7 @@
 {
   "id": "dyslexia-kids-app",
   "brief": "A playful learning app for children with dyslexia: phonics games and reading practice on tablets.",
-  "holdout": true,
+  "holdout": false,
   "expect": {
     "category": "mobile-app",
     "intensity": [1, 3],

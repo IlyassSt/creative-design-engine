@@ -6,7 +6,7 @@ summary: "Continuous tone rendered as a regular grid of dots whose size varies w
 categories: [marketing, ecommerce, portfolio, storytelling, event-platform, motion-graphics]
 avoid: [dashboard, desktop-app, ai-assistant]
 intensity: [2, 4]
-keywords: [halftone, halftone dots, print, zine, comic, newsprint, riso, screen print, ben-day]
+keywords: [halftone, halftone dots, zine, comic, newsprint, riso, screen print, ben-day]
 cost: low
 related: [styles/risograph-print, styles/dithered-imagery, styles/duotone-imagery, styles/dot-matrix, techniques/image-treatment, techniques/svg-filters]
 ---

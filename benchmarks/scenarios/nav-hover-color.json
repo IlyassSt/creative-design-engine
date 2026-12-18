@@ -1,0 +1,9 @@
+{
+  "id": "nav-hover-color",
+  "brief": "Tweak the hover color on the nav links.",
+  "holdout": true,
+  "expect": {
+    "task": "quick",
+    "size": "micro"
+  }
+}

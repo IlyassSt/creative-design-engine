@@ -6,7 +6,7 @@ summary: "Contour lines tracing equal elevations of a real or procedural terrain
 categories: [marketing, portfolio, storytelling, event-platform, saas, corporate]
 avoid: [dashboard]
 intensity: [1, 3]
-keywords: [topographic, topography, contour lines, contours, terrain, elevation map, isolines, map pattern]
+keywords: [topographic, topography, contour lines, contours, terrain, elevation map, isolines, map pattern, expedition, hiking]
 cost: low
 related: [styles/blueprint-grids, styles/monochrome-landscapes, techniques/svg-filters, techniques/canvas-2d, techniques/shader-backgrounds, disciplines/data-visualization]
 ---

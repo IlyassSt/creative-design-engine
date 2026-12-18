@@ -1,7 +1,7 @@
 {
   "id": "animation-library-choice",
   "brief": "Which animation library should I use for scroll effects on a Next.js marketing site?",
-  "holdout": true,
+  "holdout": false,
   "expect": {
     "task": "discover-resources",
     "category": "marketing",

@@ -6,7 +6,7 @@ summary: "Soft volumetric clouds and open sky gradients used as calm, spacious b
 categories: [marketing, ai-assistant, storytelling, portfolio, event-platform, mobile-app, immersive-3d]
 avoid: [dashboard]
 intensity: [1, 4]
-keywords: [clouds, sky, cloudy, dreamy, heavenly, soft sky, sky gradient, volumetric clouds, atmosphere]
+keywords: [clouds, sky, cloudy, dreamy, heavenly, soft sky, sky gradient, volumetric clouds, atmosphere, aviation]
 cost: low
 related: [styles/impressionist-paintings, styles/blurred-photography, styles/grainy-gradients, styles/noise-textures, techniques/shader-backgrounds, techniques/image-treatment, disciplines/color]
 ---

@@ -1,7 +1,7 @@
 {
   "id": "er-triage-cinematic",
   "brief": "Hospital emergency-room triage dashboard, but the client insists on a cinematic WebGL hero and animated gradients.",
-  "holdout": true,
+  "holdout": false,
   "expect": {
     "category": "dashboard",
     "intensity": [0, 2],

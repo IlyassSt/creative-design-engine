@@ -1,0 +1,11 @@
+{
+  "id": "meditation-commuters",
+  "brief": "A meditation app for anxious commuters with a guided breathing animation.",
+  "holdout": true,
+  "expect": {
+    "category": "mobile-app",
+    "intensity": [1, 3],
+    "include": ["motion/interface-motion"],
+    "exclude": ["styles/lens-distortion", "techniques/three-d-scenes"]
+  }
+}

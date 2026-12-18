@@ -6,7 +6,7 @@ summary: "Broken-color brushwork, visible strokes and soft light used as imagery
 categories: [portfolio, storytelling, event-platform, marketing, motion-graphics]
 avoid: [dashboard, saas, desktop-app]
 intensity: [2, 4]
-keywords: [impressionist, painterly, brushstroke, oil painting, monet, watercolor, painted background, artistic]
+keywords: [impressionist, painterly, brushstroke, oil painting, monet, watercolor, painted background]
 cost: medium
 related: [styles/paper-textures, styles/grainy-gradients, styles/cloudy-skies, styles/blurred-photography, techniques/image-treatment, techniques/shader-backgrounds, disciplines/color]
 ---

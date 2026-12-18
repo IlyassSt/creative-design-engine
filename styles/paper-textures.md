@@ -6,7 +6,7 @@ summary: "Surfaces that carry the fibers, tooth, warmth and small imperfections 
 categories: [storytelling, portfolio, marketing, ecommerce, event-platform, corporate]
 avoid: [dashboard, desktop-app]
 intensity: [1, 3]
-keywords: [paper, paper texture, kraft, newsprint, recycled paper, stationery, editorial, print feel, deckled]
+keywords: [paper, paper texture, kraft, newsprint, recycled paper, stationery, print feel, deckled]
 cost: low
 related: [styles/noise-textures, styles/halftone, styles/risograph-print, styles/felt-textures, disciplines/typography, techniques/image-treatment]
 ---

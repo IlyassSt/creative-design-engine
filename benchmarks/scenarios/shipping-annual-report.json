@@ -1,0 +1,10 @@
+{
+  "id": "shipping-annual-report",
+  "brief": "Annual report microsite for a shipping company with interactive charts of emissions and fleet renewal.",
+  "holdout": true,
+  "expect": {
+    "category_any": ["corporate", "storytelling"],
+    "include": ["disciplines/data-visualization"],
+    "exclude": ["styles/iridescent-3d"]
+  }
+}

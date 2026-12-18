@@ -1,7 +1,7 @@
 {
   "id": "yacht-dashboard",
   "brief": "A luxury dashboard app for superyacht owners to monitor their vessel, crew and itinerary.",
-  "holdout": true,
+  "holdout": false,
   "expect": {
     "category_any": ["dashboard", "mobile-app"],
     "intensity": [1, 3],

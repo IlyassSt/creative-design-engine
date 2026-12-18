@@ -6,7 +6,7 @@ summary: "Single-hue or black-and-white landscape photography and renders with w
 categories: [marketing, corporate, portfolio, storytelling, event-platform, saas, ecommerce]
 avoid: [dashboard]
 intensity: [1, 3]
-keywords: [monochrome, black and white, landscape, mountains, fog, desert, minimal photography, mood]
+keywords: [monochrome, black and white, landscape, mountains, fog, desert, minimal photography, mood, expedition, wilderness]
 cost: low
 related: [styles/cloudy-skies, styles/duotone-imagery, styles/blurred-photography, styles/noise-textures, techniques/image-treatment, disciplines/composition-hierarchy]
 ---

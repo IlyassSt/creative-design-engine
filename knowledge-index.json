@@ -1186,7 +1186,8 @@
         "soft sky",
         "sky gradient",
         "volumetric clouds",
-        "atmosphere"
+        "atmosphere",
+        "aviation"
       ],
       "cost": "low",
       "related": [
@@ -1200,7 +1201,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1571
+      "tokens": 1573
     },
     {
       "id": "styles/dithered-imagery",
@@ -1565,7 +1566,6 @@
       "keywords": [
         "halftone",
         "halftone dots",
-        "print",
         "zine",
         "comic",
         "newsprint",
@@ -1584,7 +1584,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1841
+      "tokens": 1839
     },
     {
       "id": "styles/impressionist-paintings",
@@ -1616,8 +1616,7 @@
         "oil painting",
         "monet",
         "watercolor",
-        "painted background",
-        "artistic"
+        "painted background"
       ],
       "cost": "medium",
       "related": [
@@ -1631,7 +1630,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1744
+      "tokens": 1741
     },
     {
       "id": "styles/iridescent-3d",
@@ -1820,7 +1819,9 @@
         "fog",
         "desert",
         "minimal photography",
-        "mood"
+        "mood",
+        "expedition",
+        "wilderness"
       ],
       "cost": "low",
       "related": [
@@ -1833,7 +1834,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1656
+      "tokens": 1662
     },
     {
       "id": "styles/noise-textures",
@@ -1909,7 +1910,6 @@
         "newsprint",
         "recycled paper",
         "stationery",
-        "editorial",
         "print feel",
         "deckled"
       ],
@@ -1924,7 +1924,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1784
+      "tokens": 1782
     },
     {
       "id": "styles/pixel-mosaics",
@@ -2200,7 +2200,9 @@
         "terrain",
         "elevation map",
         "isolines",
-        "map pattern"
+        "map pattern",
+        "expedition",
+        "hiking"
       ],
       "cost": "low",
       "related": [
@@ -2213,7 +2215,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1695
+      "tokens": 1700
     },
     {
       "id": "styles/water-caustics",

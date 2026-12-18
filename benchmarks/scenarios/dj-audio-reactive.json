@@ -1,0 +1,11 @@
+{
+  "id": "dj-audio-reactive",
+  "brief": "Generative audio-reactive visuals for a techno DJ set, projected on stage.",
+  "holdout": true,
+  "expect": {
+    "category_any": ["motion-graphics", "immersive-3d"],
+    "intensity": [4, 5],
+    "include": ["motion/audiovisual-sync"],
+    "resources_include": ["web-audio-api"]
+  }
+}
