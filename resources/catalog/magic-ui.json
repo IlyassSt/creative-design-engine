@@ -1,0 +1,86 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "Each effect is small, but stacking several animated components on one page multiplies main-thread work."
+  },
+  "id": "magic-ui",
+  "name": "Magic UI",
+  "kind": "ui-components",
+  "url": "https://magicui.design",
+  "repo": "https://github.com/magicuidesign/magicui",
+  "summary": "Animated React/Tailwind components (marquees, number tickers, shimmer buttons, animated backgrounds) distributed as a shadcn-format registry, aimed at marketing pages.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "Free components are MIT; a separate paid Pro templates offering has its own terms."
+  },
+  "distribution": "registry",
+  "packages": [
+    "@magicuidesign/mcp"
+  ],
+  "registry": "https://magicui.design/r/registry.json",
+  "mcp": "@magicuidesign/mcp",
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "tailwindcss",
+    "motion"
+  ],
+  "techniques": [
+    "animated backgrounds",
+    "text effects",
+    "marquee",
+    "number ticker",
+    "shimmer"
+  ],
+  "categories": [
+    "marketing",
+    "saas",
+    "ecommerce",
+    "portfolio",
+    "event-platform"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "desktop-app"
+  ],
+  "intensity": [
+    2,
+    4
+  ],
+  "role": "effect-components",
+  "alternatives": [
+    "aceternity-ui",
+    "react-bits",
+    "animate-ui",
+    "motion-primitives",
+    "cult-ui"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Check each component for prefers-reduced-motion handling before shipping; add it where missing."
+  },
+  "integration": {
+    "install": "npx shadcn@latest add \"https://magicui.design/r/marquee.json\""
+  },
+  "verified_facts": [
+    "Registry index at https://magicui.design/r/registry.json listed 258 items on 2026-12-18.",
+    "Official MCP server published on npm as @magicuidesign/mcp (MIT)."
+  ],
+  "recommendations": [
+    "Pick one or two effects that express the identity; a page assembled from many effect components reads as a template.",
+    "Treat as a starting point to restyle, not a finished look."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://magicui.design/r/registry.json",
+      "https://www.npmjs.com/package/@magicuidesign/mcp"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": []
+}

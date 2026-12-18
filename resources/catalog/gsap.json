@@ -1,0 +1,93 @@
+{
+  "performance": {
+    "cost": "medium",
+    "bundle": "core ~25 KB gzip; plugins additional",
+    "notes": "Very efficient engine; the risk is scroll-linked work on layout properties and too many ScrollTriggers."
+  },
+  "id": "gsap",
+  "name": "GSAP",
+  "kind": "animation",
+  "url": "https://gsap.com",
+  "repo": "https://github.com/greensock/GSAP",
+  "summary": "Framework-agnostic timeline animation engine with ScrollTrigger, SplitText, MorphSVG and other plugins, all free to use; the reference tool for choreographed scroll and timeline work.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Webflow \"Standard No Charge\" license, not OSI open source. Free including all plugins; prohibited in no-code visual animation builders that compete with Webflow."
+  },
+  "distribution": "npm",
+  "packages": [
+    "gsap",
+    "@gsap/react"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "next",
+    "vue",
+    "svelte",
+    "astro",
+    "angular"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "timeline",
+    "scroll choreography",
+    "scrolltrigger",
+    "split text",
+    "kinetic typography",
+    "svg morph",
+    "flip transitions"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "ecommerce",
+    "storytelling",
+    "motion-graphics",
+    "immersive-3d",
+    "event-platform"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "desktop-app"
+  ],
+  "intensity": [
+    2,
+    5
+  ],
+  "role": "animation-engine",
+  "conflicts_with": [
+    "animejs"
+  ],
+  "alternatives": [
+    "motion",
+    "animejs"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Use gsap.matchMedia() with (prefers-reduced-motion: reduce) to provide a static path."
+  },
+  "integration": {
+    "install": "npm i gsap @gsap/react",
+    "example": "gsap.matchMedia().add(\"(prefers-reduced-motion: no-preference)\", () => { gsap.from(\".title\", { y: 40, opacity: 0 }); });"
+  },
+  "verified_facts": [
+    "npm license field reads \"Standard 'no charge' license\"; GitHub reports no SPDX license.",
+    "Pricing page states GSAP is free for all users including every plugin (SplitText, MorphSVG, ScrollSmoother)."
+  ],
+  "recommendations": [
+    "Choose for multi-step timelines and scroll choreography; do not add it alongside Motion or Anime.js without a distinct job for each.",
+    "Do not describe it as MIT or open source in project documentation."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/gsap",
+      "https://gsap.com/pricing",
+      "https://gsap.com/standard-license"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  }
+}

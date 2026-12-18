@@ -1,0 +1,77 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Adds a per-frame loop; conflicts with CSS scroll-snap and nested scroll containers if not configured."
+  },
+  "id": "lenis",
+  "name": "Lenis",
+  "kind": "scroll",
+  "url": "https://lenis.darkroom.engineering",
+  "repo": "https://github.com/darkroomengineering/lenis",
+  "summary": "Small smooth-scroll library that interpolates native scroll position, commonly paired with GSAP ScrollTrigger for scroll-choreographed sites.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "lenis"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "next",
+    "vue",
+    "astro"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "smooth scroll",
+    "scroll choreography",
+    "scroll snapping"
+  ],
+  "categories": [
+    "portfolio",
+    "storytelling",
+    "marketing",
+    "ecommerce"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas",
+    "desktop-app",
+    "mobile-app",
+    "corporate"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "smooth-scroll",
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "No built-in reduced-motion option documented: do not initialise it when prefers-reduced-motion is set. Smoothing can disorient some users."
+  },
+  "integration": {
+    "install": "npm i lenis"
+  },
+  "verified_facts": [
+    "The package is now \"lenis\" (1.3.31); @studio-freight/lenis is deprecated.",
+    "README documents no reduced-motion option."
+  ],
+  "recommendations": [
+    "Use only on narrative, scroll-led experiences; never on apps, dashboards or long documents where native scroll physics matter."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/lenis",
+      "https://github.com/darkroomengineering/lenis"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": [],
+  "alternatives": []
+}

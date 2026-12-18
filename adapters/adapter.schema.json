@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent adapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "agents", "verified", "sources", "project", "global"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "agents": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "verified": { "type": "string", "format": "date" },
+    "sources": { "type": "array", "items": { "type": "string", "format": "uri" }, "minItems": 1 },
+    "notes": { "type": "string" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skill_dir": { "type": ["string", "null"] },
+        "block_file": { "type": ["string", "null"] },
+        "rule_file": { "type": ["string", "null"] },
+        "rule_template": { "type": ["string", "null"] }
+      }
+    },
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skill_dirs": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

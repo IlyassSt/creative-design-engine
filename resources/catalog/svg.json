@@ -1,0 +1,73 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "Filters are rasterized on the CPU in some browsers; avoid animating filter attributes over large areas."
+  },
+  "kind": "graphics-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "svg",
+  "name": "SVG (with filters and SMIL-free animation)",
+  "url": "https://developer.mozilla.org/docs/Web/SVG",
+  "summary": "Resolution-independent vector graphics with filters (feTurbulence, feDisplacementMap, feColorMatrix) for textures, grain, displacement and duotone without WebGL.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "svg filters",
+    "noise textures",
+    "grain",
+    "duotone",
+    "topographic lines",
+    "shape morphing",
+    "icons"
+  ],
+  "categories": [
+    "marketing",
+    "corporate",
+    "portfolio",
+    "ecommerce",
+    "saas",
+    "dashboard",
+    "ai-assistant",
+    "event-platform",
+    "storytelling",
+    "mobile-app",
+    "desktop-app",
+    "motion-graphics"
+  ],
+  "intensity": [
+    0,
+    5
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Provide title/desc or aria-label for meaningful graphics; aria-hidden for decoration."
+  },
+  "verified_facts": [
+    "SVG 1.1 filters are supported in all evergreen browsers."
+  ],
+  "recommendations": [
+    "Use feTurbulence for static grain and paper texture before reaching for a shader."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://developer.mozilla.org/docs/Web/SVG",
+      "https://developer.mozilla.org/docs/Web/SVG/Element/feTurbulence"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

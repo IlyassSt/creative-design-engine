@@ -1,0 +1,63 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Runs on the UI thread, so animations survive JS-thread work."
+  },
+  "id": "react-native-reanimated",
+  "name": "React Native Reanimated",
+  "kind": "animation",
+  "url": "https://docs.swmansion.com/react-native-reanimated/",
+  "repo": "https://github.com/software-mansion/react-native-reanimated",
+  "summary": "The standard animation library for React Native, running animations on the UI thread with springs, layout animations and gesture integration.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "react-native-reanimated"
+  ],
+  "frameworks": [
+    "react-native"
+  ],
+  "dependencies": [
+    "react-native-worklets"
+  ],
+  "techniques": [
+    "springs",
+    "layout animation",
+    "gesture-driven motion",
+    "interface motion"
+  ],
+  "categories": [
+    "mobile-app"
+  ],
+  "intensity": [
+    0,
+    4
+  ],
+  "role": "animation-engine",
+  "accessibility": {
+    "reduced_motion": "built-in",
+    "notes": "Provides useReducedMotion() and ReduceMotion configuration on animations."
+  },
+  "verified_facts": [
+    "MIT licensed; maintained by Software Mansion."
+  ],
+  "recommendations": [
+    "Default for React Native motion; follow platform timing (iOS springs, Android M3 motion tokens)."
+  ],
+  "provenance": {
+    "retrieval_method": "github",
+    "sources": [
+      "https://github.com/software-mansion/react-native-reanimated"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "Version and reduced-motion API details not re-fetched in this pass."
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

@@ -1,0 +1,84 @@
+{
+  "performance": {
+    "cost": "high",
+    "bundle": "~150 KB+ gzip core",
+    "notes": "GPU fill-rate, draw calls and texture memory dominate; cap devicePixelRatio at 2 and pause when off-screen."
+  },
+  "id": "threejs",
+  "name": "three.js",
+  "kind": "3d",
+  "url": "https://threejs.org",
+  "repo": "https://github.com/mrdoob/three.js",
+  "summary": "The dominant JavaScript 3D library for WebGL and, via three/webgpu and the TSL shading language, WebGPU; scenes, materials, lighting, post-processing and loaders.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "three"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro",
+    "any"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "3d scenes",
+    "shader backgrounds",
+    "materials and lighting",
+    "postprocessing",
+    "iridescent 3d",
+    "webgpu",
+    "particles"
+  ],
+  "categories": [
+    "immersive-3d",
+    "portfolio",
+    "ecommerce",
+    "marketing",
+    "storytelling",
+    "motion-graphics"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas",
+    "corporate",
+    "desktop-app"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "3d-engine",
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Canvas content is invisible to assistive technology: provide equivalent DOM content, a static fallback and a reduced-motion state."
+  },
+  "integration": {
+    "install": "npm i three",
+    "example": "import * as THREE from \"three\"; // or \"three/webgpu\" with WebGL2 fallback"
+  },
+  "verified_facts": [
+    "three 0.187 exports three, three/webgpu and three/tsl."
+  ],
+  "recommendations": [
+    "Use only when spatial depth carries meaning (product form, place, sculpture); a 2D canvas or CSS is enough for flat atmospheric backgrounds."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/three",
+      "https://github.com/mrdoob/three.js"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": [],
+  "alternatives": []
+}

@@ -1,0 +1,70 @@
+{
+  "performance": {
+    "cost": "medium",
+    "bundle": "~250 KB min (full player)",
+    "notes": "SVG renderer struggles with complex files; canvas renderer is faster."
+  },
+  "id": "lottie",
+  "name": "lottie-web",
+  "kind": "vector-animation",
+  "url": "https://airbnb.io/lottie",
+  "repo": "https://github.com/airbnb/lottie-web",
+  "summary": "The original After Effects (Bodymovin JSON) player for the web; still widely used but in low-maintenance mode.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "lottie-web"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "vue",
+    "any"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "vector animation playback",
+    "after effects export",
+    "icon animation"
+  ],
+  "categories": [
+    "marketing",
+    "saas",
+    "mobile-app",
+    "ecommerce",
+    "ai-assistant"
+  ],
+  "intensity": [
+    1,
+    4
+  ],
+  "role": "vector-playback",
+  "alternatives": [
+    "dotlottie"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Pause or show a static frame under reduced motion; provide text alternatives for meaningful animations."
+  },
+  "verified_facts": [
+    "Last push to the repository was in 2025-09; 5.13.0 is the latest npm version as of 2026-12-18."
+  ],
+  "recommendations": [
+    "Prefer dotLottie for new work; keep lottie-web only where it is already installed."
+  ],
+  "provenance": {
+    "retrieval_method": "github",
+    "sources": [
+      "https://github.com/airbnb/lottie-web",
+      "https://www.npmjs.com/package/lottie-web"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

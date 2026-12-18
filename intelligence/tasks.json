@@ -4,7 +4,7 @@
   "sizes": {
     "micro": { "max_modules": 2, "process": ["Understand", "Implement", "Verify"], "prompt_sections": ["direction", "constraints"] },
     "small": { "max_modules": 5, "process": ["Understand", "Specify", "Implement", "Verify"], "prompt_sections": ["direction", "context", "implementation", "constraints", "verification"] },
-    "standard": { "max_modules": 9, "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"], "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"] },
+    "standard": { "max_modules": 10, "process": ["Discover", "Understand", "Art direct", "Specify", "Implement", "Inspect", "Verify"], "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"] },
     "major": { "max_modules": 14, "process": ["Discover", "Understand", "Art direct", "Explore", "Specify", "Implement", "Inspect", "Refine", "Verify"], "prompt_sections": ["direction", "context", "composition", "visual_system", "interaction", "motion", "implementation", "constraints", "verification"] }
   },
   "micro_signals": ["button", "padding", "margin", "spacing", "color of", "font size", "typo", "align", "border", "icon size", "hover state", "fix the", "small fix", "tweak", "nudge", "one component", "rename", "tooltip", "focus ring"],

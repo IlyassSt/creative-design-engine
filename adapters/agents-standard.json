@@ -1,0 +1,16 @@
+{
+  "id": "agents",
+  "name": "Agent Skills standard location (.agents/skills) + AGENTS.md",
+  "agents": ["OpenAI Codex", "Cursor", "OpenCode", "Google Antigravity", "Gemini CLI", "GitHub Copilot"],
+  "verified": "2026-12-18",
+  "sources": [
+    "https://agentskills.io/specification",
+    "https://learn.chatgpt.com/docs/build-skills", "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    "https://opencode.ai/docs/skills/",
+    "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills",
+    "https://geminicli.com/docs/cli/skills/"
+  ],
+  "notes": "One copy in .agents/skills is discovered by Codex, Cursor, OpenCode, Antigravity, Gemini CLI and Copilot. A short managed block in AGENTS.md points agents to the skill and to CREATIVE.md; this matters for Codex, which since CLI 0.176 omits skill descriptions from the initial skill list. Antigravity's IDE reads global skills from ~/.gemini/config/skills rather than ~/.agents/skills.",
+  "project": { "skill_dir": ".agents/skills/creative-design-engine", "block_file": "AGENTS.md", "rule_file": null, "rule_template": null },
+  "global": { "skill_dirs": ["~/.agents/skills/creative-design-engine", "~/.gemini/config/skills/creative-design-engine"] }
+}

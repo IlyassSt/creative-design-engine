@@ -1,0 +1,3938 @@
+{
+  "version": 1,
+  "generated_by": "creative index",
+  "modules": [
+    {
+      "id": "core/anti-patterns",
+      "type": "core",
+      "title": "Contextual anti-patterns",
+      "summary": "Recognisable template and generic-AI patterns, why they fail, when they are actually fine, and what to do instead; detectable ones are checked by creative audit.",
+      "path": "core/anti-patterns.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/principles",
+        "methodologies/design-critique",
+        "disciplines/color",
+        "disciplines/typography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1019
+    },
+    {
+      "id": "core/intensity-model",
+      "type": "core",
+      "title": "Creative intensity model",
+      "summary": "A 0–5 scale from functional to experimental that sets how far creative expression may go for a project or surface, with category envelopes and rules for conflicts.",
+      "path": "core/intensity-model.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/principles",
+        "intelligence/classification",
+        "intelligence/decision-engine",
+        "motion/interface-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1026
+    },
+    {
+      "id": "core/principles",
+      "type": "core",
+      "title": "Design principles",
+      "summary": "The eleven principles that govern every decision the engine makes, each stated with the failure it prevents and how to check you followed it.",
+      "path": "core/principles.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/intensity-model",
+        "core/anti-patterns",
+        "core/process",
+        "methodologies/art-direction"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1274
+    },
+    {
+      "id": "core/process",
+      "type": "core",
+      "title": "The creative process, scaled to the task",
+      "summary": "Discover → Understand → Art direct → Explore → Specify → Implement → Inspect → Refine → Verify, and the shorter paths used for standard, small and micro tasks.",
+      "path": "core/process.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/principles",
+        "intelligence/decision-engine",
+        "workflows/quick-task",
+        "workflows/design-page-or-component"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 800
+    },
+    {
+      "id": "intelligence/classification",
+      "type": "intelligence",
+      "title": "Project and task classification",
+      "summary": "The thirteen project categories, sixteen task kinds and four task sizes the router uses, how each is detected, and how ambiguity is surfaced instead of hidden.",
+      "path": "intelligence/classification.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "intelligence/project-discovery",
+        "intelligence/decision-engine",
+        "core/intensity-model"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 899
+    },
+    {
+      "id": "intelligence/decision-engine",
+      "type": "intelligence",
+      "title": "Decision engine and manual routing",
+      "summary": "How the router selects knowledge modules and resources with reasons and trade-offs, and a manual routing table for agents that cannot run Node.",
+      "path": "intelligence/decision-engine.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "intelligence/classification",
+        "core/intensity-model",
+        "workflows/discover-resources",
+        "methodologies/prompt-engineering"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1216
+    },
+    {
+      "id": "intelligence/project-discovery",
+      "type": "intelligence",
+      "title": "Project discovery",
+      "summary": "How to inspect a new or existing project before design work — stack, purpose, audience, identity, constraints, assets — with the automated and manual steps for each.",
+      "path": "intelligence/project-discovery.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "intelligence/classification",
+        "intelligence/decision-engine",
+        "workflows/initialize-project",
+        "workflows/audit-project"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 853
+    },
+    {
+      "id": "disciplines/accessibility",
+      "type": "discipline",
+      "title": "Accessibility",
+      "summary": "WCAG 2.2 AA in practice: contrast, target size (2.5.8), focus visibility and appearance, reflow, reduced motion, semantics and keyboard support, verified with axe and manual keyboard testing.",
+      "path": "disciplines/accessibility.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "all"
+      ],
+      "intensity": null,
+      "keywords": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "contrast",
+        "keyboard",
+        "screen reader",
+        "focus",
+        "aria",
+        "reduced motion",
+        "target size"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/color",
+        "disciplines/interaction-design",
+        "disciplines/responsive-layout",
+        "motion/reduced-motion",
+        "core/principles"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2145
+    },
+    {
+      "id": "disciplines/color",
+      "type": "discipline",
+      "title": "Color",
+      "summary": "Building palettes in OKLCH, assigning semantic roles, balancing dominance (60/30/10 as a flexible guide), and meeting WCAG 2.2 contrast with APCA as an advisory check.",
+      "path": "disciplines/color.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "explore",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [
+        "color",
+        "colour",
+        "palette",
+        "oklch",
+        "contrast",
+        "dark mode",
+        "theme",
+        "semantic colors",
+        "60/30/10",
+        "apca",
+        "wcag contrast"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/design-tokens",
+        "disciplines/accessibility",
+        "disciplines/data-visualization",
+        "disciplines/composition-hierarchy",
+        "methodologies/art-direction"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1978
+    },
+    {
+      "id": "disciplines/composition-hierarchy",
+      "type": "discipline",
+      "title": "Composition and hierarchy",
+      "summary": "Arranging elements so the eye reads them in the intended order: one focal point, contrast in few dimensions, grouping, scanning patterns and deliberate tension.",
+      "path": "disciplines/composition-hierarchy.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "explore",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "recreate",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "composition",
+        "hierarchy",
+        "visual hierarchy",
+        "focal point",
+        "layout",
+        "balance",
+        "emphasis",
+        "scanning",
+        "gestalt",
+        "whitespace"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/grid-systems",
+        "disciplines/information-architecture",
+        "methodologies/art-direction",
+        "methodologies/design-critique",
+        "core/principles"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1703
+    },
+    {
+      "id": "disciplines/data-visualization",
+      "type": "discipline",
+      "title": "Data visualization",
+      "summary": "Choosing charts by the question asked, color that encodes data (and status never by color alone), tabular figures, density, labelling and accessible alternatives for dashboards and reports.",
+      "path": "disciplines/data-visualization.md",
+      "categories": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "ai-assistant",
+        "desktop-app",
+        "mobile-app",
+        "storytelling",
+        "marketing"
+      ],
+      "avoid": [],
+      "tasks": [
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "data visualization",
+        "charts",
+        "graphs",
+        "dashboard",
+        "kpi",
+        "sparkline",
+        "tabular numbers",
+        "chart colors",
+        "legend",
+        "data density"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/color",
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "disciplines/accessibility",
+        "templates/prompts/business-dashboard"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1966
+    },
+    {
+      "id": "disciplines/design-tokens",
+      "type": "discipline",
+      "title": "Design tokens",
+      "summary": "Primitive, semantic and component token layers; naming conventions; CSS custom properties; the W3C DTCG format; and how theming, density and modes flow through them.",
+      "path": "disciplines/design-tokens.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "specify",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [
+        "design tokens",
+        "tokens",
+        "css variables",
+        "custom properties",
+        "theming",
+        "dtcg",
+        "style dictionary",
+        "semantic tokens",
+        "design system",
+        "dark mode"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/color",
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/platform-conventions",
+        "workflows/establish-design-system",
+        "templates/prompts/design-system"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1818
+    },
+    {
+      "id": "disciplines/grid-systems",
+      "type": "discipline",
+      "title": "Grid systems",
+      "summary": "Column, modular, baseline and content-out grids in CSS Grid and subgrid: choosing column counts, gutters and margins, and breaking the grid intentionally.",
+      "path": "disciplines/grid-systems.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "recreate",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "grid",
+        "layout grid",
+        "columns",
+        "gutters",
+        "css grid",
+        "subgrid",
+        "12 column",
+        "modular grid",
+        "alignment",
+        "container"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/spacing-rhythm",
+        "disciplines/composition-hierarchy",
+        "disciplines/responsive-layout",
+        "disciplines/typography",
+        "styles/blueprint-grids"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1686
+    },
+    {
+      "id": "disciplines/information-architecture",
+      "type": "discipline",
+      "title": "Information architecture",
+      "summary": "Structuring content and navigation so people can find, understand and predict where things are: content inventories, grouping, labelling, navigation patterns and wayfinding.",
+      "path": "disciplines/information-architecture.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "redesign",
+        "design",
+        "review",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "information architecture",
+        "ia",
+        "navigation",
+        "sitemap",
+        "menu",
+        "structure",
+        "labels",
+        "findability",
+        "wayfinding",
+        "content strategy"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/composition-hierarchy",
+        "disciplines/interaction-design",
+        "disciplines/platform-conventions",
+        "intelligence/project-discovery"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1750
+    },
+    {
+      "id": "disciplines/interaction-design",
+      "type": "discipline",
+      "title": "Interaction design",
+      "summary": "Affordances, feedback, states, response-time budgets, forms, errors and recovery: designing how an interface behaves, not only how it looks.",
+      "path": "disciplines/interaction-design.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "specify",
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [
+        "interaction design",
+        "ux",
+        "states",
+        "feedback",
+        "affordance",
+        "hover",
+        "loading",
+        "empty state",
+        "error",
+        "forms",
+        "microinteractions"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/accessibility",
+        "disciplines/information-architecture",
+        "disciplines/platform-conventions",
+        "motion/interface-motion",
+        "motion/easing-and-springs"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1818
+    },
+    {
+      "id": "disciplines/optical-alignment",
+      "type": "discipline",
+      "title": "Optical alignment",
+      "summary": "Correcting mathematically aligned elements so they look aligned: icon centering, overshoot, hanging punctuation, cap-height alignment, and padding compensation for shapes and type.",
+      "path": "disciplines/optical-alignment.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "refine",
+        "review",
+        "quick",
+        "audit",
+        "design-system"
+      ],
+      "intensity": null,
+      "keywords": [
+        "optical alignment",
+        "alignment",
+        "centering",
+        "icon alignment",
+        "overshoot",
+        "hanging punctuation",
+        "visual balance",
+        "cap height"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/composition-hierarchy",
+        "methodologies/design-critique"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1835
+    },
+    {
+      "id": "disciplines/platform-conventions",
+      "type": "discipline",
+      "title": "Platform conventions",
+      "summary": "Designing with iOS HIG, Material 3 (and when M3 Expressive fits), macOS/Windows desktop norms and web conventions so interfaces feel native and predictable on each platform.",
+      "path": "disciplines/platform-conventions.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "platform conventions",
+        "ios",
+        "human interface guidelines",
+        "material design",
+        "material 3",
+        "android",
+        "macos",
+        "windows",
+        "native",
+        "m3 expressive"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/interaction-design",
+        "disciplines/accessibility",
+        "disciplines/design-tokens",
+        "disciplines/responsive-layout",
+        "motion/easing-and-springs"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2068
+    },
+    {
+      "id": "disciplines/responsive-layout",
+      "type": "discipline",
+      "title": "Responsive layout",
+      "summary": "Content-driven breakpoints, intrinsic layout, container queries, fluid sizing, viewport units and input-aware adaptation so a design holds from 320px phones to ultrawide desktops.",
+      "path": "disciplines/responsive-layout.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [
+        "responsive",
+        "mobile",
+        "breakpoints",
+        "container queries",
+        "fluid",
+        "viewport",
+        "media queries",
+        "adaptive",
+        "reflow",
+        "mobile first"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/grid-systems",
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/accessibility",
+        "disciplines/platform-conventions"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1738
+    },
+    {
+      "id": "disciplines/spacing-rhythm",
+      "type": "discipline",
+      "title": "Spacing and rhythm",
+      "summary": "A spacing scale on a 4/8px base, internal-before-external spacing, vertical rhythm and density modes that make layouts feel consistent and grouped.",
+      "path": "disciplines/spacing-rhythm.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [
+        "spacing",
+        "padding",
+        "margin",
+        "whitespace",
+        "rhythm",
+        "spacing scale",
+        "density",
+        "gap",
+        "vertical rhythm",
+        "8px grid"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/composition-hierarchy",
+        "disciplines/grid-systems",
+        "disciplines/design-tokens",
+        "disciplines/typography",
+        "disciplines/optical-alignment"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1615
+    },
+    {
+      "id": "disciplines/typography",
+      "type": "discipline",
+      "title": "Typography",
+      "summary": "Type scales, measure, leading, optical sizing, x-height pairing, ink width and font loading — the decisions that make text readable first and expressive second.",
+      "path": "disciplines/typography.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "initialize",
+        "audit",
+        "explore",
+        "design-system",
+        "redesign",
+        "design",
+        "review",
+        "refine",
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [
+        "typography",
+        "type scale",
+        "font",
+        "line height",
+        "leading",
+        "measure",
+        "font pairing",
+        "font loading",
+        "variable font",
+        "x-height"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/optical-alignment",
+        "disciplines/spacing-rhythm",
+        "disciplines/composition-hierarchy",
+        "disciplines/design-tokens",
+        "techniques/variable-fonts",
+        "motion/kinetic-typography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2117
+    },
+    {
+      "id": "methodologies/art-direction",
+      "type": "methodology",
+      "title": "Art direction",
+      "summary": "Derive a visual identity from brand, content and audience: three mood words, references read as technique, and a one-paragraph art direction statement that every later decision is checked against.",
+      "path": "methodologies/art-direction.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "explore",
+        "design",
+        "redesign",
+        "design-system",
+        "recreate",
+        "motion-production",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "art direction",
+        "mood words",
+        "visual identity",
+        "creative direction",
+        "references",
+        "moodboard",
+        "look and feel",
+        "concept"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/creative-constraints",
+        "methodologies/design-critique",
+        "methodologies/prompt-engineering",
+        "core/principles",
+        "core/intensity-model",
+        "intelligence/project-discovery",
+        "workflows/explore-directions",
+        "disciplines/typography",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2206
+    },
+    {
+      "id": "methodologies/creative-constraints",
+      "type": "methodology",
+      "title": "Creative constraints",
+      "summary": "Choose deliberate limits (palette size, a single typeface, grid rules, a banned-moves list) so a design gains a recognizable voice and an agent stops reaching for generic defaults.",
+      "path": "methodologies/creative-constraints.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "explore",
+        "design",
+        "redesign",
+        "design-system",
+        "motion",
+        "motion-production",
+        "specify",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [
+        "constraints",
+        "limited palette",
+        "single typeface",
+        "banned list",
+        "rules",
+        "grid rules",
+        "restraint",
+        "design rules"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/art-direction",
+        "methodologies/prompt-engineering",
+        "core/anti-patterns",
+        "core/principles",
+        "disciplines/grid-systems",
+        "disciplines/color",
+        "disciplines/typography",
+        "disciplines/design-tokens"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1898
+    },
+    {
+      "id": "methodologies/design-critique",
+      "type": "methodology",
+      "title": "Design critique",
+      "summary": "Review screenshots with a severity-ranked rubric covering hierarchy, composition, typography, color, accessibility and identity, and turn every finding into an actionable, located fix.",
+      "path": "methodologies/design-critique.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "review",
+        "refine",
+        "audit",
+        "redesign",
+        "recreate"
+      ],
+      "intensity": null,
+      "keywords": [
+        "critique",
+        "review",
+        "screenshot review",
+        "feedback",
+        "design review",
+        "rubric",
+        "severity",
+        "polish"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/art-direction",
+        "methodologies/visual-specification-engineering",
+        "core/anti-patterns",
+        "disciplines/composition-hierarchy",
+        "disciplines/typography",
+        "disciplines/color",
+        "disciplines/accessibility",
+        "disciplines/spacing-rhythm",
+        "workflows/review-screenshots",
+        "workflows/refine-implementation",
+        "workflows/audit-project"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1840
+    },
+    {
+      "id": "methodologies/procedural-motion-engineering",
+      "type": "methodology",
+      "title": "Procedural motion engineering",
+      "summary": "Build motion as a pure function of time: concept, constraints, storyboard, contact sheet, seek(t) implementation, render and QA, with continuous transformations between scenes and a clear split between interface, cinematic and offline work.",
+      "path": "methodologies/procedural-motion-engineering.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "motion",
+        "motion-production",
+        "specify",
+        "learn-technique"
+      ],
+      "intensity": null,
+      "keywords": [
+        "motion graphics",
+        "procedural animation",
+        "seek",
+        "storyboard",
+        "contact sheet",
+        "render",
+        "camera",
+        "beats",
+        "deterministic",
+        "launch film",
+        "explainer"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/visual-specification-engineering",
+        "methodologies/art-direction",
+        "methodologies/creative-constraints",
+        "motion/deterministic-rendering",
+        "motion/camera-language",
+        "motion/audiovisual-sync",
+        "motion/kinetic-typography",
+        "motion/shape-morphing",
+        "motion/interface-motion",
+        "motion/reduced-motion",
+        "workflows/produce-motion-graphics",
+        "workflows/create-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2028
+    },
+    {
+      "id": "methodologies/prompt-engineering",
+      "type": "methodology",
+      "title": "Prompt engineering for design work",
+      "summary": "How the engine structures design prompts into direction, context, composition, visual system, interaction, motion, implementation, constraints and verification sections, scaled to task size, with banned lists and acceptance criteria.",
+      "path": "methodologies/prompt-engineering.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "all"
+      ],
+      "intensity": null,
+      "keywords": [
+        "prompt",
+        "prompt engineering",
+        "brief",
+        "instructions",
+        "agent prompt",
+        "prompt template",
+        "acceptance criteria",
+        "banned list"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/art-direction",
+        "methodologies/creative-constraints",
+        "methodologies/visual-specification-engineering",
+        "methodologies/procedural-motion-engineering",
+        "intelligence/decision-engine",
+        "intelligence/classification",
+        "core/process",
+        "templates/prompts/landing-page",
+        "templates/prompts/component-refinement"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2162
+    },
+    {
+      "id": "methodologies/visual-specification-engineering",
+      "type": "methodology",
+      "title": "Visual specification engineering",
+      "summary": "Turn a visual intent into a measurable spec: design frame and coordinates, clamp()-based scaling, optical type metrics, asset prep, a z-plan, measured motion, interaction tables and objective acceptance criteria.",
+      "path": "methodologies/visual-specification-engineering.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "specify",
+        "recreate",
+        "design",
+        "redesign",
+        "motion",
+        "refine",
+        "review"
+      ],
+      "intensity": null,
+      "keywords": [
+        "specification",
+        "spec",
+        "design frame",
+        "clamp",
+        "responsive scaling",
+        "pixel perfect",
+        "measurements",
+        "acceptance criteria",
+        "pixel diff",
+        "z-index",
+        "interaction table"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/procedural-motion-engineering",
+        "methodologies/design-critique",
+        "methodologies/prompt-engineering",
+        "disciplines/optical-alignment",
+        "disciplines/responsive-layout",
+        "disciplines/typography",
+        "disciplines/accessibility",
+        "motion/easing-and-springs",
+        "motion/scroll-choreography",
+        "workflows/generate-specification",
+        "workflows/recreate-reference"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2102
+    },
+    {
+      "id": "styles/ascii-art",
+      "type": "style",
+      "title": "ASCII art",
+      "summary": "Images, motion and ornament built from monospaced text characters mapped by brightness, signaling developer culture, terminals and hacker craft; strongest as a single hero or accent.",
+      "path": "styles/ascii-art.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "saas",
+        "event-platform",
+        "motion-graphics",
+        "storytelling",
+        "desktop-app"
+      ],
+      "avoid": [
+        "corporate",
+        "ecommerce"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "ascii",
+        "ascii art",
+        "text art",
+        "terminal",
+        "monospace",
+        "character art",
+        "hacker",
+        "code art",
+        "cli aesthetic"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/dot-matrix",
+        "styles/pixel-mosaics",
+        "styles/scanline-crt",
+        "styles/dithered-imagery",
+        "techniques/canvas-2d",
+        "disciplines/typography",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1511
+    },
+    {
+      "id": "styles/blueprint-grids",
+      "type": "style",
+      "title": "Blueprint Grids",
+      "summary": "Technical-drawing language of fine grid lines, construction marks, dimension labels and annotation on a flat ground, used to signal engineering precision and show how something is built.",
+      "path": "styles/blueprint-grids.md",
+      "categories": [
+        "marketing",
+        "saas",
+        "portfolio",
+        "storytelling",
+        "corporate",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "blueprint",
+        "grid lines",
+        "technical drawing",
+        "engineering",
+        "schematic",
+        "graph paper",
+        "construction lines",
+        "wireframe"
+      ],
+      "cost": "low",
+      "related": [
+        "disciplines/grid-systems",
+        "styles/topographic-lines",
+        "styles/dot-matrix",
+        "techniques/svg-filters",
+        "disciplines/typography",
+        "disciplines/composition-hierarchy"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1765
+    },
+    {
+      "id": "styles/blurred-photography",
+      "type": "style",
+      "title": "Blurred photography",
+      "summary": "Photographs with heavy defocus, motion blur or frosted diffusion used as ambient color fields behind content; broadly usable at low intensity because it adds atmosphere without adding detail.",
+      "path": "styles/blurred-photography.md",
+      "categories": [
+        "marketing",
+        "corporate",
+        "portfolio",
+        "ecommerce",
+        "saas",
+        "mobile-app",
+        "desktop-app",
+        "ai-assistant",
+        "event-platform",
+        "storytelling",
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "blur",
+        "blurred background",
+        "bokeh",
+        "defocus",
+        "out of focus",
+        "motion blur",
+        "frosted",
+        "depth of field",
+        "soft focus"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/cloudy-skies",
+        "styles/grainy-gradients",
+        "styles/noise-textures",
+        "styles/lens-distortion",
+        "techniques/image-treatment",
+        "techniques/svg-filters",
+        "disciplines/color",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1604
+    },
+    {
+      "id": "styles/cloudy-skies",
+      "type": "style",
+      "title": "Cloudy skies",
+      "summary": "Soft volumetric clouds and open sky gradients used as calm, spacious backdrops that imply possibility, lightness and scale; effective at low intensity when text sits on clear sky.",
+      "path": "styles/cloudy-skies.md",
+      "categories": [
+        "marketing",
+        "ai-assistant",
+        "storytelling",
+        "portfolio",
+        "event-platform",
+        "mobile-app",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "clouds",
+        "sky",
+        "cloudy",
+        "dreamy",
+        "heavenly",
+        "soft sky",
+        "sky gradient",
+        "volumetric clouds",
+        "atmosphere"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/impressionist-paintings",
+        "styles/blurred-photography",
+        "styles/grainy-gradients",
+        "styles/noise-textures",
+        "techniques/shader-backgrounds",
+        "techniques/image-treatment",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1571
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "type": "style",
+      "title": "Dithered Imagery",
+      "summary": "Images reduced to a tiny palette, often 1-bit, with tone simulated by ordered or error-diffusion pixel patterns, evoking early computers, e-ink and low-bandwidth web graphics.",
+      "path": "styles/dithered-imagery.md",
+      "categories": [
+        "portfolio",
+        "marketing",
+        "storytelling",
+        "event-platform",
+        "motion-graphics",
+        "ecommerce"
+      ],
+      "avoid": [
+        "dashboard",
+        "corporate",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "dither",
+        "dithering",
+        "1-bit",
+        "bayer",
+        "atkinson",
+        "floyd-steinberg",
+        "retro computer",
+        "low-fi",
+        "e-ink",
+        "pixel"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/halftone",
+        "styles/pixel-mosaics",
+        "styles/ascii-art",
+        "styles/scanline-crt",
+        "techniques/image-treatment",
+        "techniques/canvas-2d"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1828
+    },
+    {
+      "id": "styles/dot-matrix",
+      "type": "style",
+      "title": "Dot matrix",
+      "summary": "Images, type and data rendered on a fixed grid of uniform round dots, evoking LED boards, receipts and departure displays; precise, mechanical and legible when the grid is coarse enough.",
+      "path": "styles/dot-matrix.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "motion-graphics",
+        "storytelling",
+        "saas"
+      ],
+      "avoid": [
+        "corporate"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "dot matrix",
+        "led display",
+        "led board",
+        "departure board",
+        "dot grid",
+        "pixel dots",
+        "receipt printer",
+        "matrix font"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/halftone",
+        "styles/pixel-mosaics",
+        "styles/ascii-art",
+        "styles/scanline-crt",
+        "styles/dithered-imagery",
+        "techniques/canvas-2d",
+        "disciplines/typography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1601
+    },
+    {
+      "id": "styles/duotone-imagery",
+      "type": "style",
+      "title": "Duotone imagery",
+      "summary": "Photographs remapped to a two-color gradient, shadows to one brand color and highlights to another, unifying mixed imagery into a controlled system; broadly usable from restrained to bold.",
+      "path": "styles/duotone-imagery.md",
+      "categories": [
+        "marketing",
+        "corporate",
+        "portfolio",
+        "saas",
+        "event-platform",
+        "storytelling",
+        "ecommerce",
+        "mobile-app",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "duotone",
+        "two tone",
+        "gradient map",
+        "color overlay",
+        "tinted photos",
+        "monotone",
+        "brand photography",
+        "image tint"
+      ],
+      "cost": "none",
+      "related": [
+        "styles/risograph-print",
+        "styles/halftone",
+        "styles/monochrome-landscapes",
+        "styles/grainy-gradients",
+        "techniques/image-treatment",
+        "techniques/svg-filters",
+        "disciplines/color",
+        "disciplines/design-tokens"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1645
+    },
+    {
+      "id": "styles/felt-textures",
+      "type": "style",
+      "title": "Felt Textures",
+      "summary": "Soft, fibrous, matte surfaces modeled on wool felt and fabric, giving shapes and scenes a handmade, toy-like, tactile warmth with soft edges and muted color.",
+      "path": "styles/felt-textures.md",
+      "categories": [
+        "ecommerce",
+        "portfolio",
+        "storytelling",
+        "marketing",
+        "motion-graphics",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "corporate",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "felt",
+        "fabric",
+        "wool",
+        "textile",
+        "fuzzy",
+        "stop motion",
+        "handmade",
+        "craft",
+        "tactile"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/paper-textures",
+        "styles/noise-textures",
+        "styles/grass-textures",
+        "techniques/three-d-scenes",
+        "techniques/image-treatment",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1702
+    },
+    {
+      "id": "styles/fluted-glass",
+      "type": "style",
+      "title": "Fluted Glass",
+      "summary": "Reeded glass panels that slice an image or gradient into repeating vertical refraction bands, implying a physical surface between viewer and content and adding depth without new content.",
+      "path": "styles/fluted-glass.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "ecommerce",
+        "event-platform",
+        "storytelling",
+        "saas"
+      ],
+      "avoid": [
+        "dashboard",
+        "desktop-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "fluted glass",
+        "reeded glass",
+        "ribbed glass",
+        "glass refraction",
+        "frosted glass",
+        "glass panel",
+        "refraction"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/lens-distortion",
+        "styles/blurred-photography",
+        "styles/grainy-gradients",
+        "techniques/svg-filters",
+        "techniques/shader-backgrounds",
+        "techniques/image-treatment"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1895
+    },
+    {
+      "id": "styles/grainy-gradients",
+      "type": "style",
+      "title": "Grainy Gradients",
+      "summary": "Soft multi-stop or mesh color gradients overlaid with fine grain, giving large color fields a printed, atmospheric quality and eliminating the banding of smooth digital gradients.",
+      "path": "styles/grainy-gradients.md",
+      "categories": [
+        "marketing",
+        "saas",
+        "portfolio",
+        "ecommerce",
+        "event-platform",
+        "storytelling",
+        "mobile-app",
+        "ai-assistant"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "grainy gradient",
+        "gradient noise",
+        "mesh gradient",
+        "aura gradient",
+        "noisy gradient",
+        "soft gradient",
+        "blurred blobs"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/noise-textures",
+        "styles/thermal-gradients",
+        "styles/stippled-gradients",
+        "disciplines/color",
+        "techniques/svg-filters",
+        "techniques/shader-backgrounds"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1890
+    },
+    {
+      "id": "styles/grass-textures",
+      "type": "style",
+      "title": "Grass Textures",
+      "summary": "Fields of grass blades, from stylized painterly tufts to dense real-time instanced meadows that sway in wind, used to ground scenes in nature, seasons and calm open space.",
+      "path": "styles/grass-textures.md",
+      "categories": [
+        "storytelling",
+        "marketing",
+        "immersive-3d",
+        "motion-graphics",
+        "portfolio",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "grass",
+        "meadow",
+        "field",
+        "lawn",
+        "wind",
+        "nature",
+        "blades",
+        "foliage",
+        "stylized grass"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/three-d-scenes",
+        "techniques/shader-backgrounds",
+        "styles/cloudy-skies",
+        "styles/felt-textures",
+        "motion/reduced-motion",
+        "techniques/webgpu"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1810
+    },
+    {
+      "id": "styles/halftone",
+      "type": "style",
+      "title": "Halftone",
+      "summary": "Continuous tone rendered as a regular grid of dots whose size varies with darkness, borrowing the look of newspaper, comic and riso printing to give images graphic, printed character.",
+      "path": "styles/halftone.md",
+      "categories": [
+        "marketing",
+        "ecommerce",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "halftone",
+        "halftone dots",
+        "print",
+        "zine",
+        "comic",
+        "newsprint",
+        "riso",
+        "screen print",
+        "ben-day"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/risograph-print",
+        "styles/dithered-imagery",
+        "styles/duotone-imagery",
+        "styles/dot-matrix",
+        "techniques/image-treatment",
+        "techniques/svg-filters"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1841
+    },
+    {
+      "id": "styles/impressionist-paintings",
+      "type": "style",
+      "title": "Impressionist paintings",
+      "summary": "Broken-color brushwork, visible strokes and soft light used as imagery or backgrounds to signal craft, memory and warmth rather than precision.",
+      "path": "styles/impressionist-paintings.md",
+      "categories": [
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "marketing",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "impressionist",
+        "painterly",
+        "brushstroke",
+        "oil painting",
+        "monet",
+        "watercolor",
+        "painted background",
+        "artistic"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/paper-textures",
+        "styles/grainy-gradients",
+        "styles/cloudy-skies",
+        "styles/blurred-photography",
+        "techniques/image-treatment",
+        "techniques/shader-backgrounds",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1744
+    },
+    {
+      "id": "styles/iridescent-3d",
+      "type": "style",
+      "title": "Iridescent 3D",
+      "summary": "Glossy 3D forms with thin-film color shifts that change with viewing angle, like soap bubbles or holographic foil; high intensity, best for launch moments and immersive scenes, not working interfaces.",
+      "path": "styles/iridescent-3d.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "immersive-3d",
+        "motion-graphics",
+        "event-platform",
+        "storytelling"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "iridescent",
+        "holographic",
+        "thin film",
+        "pearlescent",
+        "soap bubble",
+        "rainbow sheen",
+        "chromatic 3d",
+        "holo foil",
+        "opal"
+      ],
+      "cost": "high",
+      "related": [
+        "styles/liquid-chrome",
+        "styles/thermal-gradients",
+        "styles/grainy-gradients",
+        "techniques/three-d-scenes",
+        "techniques/shader-backgrounds",
+        "techniques/webgpu",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1605
+    },
+    {
+      "id": "styles/lens-distortion",
+      "type": "style",
+      "title": "Lens distortion",
+      "summary": "Optical artifacts such as barrel and fisheye warping, chromatic aberration, refraction bulges and vignetting used to make the screen feel like a physical lens; high intensity, best for brief expressive moments.",
+      "path": "styles/lens-distortion.md",
+      "categories": [
+        "portfolio",
+        "motion-graphics",
+        "immersive-3d",
+        "storytelling",
+        "event-platform",
+        "marketing"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "lens distortion",
+        "fisheye",
+        "barrel distortion",
+        "chromatic aberration",
+        "refraction",
+        "magnifier",
+        "bulge",
+        "warp",
+        "rgb split"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/fluted-glass",
+        "styles/water-caustics",
+        "styles/blurred-photography",
+        "styles/scanline-crt",
+        "techniques/shader-backgrounds",
+        "techniques/svg-filters",
+        "techniques/three-d-scenes",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1662
+    },
+    {
+      "id": "styles/liquid-chrome",
+      "type": "style",
+      "title": "Liquid chrome",
+      "summary": "Molten, mirror-polished metal surfaces and type that reflect their environment and flow like mercury; a high-intensity Y2K and futurist material for launches, music and fashion, not for interfaces.",
+      "path": "styles/liquid-chrome.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "immersive-3d",
+        "motion-graphics",
+        "event-platform",
+        "storytelling"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "desktop-app",
+        "ai-assistant",
+        "mobile-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "liquid chrome",
+        "chrome",
+        "mercury",
+        "liquid metal",
+        "metallic",
+        "y2k",
+        "molten",
+        "mirror",
+        "reflective",
+        "chrome type"
+      ],
+      "cost": "high",
+      "related": [
+        "styles/iridescent-3d",
+        "styles/lens-distortion",
+        "styles/thermal-gradients",
+        "techniques/three-d-scenes",
+        "techniques/shader-backgrounds",
+        "techniques/svg-filters",
+        "techniques/webgpu"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1671
+    },
+    {
+      "id": "styles/monochrome-landscapes",
+      "type": "style",
+      "title": "Monochrome Landscapes",
+      "summary": "Single-hue or black-and-white landscape photography and renders with wide tonal range and empty space, used as quiet, expansive backdrops that let typography lead.",
+      "path": "styles/monochrome-landscapes.md",
+      "categories": [
+        "marketing",
+        "corporate",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "saas",
+        "ecommerce"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "monochrome",
+        "black and white",
+        "landscape",
+        "mountains",
+        "fog",
+        "desert",
+        "minimal photography",
+        "mood"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/cloudy-skies",
+        "styles/duotone-imagery",
+        "styles/blurred-photography",
+        "styles/noise-textures",
+        "techniques/image-treatment",
+        "disciplines/composition-hierarchy"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1656
+    },
+    {
+      "id": "styles/noise-textures",
+      "type": "style",
+      "title": "Noise Textures",
+      "summary": "A low-amplitude monochrome noise layer that breaks up flat digital fills, removes gradient banding and gives surfaces a material tooth without adding content.",
+      "path": "styles/noise-textures.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "ecommerce",
+        "storytelling",
+        "event-platform",
+        "mobile-app",
+        "corporate",
+        "ai-assistant"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "noise",
+        "noise texture",
+        "grain",
+        "film grain",
+        "texture overlay",
+        "banding",
+        "tactile"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/grainy-gradients",
+        "styles/paper-textures",
+        "styles/dithered-imagery",
+        "techniques/svg-filters",
+        "techniques/image-treatment",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2040
+    },
+    {
+      "id": "styles/paper-textures",
+      "type": "style",
+      "title": "Paper Textures",
+      "summary": "Surfaces that carry the fibers, tooth, warmth and small imperfections of real paper, moving a screen toward print, editorial and handmade publishing without changing the layout.",
+      "path": "styles/paper-textures.md",
+      "categories": [
+        "storytelling",
+        "portfolio",
+        "marketing",
+        "ecommerce",
+        "event-platform",
+        "corporate"
+      ],
+      "avoid": [
+        "dashboard",
+        "desktop-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "paper",
+        "paper texture",
+        "kraft",
+        "newsprint",
+        "recycled paper",
+        "stationery",
+        "editorial",
+        "print feel",
+        "deckled"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/noise-textures",
+        "styles/halftone",
+        "styles/risograph-print",
+        "styles/felt-textures",
+        "disciplines/typography",
+        "techniques/image-treatment"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1784
+    },
+    {
+      "id": "styles/pixel-mosaics",
+      "type": "style",
+      "title": "Pixel mosaics",
+      "summary": "Imagery reduced to visible square cells with limited palettes, from 8-bit sprites to large tile mosaics; reads as playful, digital-native and nostalgic, and doubles as a transition device.",
+      "path": "styles/pixel-mosaics.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "motion-graphics",
+        "storytelling",
+        "mobile-app"
+      ],
+      "avoid": [
+        "corporate",
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "pixel art",
+        "pixelated",
+        "mosaic",
+        "8-bit",
+        "16-bit",
+        "retro game",
+        "pixelate transition",
+        "blocky",
+        "tiles"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/dot-matrix",
+        "styles/dithered-imagery",
+        "styles/ascii-art",
+        "styles/scanline-crt",
+        "styles/halftone",
+        "techniques/canvas-2d",
+        "techniques/image-treatment"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1446
+    },
+    {
+      "id": "styles/risograph-print",
+      "type": "style",
+      "title": "Risograph print",
+      "summary": "Two- or three-color overprinted spot inks with grain, slight misregistration and transparent overlaps, giving a zine-like, independent and tactile character to imagery and layouts.",
+      "path": "styles/risograph-print.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "storytelling",
+        "ecommerce",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "desktop-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "risograph",
+        "riso",
+        "zine",
+        "spot color",
+        "overprint",
+        "misregistration",
+        "screen print",
+        "indie print",
+        "two color print"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/halftone",
+        "styles/duotone-imagery",
+        "styles/grainy-gradients",
+        "styles/paper-textures",
+        "styles/noise-textures",
+        "techniques/image-treatment",
+        "techniques/svg-filters",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1619
+    },
+    {
+      "id": "styles/scanline-crt",
+      "type": "style",
+      "title": "Scanline CRT",
+      "summary": "Horizontal scanlines, phosphor glow, screen curvature and occasional flicker that evoke cathode-ray monitors and analog video; potent nostalgia that carries real photosensitivity risk if flicker is animated.",
+      "path": "styles/scanline-crt.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "motion-graphics",
+        "storytelling",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "ecommerce",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "crt",
+        "scanlines",
+        "retro monitor",
+        "vhs",
+        "analog video",
+        "phosphor",
+        "terminal glow",
+        "vintage screen",
+        "broadcast"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/ascii-art",
+        "styles/dot-matrix",
+        "styles/pixel-mosaics",
+        "styles/lens-distortion",
+        "styles/noise-textures",
+        "techniques/shader-backgrounds",
+        "motion/reduced-motion",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1593
+    },
+    {
+      "id": "styles/stippled-gradients",
+      "type": "style",
+      "title": "Stippled gradients",
+      "summary": "Tone and gradients built from scattered dots of one ink whose density changes across the surface, giving engraved, hand-drawn depth to backgrounds, illustrations and shapes.",
+      "path": "styles/stippled-gradients.md",
+      "categories": [
+        "portfolio",
+        "storytelling",
+        "marketing",
+        "event-platform",
+        "corporate",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "stipple",
+        "stippling",
+        "pointillism",
+        "dotwork",
+        "engraving",
+        "scattered dots",
+        "sand texture",
+        "dot gradient"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/halftone",
+        "styles/grainy-gradients",
+        "styles/noise-textures",
+        "styles/dithered-imagery",
+        "styles/paper-textures",
+        "techniques/svg-filters",
+        "techniques/canvas-2d"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1629
+    },
+    {
+      "id": "styles/thermal-gradients",
+      "type": "style",
+      "title": "Thermal Gradients",
+      "summary": "False-color palettes borrowed from infrared and heat-map imaging, mapped onto blurred shapes, photos or shader fields to make heat, energy and presence visible.",
+      "path": "styles/thermal-gradients.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "storytelling",
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "corporate",
+        "desktop-app",
+        "ai-assistant",
+        "saas"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "thermal",
+        "thermal camera",
+        "infrared",
+        "heat map",
+        "heat vision",
+        "false color",
+        "thermal gradient"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/grainy-gradients",
+        "styles/blurred-photography",
+        "styles/noise-textures",
+        "disciplines/color",
+        "techniques/shader-backgrounds",
+        "techniques/image-treatment",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1855
+    },
+    {
+      "id": "styles/topographic-lines",
+      "type": "style",
+      "title": "Topographic Lines",
+      "summary": "Contour lines tracing equal elevations of a real or procedural terrain, used as a line-based background pattern that implies landscape, exploration, data and depth.",
+      "path": "styles/topographic-lines.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "saas",
+        "corporate"
+      ],
+      "avoid": [
+        "dashboard"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        3
+      ],
+      "keywords": [
+        "topographic",
+        "topography",
+        "contour lines",
+        "contours",
+        "terrain",
+        "elevation map",
+        "isolines",
+        "map pattern"
+      ],
+      "cost": "low",
+      "related": [
+        "styles/blueprint-grids",
+        "styles/monochrome-landscapes",
+        "techniques/svg-filters",
+        "techniques/canvas-2d",
+        "techniques/shader-backgrounds",
+        "disciplines/data-visualization"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1695
+    },
+    {
+      "id": "styles/water-caustics",
+      "type": "style",
+      "title": "Water Caustics",
+      "summary": "Shifting networks of bright, focused light lines cast by a rippling water surface, used as an expressive, animated light layer for atmosphere, summer, calm and immersion.",
+      "path": "styles/water-caustics.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "motion-graphics",
+        "immersive-3d",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "corporate",
+        "desktop-app",
+        "ai-assistant",
+        "mobile-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "caustics",
+        "water caustics",
+        "pool light",
+        "underwater",
+        "light ripples",
+        "water reflection",
+        "refracted light"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/shader-backgrounds",
+        "techniques/three-d-scenes",
+        "styles/cloudy-skies",
+        "styles/lens-distortion",
+        "motion/reduced-motion",
+        "motion/deterministic-rendering"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1852
+    },
+    {
+      "id": "techniques/canvas-2d",
+      "type": "technique",
+      "title": "Canvas 2D",
+      "summary": "The Canvas 2D API for generative graphics, particles, data-heavy drawing and pixel effects: DPR-correct setup, a time-based render loop, offscreen and worker rendering, pixel manipulation, and accessible fallbacks.",
+      "path": "techniques/canvas-2d.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "dashboard",
+        "motion-graphics",
+        "event-platform"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        5
+      ],
+      "keywords": [
+        "canvas",
+        "2d canvas",
+        "generative art",
+        "particles",
+        "pixel manipulation",
+        "offscreencanvas",
+        "creative coding",
+        "dithering"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/shader-backgrounds",
+        "techniques/image-treatment",
+        "motion/deterministic-rendering",
+        "disciplines/data-visualization",
+        "styles/dithered-imagery",
+        "styles/ascii-art",
+        "styles/dot-matrix"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2003
+    },
+    {
+      "id": "techniques/image-treatment",
+      "type": "technique",
+      "title": "Image Treatment",
+      "summary": "Making photography and imagery belong to one visual system: art-directed crops, colour grading, duotone and monochrome, grain, masking and blend modes in CSS, plus responsive formats, text-over-image contrast and alt text.",
+      "path": "techniques/image-treatment.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "ecommerce",
+        "corporate",
+        "storytelling",
+        "event-platform",
+        "saas"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        5
+      ],
+      "keywords": [
+        "image treatment",
+        "photo treatment",
+        "color grading",
+        "duotone",
+        "image overlay",
+        "art direction crop",
+        "blend mode",
+        "responsive images"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/svg-filters",
+        "techniques/canvas-2d",
+        "styles/duotone-imagery",
+        "styles/halftone",
+        "styles/blurred-photography",
+        "styles/monochrome-landscapes",
+        "disciplines/color",
+        "methodologies/art-direction"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1913
+    },
+    {
+      "id": "techniques/scroll-driven-animations",
+      "type": "technique",
+      "title": "CSS Scroll-Driven Animations",
+      "summary": "Native scroll-linked animation with animation-timeline scroll() and view(), named timelines and animation-range: compositor-run progress bars, reveals, parallax and pinned scenes without JavaScript, with safe defaults.",
+      "path": "techniques/scroll-driven-animations.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "portfolio",
+        "ecommerce",
+        "event-platform",
+        "saas",
+        "corporate"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        5
+      ],
+      "keywords": [
+        "scroll-driven animation",
+        "animation-timeline",
+        "scroll timeline",
+        "view timeline",
+        "animation-range",
+        "scroll progress",
+        "reveal on scroll",
+        "parallax css"
+      ],
+      "cost": "low",
+      "related": [
+        "motion/scroll-choreography",
+        "motion/reduced-motion",
+        "techniques/view-transitions",
+        "motion/interface-motion",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1963
+    },
+    {
+      "id": "techniques/shader-backgrounds",
+      "type": "technique",
+      "title": "Shader Backgrounds",
+      "summary": "Full-bleed GLSL fragment-shader backgrounds (gradients, noise fields, caustics, grain) rendered with a minimal WebGL setup, capped resolution, static fallbacks and pause-when-hidden behaviour.",
+      "path": "techniques/shader-backgrounds.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "immersive-3d",
+        "motion-graphics"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "shader",
+        "glsl",
+        "webgl background",
+        "fragment shader",
+        "animated gradient",
+        "noise background",
+        "mesh gradient",
+        "hero shader"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/webgpu",
+        "techniques/three-d-scenes",
+        "styles/grainy-gradients",
+        "styles/thermal-gradients",
+        "styles/water-caustics",
+        "styles/noise-textures",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2171
+    },
+    {
+      "id": "techniques/svg-filters",
+      "type": "technique",
+      "title": "SVG Filters",
+      "summary": "Using SVG filter primitives (feTurbulence, feDisplacementMap, feColorMatrix, feComponentTransfer, feGaussianBlur) for grain, distortion, duotone, gooey and edge effects on HTML and SVG, with cost control and fallbacks.",
+      "path": "techniques/svg-filters.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "ecommerce",
+        "motion-graphics"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        5
+      ],
+      "keywords": [
+        "svg filter",
+        "feturbulence",
+        "displacement map",
+        "duotone",
+        "grain",
+        "gooey effect",
+        "color matrix",
+        "distortion"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/image-treatment",
+        "techniques/shader-backgrounds",
+        "motion/shape-morphing",
+        "styles/duotone-imagery",
+        "styles/noise-textures",
+        "styles/halftone",
+        "styles/risograph-print"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2028
+    },
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "title": "3D Scenes",
+      "summary": "Real-time 3D on the web with three.js and React Three Fiber: when a scene earns its cost, a minimal renderer setup, lighting and materials, asset compression, on-demand rendering, WebGPU fallback and accessible equivalents.",
+      "path": "techniques/three-d-scenes.md",
+      "categories": [
+        "immersive-3d",
+        "marketing",
+        "ecommerce",
+        "portfolio",
+        "storytelling",
+        "event-platform"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "three.js",
+        "3d",
+        "webgl",
+        "react three fiber",
+        "gltf",
+        "product configurator",
+        "3d hero",
+        "r3f"
+      ],
+      "cost": "high",
+      "related": [
+        "motion/camera-language",
+        "techniques/webgpu",
+        "techniques/shader-backgrounds",
+        "motion/scroll-choreography",
+        "motion/reduced-motion",
+        "styles/iridescent-3d",
+        "templates/prompts/interactive-3d-scene"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2029
+    },
+    {
+      "id": "techniques/variable-fonts",
+      "type": "technique",
+      "title": "Variable Fonts",
+      "summary": "Using variable font axes (weight, width, optical size, slant, custom axes) for responsive typography, fine hierarchy, performance and motion: loading, subsetting, font-variation-settings vs high-level properties, and animation cost.",
+      "path": "techniques/variable-fonts.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        0,
+        5
+      ],
+      "keywords": [
+        "variable font",
+        "font axes",
+        "wght",
+        "opsz",
+        "font-variation-settings",
+        "responsive typography",
+        "font loading",
+        "variable type animation"
+      ],
+      "cost": "low",
+      "related": [
+        "disciplines/typography",
+        "motion/kinetic-typography",
+        "disciplines/responsive-layout",
+        "disciplines/design-tokens",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1818
+    },
+    {
+      "id": "techniques/view-transitions",
+      "type": "technique",
+      "title": "View Transitions",
+      "summary": "Same-document and cross-document View Transitions: snapshot-based crossfades and shared-element morphs with view-transition-name, custom ::view-transition pseudo-element animations, types, and reduced-motion handling.",
+      "path": "techniques/view-transitions.md",
+      "categories": [
+        "saas",
+        "ecommerce",
+        "portfolio",
+        "marketing",
+        "mobile-app",
+        "corporate",
+        "event-platform",
+        "storytelling"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "view transitions",
+        "page transition",
+        "shared element transition",
+        "startviewtransition",
+        "view-transition-name",
+        "mpa transition",
+        "route animation"
+      ],
+      "cost": "low",
+      "related": [
+        "motion/interface-motion",
+        "motion/shape-morphing",
+        "motion/reduced-motion",
+        "motion/easing-and-springs",
+        "techniques/scroll-driven-animations"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1881
+    },
+    {
+      "id": "techniques/webgpu",
+      "type": "technique",
+      "title": "WebGPU",
+      "summary": "WebGPU for compute-heavy visuals (GPU particles, simulations, large data) with WGSL: when it beats WebGL, feature detection and WebGL2 fallback, a minimal compute-plus-render example, three.js WebGPURenderer and TSL, device-loss handling.",
+      "path": "techniques/webgpu.md",
+      "categories": [
+        "immersive-3d",
+        "motion-graphics",
+        "portfolio",
+        "marketing",
+        "dashboard",
+        "storytelling"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "webgpu",
+        "wgsl",
+        "compute shader",
+        "gpu particles",
+        "simulation",
+        "webgpurenderer",
+        "tsl",
+        "gpu compute"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/three-d-scenes",
+        "techniques/shader-backgrounds",
+        "techniques/canvas-2d",
+        "disciplines/data-visualization",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2385
+    },
+    {
+      "id": "motion/audiovisual-sync",
+      "type": "motion",
+      "title": "Audiovisual Sync",
+      "summary": "Locking motion to sound: BPM to seconds and frames, bar and beat grids, cue sheets, procedural sound with the Web Audio API, offline rendering with OfflineAudioContext, and muxing audio with FFmpeg.",
+      "path": "motion/audiovisual-sync.md",
+      "categories": [
+        "motion-graphics",
+        "storytelling",
+        "marketing",
+        "event-platform",
+        "portfolio"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion-production",
+        "motion",
+        "specify",
+        "learn-technique"
+      ],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "bpm",
+        "beat sync",
+        "music video",
+        "sound design",
+        "web audio",
+        "offlineaudiocontext",
+        "audio reactive",
+        "mux audio",
+        "cue sheet"
+      ],
+      "cost": null,
+      "related": [
+        "motion/deterministic-rendering",
+        "motion/kinetic-typography",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "workflows/produce-motion-graphics"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2297
+    },
+    {
+      "id": "motion/camera-language",
+      "type": "motion",
+      "title": "Camera Language",
+      "summary": "Film grammar for virtual cameras in 3D scenes, motion graphics and scroll narratives: shot sizes, move types, focal length, framing, cuts vs moves, and how to keep camera motion motivated and comfortable.",
+      "path": "motion/camera-language.md",
+      "categories": [
+        "immersive-3d",
+        "motion-graphics",
+        "storytelling",
+        "marketing",
+        "portfolio"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion",
+        "motion-production",
+        "design",
+        "specify",
+        "explore"
+      ],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "camera move",
+        "dolly",
+        "orbit",
+        "focal length",
+        "cinematic camera",
+        "shot",
+        "framing",
+        "depth of field",
+        "parallax camera"
+      ],
+      "cost": null,
+      "related": [
+        "techniques/three-d-scenes",
+        "motion/scroll-choreography",
+        "motion/deterministic-rendering",
+        "motion/easing-and-springs",
+        "motion/reduced-motion",
+        "methodologies/art-direction"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1975
+    },
+    {
+      "id": "motion/deterministic-rendering",
+      "type": "motion",
+      "title": "Deterministic Rendering",
+      "summary": "Rendering browser-built motion to video frame by frame: a window.seek(t) contract, seeded randomness, Playwright capture, temporal supersampling and velocity motion blur, FFmpeg encodes, seamless loops and frame-level QA.",
+      "path": "motion/deterministic-rendering.md",
+      "categories": [
+        "motion-graphics",
+        "storytelling",
+        "marketing",
+        "portfolio",
+        "immersive-3d"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion-production",
+        "motion",
+        "review",
+        "learn-technique"
+      ],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "render to video",
+        "frame capture",
+        "headless render",
+        "motion blur",
+        "ffmpeg",
+        "playwright",
+        "seamless loop",
+        "mp4 export",
+        "gif export"
+      ],
+      "cost": null,
+      "related": [
+        "motion/audiovisual-sync",
+        "motion/camera-language",
+        "motion/kinetic-typography",
+        "motion/easing-and-springs",
+        "methodologies/procedural-motion-engineering",
+        "workflows/produce-motion-graphics"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2733
+    },
+    {
+      "id": "motion/easing-and-springs",
+      "type": "motion",
+      "title": "Easing and Springs",
+      "summary": "The physics and tokens behind motion feel: damped spring equation, damping ratio regimes, mapping stiffness and damping to duration, cubic-bezier tokens, Material 3 spring tokens and CSS linear() springs.",
+      "path": "motion/easing-and-springs.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design-system",
+        "motion",
+        "motion-production",
+        "refine",
+        "design",
+        "learn-technique"
+      ],
+      "intensity": [
+        0,
+        5
+      ],
+      "keywords": [
+        "easing",
+        "spring",
+        "cubic-bezier",
+        "damping",
+        "stiffness",
+        "bounce",
+        "overshoot",
+        "timing function",
+        "linear easing"
+      ],
+      "cost": null,
+      "related": [
+        "motion/interface-motion",
+        "motion/reduced-motion",
+        "motion/shape-morphing",
+        "disciplines/design-tokens",
+        "methodologies/procedural-motion-engineering"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2155
+    },
+    {
+      "id": "motion/interface-motion",
+      "type": "motion",
+      "title": "Interface Motion",
+      "summary": "Functional motion for product UI: durations scaled by distance and size, purposeful motion categories, enter/exit asymmetry, and the line between interface, cinematic and offline video motion.",
+      "path": "motion/interface-motion.md",
+      "categories": [
+        "saas",
+        "dashboard",
+        "mobile-app",
+        "desktop-app",
+        "ai-assistant",
+        "ecommerce",
+        "corporate",
+        "marketing",
+        "event-platform"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "design-system",
+        "refine",
+        "motion",
+        "review",
+        "quick"
+      ],
+      "intensity": [
+        0,
+        3
+      ],
+      "keywords": [
+        "micro-interactions",
+        "ui animation",
+        "transition duration",
+        "enter exit",
+        "hover feedback",
+        "state change",
+        "motion tokens"
+      ],
+      "cost": null,
+      "related": [
+        "motion/easing-and-springs",
+        "motion/reduced-motion",
+        "disciplines/interaction-design",
+        "disciplines/design-tokens",
+        "techniques/view-transitions",
+        "motion/camera-language"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2342
+    },
+    {
+      "id": "motion/kinetic-typography",
+      "type": "motion",
+      "title": "Kinetic Typography",
+      "summary": "Moving type that stays readable: reading-time budgets, splitting text by line/word/glyph, variable-axis animation, beat-locked type for video, and accessible markup for split text.",
+      "path": "motion/kinetic-typography.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "motion-graphics",
+        "event-platform",
+        "portfolio"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "motion",
+        "motion-production",
+        "explore",
+        "specify"
+      ],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "kinetic typography",
+        "kinetic type",
+        "text animation",
+        "split text",
+        "animated headline",
+        "title sequence",
+        "lyric video",
+        "typographic motion"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/typography",
+        "techniques/variable-fonts",
+        "motion/audiovisual-sync",
+        "motion/easing-and-springs",
+        "motion/reduced-motion",
+        "motion/deterministic-rendering"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1843
+    },
+    {
+      "id": "motion/reduced-motion",
+      "type": "motion",
+      "title": "Reduced Motion",
+      "summary": "Designing the reduced-motion version as a first-class experience: what to remove, what to keep, substitution patterns per motion type, JS and library handling, autoplay and pause controls, and how to test it.",
+      "path": "motion/reduced-motion.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "motion",
+        "refine",
+        "review",
+        "audit",
+        "design-system",
+        "quick"
+      ],
+      "intensity": [
+        0,
+        5
+      ],
+      "keywords": [
+        "prefers-reduced-motion",
+        "reduced motion",
+        "vestibular",
+        "accessibility motion",
+        "pause animation",
+        "motion sensitivity",
+        "wcag animation"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/accessibility",
+        "motion/interface-motion",
+        "motion/scroll-choreography",
+        "motion/camera-language",
+        "motion/easing-and-springs",
+        "techniques/scroll-driven-animations"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2027
+    },
+    {
+      "id": "motion/scroll-choreography",
+      "type": "motion",
+      "title": "Scroll Choreography",
+      "summary": "Designing motion driven by scroll position: storyboarding scroll as a timeline, pinned scenes, scrub vs trigger, pacing in viewport heights, smooth-scroll trade-offs and reduced-motion fallbacks.",
+      "path": "motion/scroll-choreography.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "portfolio",
+        "event-platform",
+        "ecommerce",
+        "immersive-3d"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "motion",
+        "specify",
+        "redesign",
+        "refine",
+        "review"
+      ],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "scroll animation",
+        "scrollytelling",
+        "parallax",
+        "pinned section",
+        "scrolltrigger",
+        "scroll reveal",
+        "smooth scroll",
+        "lenis"
+      ],
+      "cost": null,
+      "related": [
+        "techniques/scroll-driven-animations",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "motion/kinetic-typography",
+        "disciplines/accessibility",
+        "techniques/three-d-scenes"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1851
+    },
+    {
+      "id": "motion/shape-morphing",
+      "type": "motion",
+      "title": "Shape Morphing",
+      "summary": "Interpolating one shape into another so the change reads as transformation: point correspondence, path normalisation, CSS shape() and clip-path, SVG morphing, SDF blending in shaders, and when morphing beats a crossfade.",
+      "path": "motion/shape-morphing.md",
+      "categories": [
+        "marketing",
+        "motion-graphics",
+        "portfolio",
+        "mobile-app",
+        "saas",
+        "storytelling"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion",
+        "motion-production",
+        "design",
+        "learn-technique",
+        "refine"
+      ],
+      "intensity": [
+        1,
+        5
+      ],
+      "keywords": [
+        "morph",
+        "path morphing",
+        "svg morph",
+        "shape tween",
+        "clip-path animation",
+        "icon morph",
+        "blob",
+        "sdf"
+      ],
+      "cost": null,
+      "related": [
+        "motion/easing-and-springs",
+        "techniques/svg-filters",
+        "techniques/shader-backgrounds",
+        "motion/interface-motion",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1780
+    },
+    {
+      "id": "workflows/audit-project",
+      "type": "workflow",
+      "title": "Audit a project",
+      "summary": "Assess an existing interface for hierarchy, consistency, accessibility, identity and motion debt, and return a severity-ranked report with located, actionable fixes instead of a redesign.",
+      "path": "workflows/audit-project.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "audit"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/design-critique",
+        "disciplines/accessibility",
+        "disciplines/design-tokens",
+        "core/anti-patterns",
+        "workflows/refine-implementation",
+        "workflows/redesign-interface",
+        "workflows/review-screenshots"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 887
+    },
+    {
+      "id": "workflows/create-motion",
+      "type": "workflow",
+      "title": "Create interface or web motion",
+      "summary": "Add motion to an interface or web page that communicates state, hierarchy or continuity: classify the motion, define meaning and tokens, implement with the lightest tool, and verify timing, performance and reduced motion.",
+      "path": "workflows/create-motion.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "motion"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "motion/interface-motion",
+        "motion/easing-and-springs",
+        "motion/scroll-choreography",
+        "motion/reduced-motion",
+        "techniques/view-transitions",
+        "techniques/scroll-driven-animations",
+        "methodologies/procedural-motion-engineering",
+        "workflows/produce-motion-graphics"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 953
+    },
+    {
+      "id": "workflows/design-page-or-component",
+      "type": "workflow",
+      "title": "Design a page or component",
+      "summary": "The standard path for building a new page, section or component: understand the job, apply the recorded direction, specify layout and states, implement, then screenshot, critique and verify against acceptance criteria.",
+      "path": "workflows/design-page-or-component.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "design"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/art-direction",
+        "methodologies/prompt-engineering",
+        "methodologies/design-critique",
+        "disciplines/composition-hierarchy",
+        "disciplines/responsive-layout",
+        "disciplines/accessibility",
+        "workflows/quick-task",
+        "workflows/create-motion"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 882
+    },
+    {
+      "id": "workflows/discover-resources",
+      "type": "workflow",
+      "title": "Discover resources",
+      "summary": "Find the right library, component source or reference for a need using the engine's curated catalog, weighing license, maintenance, bundle cost, accessibility and fit with the existing stack.",
+      "path": "workflows/discover-resources.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "discover-resources"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/learn-technique",
+        "workflows/refresh-resources",
+        "intelligence/decision-engine",
+        "techniques/three-d-scenes",
+        "motion/interface-motion"
+      ],
+      "requires": [],
+      "size": "small",
+      "tokens": 814
+    },
+    {
+      "id": "workflows/establish-design-system",
+      "type": "workflow",
+      "title": "Establish a design system",
+      "summary": "Turn an art direction and the existing UI into a token architecture, type and spacing scales, motion tokens and core component specs, verified by migrating real screens rather than by a showcase page.",
+      "path": "workflows/establish-design-system.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "design-system"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "disciplines/design-tokens",
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/color",
+        "disciplines/accessibility",
+        "motion/easing-and-springs",
+        "methodologies/creative-constraints",
+        "methodologies/art-direction",
+        "workflows/audit-project"
+      ],
+      "requires": [],
+      "size": "major",
+      "tokens": 1050
+    },
+    {
+      "id": "workflows/explore-directions",
+      "type": "workflow",
+      "title": "Explore creative directions",
+      "summary": "Produce two or three genuinely different art directions, each with mood words, references as technique, constraints and a rendered key screen, so the choice is made on evidence before full build.",
+      "path": "workflows/explore-directions.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "explore"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/art-direction",
+        "methodologies/creative-constraints",
+        "methodologies/design-critique",
+        "core/intensity-model",
+        "workflows/design-page-or-component",
+        "workflows/establish-design-system"
+      ],
+      "requires": [],
+      "size": "major",
+      "tokens": 964
+    },
+    {
+      "id": "workflows/generate-specification",
+      "type": "workflow",
+      "title": "Generate a visual specification",
+      "summary": "Produce a build-ready spec from a design intent, comp or reference: frame, scaling, type metrics, assets, z-plan, motion and interaction tables, and objective acceptance criteria an implementer can test.",
+      "path": "workflows/generate-specification.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/visual-specification-engineering",
+        "methodologies/prompt-engineering",
+        "methodologies/procedural-motion-engineering",
+        "disciplines/responsive-layout",
+        "disciplines/accessibility",
+        "workflows/recreate-reference"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 835
+    },
+    {
+      "id": "workflows/initialize-project",
+      "type": "workflow",
+      "title": "Initialize a project",
+      "summary": "Detect the stack and category, record identity and constraints in CREATIVE.md and .creative/profile.json, and install agent guidance so every later session starts from the same creative ground.",
+      "path": "workflows/initialize-project.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "initialize"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "intelligence/project-discovery",
+        "intelligence/classification",
+        "methodologies/art-direction",
+        "methodologies/creative-constraints",
+        "workflows/audit-project",
+        "workflows/explore-directions",
+        "core/process"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 1012
+    },
+    {
+      "id": "workflows/learn-technique",
+      "type": "workflow",
+      "title": "Learn a technique",
+      "summary": "Understand and reproduce a visual or motion technique from first principles: isolate the mechanism, build a minimal dependency-free version, add parameters, then document accessibility, performance and failure modes.",
+      "path": "workflows/learn-technique.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "learn-technique"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/recreate-reference",
+        "workflows/discover-resources",
+        "methodologies/procedural-motion-engineering",
+        "techniques/shader-backgrounds",
+        "techniques/svg-filters",
+        "techniques/canvas-2d"
+      ],
+      "requires": [],
+      "size": "small",
+      "tokens": 775
+    },
+    {
+      "id": "workflows/produce-motion-graphics",
+      "type": "workflow",
+      "title": "Produce motion graphics",
+      "summary": "Make a rendered film (launch video, explainer, kinetic type, showreel) from one governing concept through beat storyboard, contact sheet, deterministic seek(t) build, headless render and frame-level QA.",
+      "path": "workflows/produce-motion-graphics.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "motion-production"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/procedural-motion-engineering",
+        "methodologies/art-direction",
+        "methodologies/creative-constraints",
+        "motion/deterministic-rendering",
+        "motion/camera-language",
+        "motion/audiovisual-sync",
+        "motion/kinetic-typography",
+        "templates/prompts/motion-showreel",
+        "templates/prompts/cinematic-transition"
+      ],
+      "requires": [],
+      "size": "major",
+      "tokens": 887
+    },
+    {
+      "id": "workflows/quick-task",
+      "type": "workflow",
+      "title": "Quick task",
+      "summary": "The lightweight path for micro changes such as a button tweak, spacing fix or hover state: understand, change inside the existing system, verify the one thing touched. No art direction, no exploration.",
+      "path": "workflows/quick-task.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "quick"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/refine-implementation",
+        "workflows/design-page-or-component",
+        "disciplines/design-tokens",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": "micro",
+      "tokens": 618
+    },
+    {
+      "id": "workflows/recreate-reference",
+      "type": "workflow",
+      "title": "Recreate a reference",
+      "summary": "Learn from a reference design by measuring it into a spec, separating transferable technique from protected identity, rebuilding it with the project's own content and checking fidelity with objective diffs.",
+      "path": "workflows/recreate-reference.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "recreate"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/visual-specification-engineering",
+        "methodologies/art-direction",
+        "methodologies/design-critique",
+        "disciplines/optical-alignment",
+        "workflows/learn-technique",
+        "workflows/generate-specification"
+      ],
+      "requires": [],
+      "size": "standard",
+      "tokens": 846
+    },
+    {
+      "id": "workflows/redesign-interface",
+      "type": "workflow",
+      "title": "Redesign an interface",
+      "summary": "Redesign an existing product or site through the full process, preserving what works and what users depend on, while replacing a weak identity and hierarchy with a directed, verified system.",
+      "path": "workflows/redesign-interface.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "redesign"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/audit-project",
+        "workflows/explore-directions",
+        "workflows/establish-design-system",
+        "methodologies/art-direction",
+        "methodologies/design-critique",
+        "disciplines/information-architecture",
+        "disciplines/platform-conventions",
+        "core/process"
+      ],
+      "requires": [],
+      "size": "major",
+      "tokens": 857
+    },
+    {
+      "id": "workflows/refine-implementation",
+      "type": "workflow",
+      "title": "Refine an implementation",
+      "summary": "Improve an existing build in tight screenshot-critique-fix loops: fix blocking issues and the two weakest dimensions per round, keep changes inside the current system, and stop when criteria pass.",
+      "path": "workflows/refine-implementation.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/design-critique",
+        "methodologies/visual-specification-engineering",
+        "disciplines/optical-alignment",
+        "disciplines/spacing-rhythm",
+        "workflows/review-screenshots",
+        "workflows/quick-task"
+      ],
+      "requires": [],
+      "size": "small",
+      "tokens": 678
+    },
+    {
+      "id": "workflows/refresh-resources",
+      "type": "workflow",
+      "title": "Refresh resources",
+      "summary": "Update the resource catalog safely: sync metadata with a dry run first, review every proposed change for license, maintenance and robots signals, and approve entries individually.",
+      "path": "workflows/refresh-resources.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "refresh-resources"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/discover-resources",
+        "workflows/learn-technique",
+        "intelligence/decision-engine"
+      ],
+      "requires": [],
+      "size": "small",
+      "tokens": 708
+    },
+    {
+      "id": "workflows/review-screenshots",
+      "type": "workflow",
+      "title": "Review screenshots",
+      "summary": "Critique one or a few screenshots with the severity rubric and return a short, ordered list of located, actionable fixes, focusing on blocking issues and the two weakest dimensions.",
+      "path": "workflows/review-screenshots.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "review"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/design-critique",
+        "disciplines/composition-hierarchy",
+        "disciplines/accessibility",
+        "disciplines/typography",
+        "workflows/refine-implementation",
+        "workflows/audit-project"
+      ],
+      "requires": [],
+      "size": "small",
+      "tokens": 671
+    },
+    {
+      "id": "templates/prompts/business-dashboard",
+      "type": "prompt",
+      "title": "Business dashboard",
+      "summary": "Prompt for operational and analytics dashboards: decision-first information hierarchy, honest charts, dense but scannable layouts, real data states and keyboard-first interaction, with motion kept functional.",
+      "path": "templates/prompts/business-dashboard.md",
+      "categories": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "corporate"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "disciplines/data-visualization",
+        "disciplines/information-architecture",
+        "disciplines/grid-systems",
+        "disciplines/accessibility",
+        "disciplines/design-tokens",
+        "motion/interface-motion",
+        "workflows/design-page-or-component"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1371
+    },
+    {
+      "id": "templates/prompts/cinematic-transition",
+      "type": "prompt",
+      "title": "Cinematic transition",
+      "summary": "Prompt for page, route or state transitions that preserve continuity: shared-element morphs with the View Transitions API, timing derived from distance and meaning, interruption safety and reduced-motion fallbacks.",
+      "path": "templates/prompts/cinematic-transition.md",
+      "categories": [
+        "portfolio",
+        "storytelling",
+        "marketing",
+        "ecommerce",
+        "immersive-3d",
+        "saas"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion",
+        "design",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "techniques/view-transitions",
+        "motion/interface-motion",
+        "motion/camera-language",
+        "motion/easing-and-springs",
+        "motion/shape-morphing",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1223
+    },
+    {
+      "id": "templates/prompts/component-refinement",
+      "type": "prompt",
+      "title": "Component refinement",
+      "summary": "Compact prompt for improving an existing component without redesigning it: diagnose against tokens and states, change the smallest set of properties, keep the API stable and verify visually.",
+      "path": "templates/prompts/component-refinement.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "refine",
+        "quick",
+        "redesign"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/refine-implementation",
+        "workflows/quick-task",
+        "disciplines/design-tokens",
+        "disciplines/optical-alignment",
+        "disciplines/interaction-design",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 762
+    },
+    {
+      "id": "templates/prompts/design-system",
+      "type": "prompt",
+      "title": "Design system foundations",
+      "summary": "Prompt for building or extending a design system: brand-derived primitives, semantic and component tokens, type and space scales, motion tokens, core components with every state, and documentation.",
+      "path": "templates/prompts/design-system.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design-system",
+        "initialize",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/establish-design-system",
+        "disciplines/design-tokens",
+        "disciplines/typography",
+        "disciplines/color",
+        "disciplines/spacing-rhythm",
+        "disciplines/accessibility",
+        "motion/easing-and-springs"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1312
+    },
+    {
+      "id": "templates/prompts/editorial-composition",
+      "type": "prompt",
+      "title": "Editorial composition",
+      "summary": "Prompt for magazine-grade layouts such as long reads, case studies, portfolios and annual reports, driven by grid, typographic hierarchy, image cropping and pacing rather than effects.",
+      "path": "templates/prompts/editorial-composition.md",
+      "categories": [
+        "portfolio",
+        "storytelling",
+        "corporate",
+        "marketing"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "explore"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "disciplines/grid-systems",
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "disciplines/spacing-rhythm",
+        "methodologies/art-direction",
+        "techniques/image-treatment",
+        "techniques/variable-fonts"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1424
+    },
+    {
+      "id": "templates/prompts/interactive-3d-scene",
+      "type": "prompt",
+      "title": "Interactive 3D scene",
+      "summary": "Prompt for a real-time WebGL or WebGPU scene with one governing concept, one interaction hook, a frame budget, feature detection with fallback, and a complete static and keyboard-accessible alternative.",
+      "path": "templates/prompts/interactive-3d-scene.md",
+      "categories": [
+        "immersive-3d",
+        "portfolio",
+        "storytelling",
+        "marketing"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "motion",
+        "explore"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "techniques/three-d-scenes",
+        "techniques/webgpu",
+        "techniques/shader-backgrounds",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "methodologies/art-direction",
+        "methodologies/creative-constraints"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1333
+    },
+    {
+      "id": "templates/prompts/kinetic-typography",
+      "type": "prompt",
+      "title": "Kinetic typography",
+      "summary": "Prompt for type in motion, on the web or rendered to video: a governing idea, beat-based timing, legibility windows, per-glyph choreography with split text or variable axes, and frame-by-frame review.",
+      "path": "templates/prompts/kinetic-typography.md",
+      "categories": [
+        "motion-graphics",
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion",
+        "motion-production",
+        "design"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "motion/kinetic-typography",
+        "techniques/variable-fonts",
+        "motion/audiovisual-sync",
+        "motion/deterministic-rendering",
+        "disciplines/typography",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1257
+    },
+    {
+      "id": "templates/prompts/landing-page",
+      "type": "prompt",
+      "title": "Landing page",
+      "summary": "Prompt for a conversion-focused landing page: one proposition, one primary action, an art-directed hero with a single signature moment, and measurable LCP, contrast and reduced-motion criteria.",
+      "path": "templates/prompts/landing-page.md",
+      "categories": [
+        "marketing",
+        "saas",
+        "ecommerce",
+        "portfolio",
+        "event-platform",
+        "ai-assistant"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "explore"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/design-page-or-component",
+        "methodologies/art-direction",
+        "disciplines/composition-hierarchy",
+        "disciplines/typography",
+        "motion/scroll-choreography",
+        "motion/reduced-motion",
+        "core/anti-patterns"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1737
+    },
+    {
+      "id": "templates/prompts/mobile-app",
+      "type": "prompt",
+      "title": "Mobile app screens",
+      "summary": "Prompt for native or cross-platform mobile screens and flows: platform conventions, thumb reach, 44-48 pt targets, spring-based motion matched to context, and offline, empty and error states.",
+      "path": "templates/prompts/mobile-app.md",
+      "categories": [
+        "mobile-app",
+        "ai-assistant",
+        "event-platform",
+        "ecommerce"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "disciplines/platform-conventions",
+        "disciplines/interaction-design",
+        "disciplines/accessibility",
+        "motion/interface-motion",
+        "motion/easing-and-springs",
+        "motion/reduced-motion",
+        "workflows/design-page-or-component"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1461
+    },
+    {
+      "id": "templates/prompts/motion-showreel",
+      "type": "prompt",
+      "title": "Motion showreel",
+      "summary": "Prompt for a rendered motion piece such as a showreel, launch film or title sequence: one concept, a banned list, beat-based edit, deterministic HTML frames, per-beat review stills and an ffmpeg encode.",
+      "path": "templates/prompts/motion-showreel.md",
+      "categories": [
+        "motion-graphics",
+        "portfolio",
+        "marketing",
+        "storytelling"
+      ],
+      "avoid": [],
+      "tasks": [
+        "motion-production",
+        "motion"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/procedural-motion-engineering",
+        "motion/deterministic-rendering",
+        "motion/audiovisual-sync",
+        "motion/camera-language",
+        "motion/kinetic-typography",
+        "workflows/produce-motion-graphics"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1253
+    },
+    {
+      "id": "templates/prompts/product-showcase",
+      "type": "prompt",
+      "title": "Product showcase",
+      "summary": "Prompt for a product reveal or detail page that sells through material, scale and craft: staged imagery or 3D, a choreographed reveal, honest specs and a purchase path that stays fast.",
+      "path": "templates/prompts/product-showcase.md",
+      "categories": [
+        "ecommerce",
+        "marketing",
+        "portfolio",
+        "immersive-3d"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "motion"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "techniques/image-treatment",
+        "techniques/three-d-scenes",
+        "motion/scroll-choreography",
+        "motion/camera-language",
+        "methodologies/art-direction",
+        "disciplines/composition-hierarchy",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1268
+    },
+    {
+      "id": "templates/prompts/screenshot-critique",
+      "type": "prompt",
+      "title": "Screenshot critique",
+      "summary": "Prompt for a structured design critique of screenshots or a running UI: hierarchy, composition, typography, color, accessibility and fit to purpose, with prioritized and actionable findings.",
+      "path": "templates/prompts/screenshot-critique.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "review",
+        "audit",
+        "refine"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/review-screenshots",
+        "methodologies/design-critique",
+        "workflows/audit-project",
+        "core/anti-patterns",
+        "disciplines/composition-hierarchy",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 961
+    },
+    {
+      "id": "templates/prompts/visual-recreation",
+      "type": "prompt",
+      "title": "Visual recreation",
+      "summary": "Prompt for rebuilding a reference such as a screenshot, Figma frame or live page faithfully: measure first, extract tokens, rebuild structure, then compare side by side with stated tolerances.",
+      "path": "templates/prompts/visual-recreation.md",
+      "categories": [
+        "all"
+      ],
+      "avoid": [],
+      "tasks": [
+        "recreate",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/recreate-reference",
+        "methodologies/visual-specification-engineering",
+        "disciplines/design-tokens",
+        "disciplines/optical-alignment",
+        "disciplines/responsive-layout",
+        "workflows/review-screenshots"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1200
+    }
+  ]
+}

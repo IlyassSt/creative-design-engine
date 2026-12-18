@@ -1,0 +1,73 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "WASM payload on first load; renders to canvas (WebGL2 and experimental WebGPU renderers available)."
+  },
+  "id": "dotlottie",
+  "name": "dotLottie (LottieFiles)",
+  "kind": "vector-animation",
+  "url": "https://developers.lottiefiles.com/docs/dotlottie-player/",
+  "repo": "https://github.com/LottieFiles/dotlottie-web",
+  "summary": "Actively maintained Lottie/dotLottie player with a Rust/WASM core (ThorVG), state machines and framework wrappers; the recommended path for new vector animation work.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "@lottiefiles/dotlottie-web",
+    "@lottiefiles/dotlottie-react"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "solid"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "vector animation playback",
+    "state machines",
+    "icon animation",
+    "interactive illustration"
+  ],
+  "categories": [
+    "marketing",
+    "saas",
+    "mobile-app",
+    "ecommerce",
+    "ai-assistant",
+    "event-platform"
+  ],
+  "intensity": [
+    1,
+    4
+  ],
+  "role": "vector-playback",
+  "alternatives": [
+    "lottie"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Show a static frame under reduced motion; canvas output needs an accessible label."
+  },
+  "verified_facts": [
+    "@lottiefiles/dotlottie-web 0.84 (MIT) uses a Rust/WASM core with ThorVG; WebGL2 and experimental WebGPU renderers."
+  ],
+  "recommendations": [
+    "Use for designer-authored illustrative motion (onboarding, empty states, AI state indicators) where code-driven animation would be costly."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/@lottiefiles/dotlottie-web",
+      "https://github.com/LottieFiles/dotlottie-web"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

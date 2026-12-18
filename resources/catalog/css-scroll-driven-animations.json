@@ -1,0 +1,68 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Compositor-driven when animating transform and opacity; zero JavaScript."
+  },
+  "kind": "browser-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "css-scroll-driven-animations",
+  "name": "CSS scroll-driven animations",
+  "url": "https://developer.mozilla.org/docs/Web/CSS/CSS_scroll-driven_animations",
+  "summary": "Native CSS animation timelines tied to scroll position (scroll()) or element visibility (view()), running off the main thread without JavaScript.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "scroll choreography",
+    "scroll-linked",
+    "reveal on scroll",
+    "parallax",
+    "progress indicators"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "ecommerce",
+    "storytelling",
+    "corporate",
+    "event-platform",
+    "saas"
+  ],
+  "intensity": [
+    1,
+    5
+  ],
+  "alternatives": [
+    "gsap"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Wrap timelines in @media (prefers-reduced-motion: no-preference)."
+  },
+  "verified_facts": [
+    "Baseline newly available since 2026-10-27 (Chrome 115, Firefox 159, Safari 26) per webstatus.dev."
+  ],
+  "recommendations": [
+    "First choice for scroll reveals and parallax before adding a JavaScript engine; use GSAP when you need pinning, scrubbed timelines with many steps or older-browser parity."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://webstatus.dev/features/scroll-driven-animations",
+      "https://developer.mozilla.org/docs/Web/CSS/CSS_scroll-driven_animations"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

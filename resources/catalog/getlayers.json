@@ -1,0 +1,74 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Generated pages are single self-contained HTML files; port carefully and budget their effects."
+  },
+  "id": "getlayers",
+  "name": "GetLayers",
+  "kind": "prompt-library",
+  "url": "https://www.getlayers.ai",
+  "repo": null,
+  "summary": "Commercial library of design prompts, 3D scenes, animated backgrounds and effect tools tuned in the browser, with an asset studio and an MCP server on its top plan.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Outputs are licensed for commercial use, but the terms forbid scraping, bulk extraction or redistribution of the prompts. Link to it; never copy its prompts."
+  },
+  "distribution": "hosted-service",
+  "packages": [],
+  "mcp": "https://mcp.getlayers.ai/mcp (OAuth, Full Stack plan only)",
+  "frameworks": [
+    "vanilla",
+    "any"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "animated backgrounds",
+    "cinematic sections",
+    "3d scenes",
+    "effect generators",
+    "typography techniques"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "ecommerce",
+    "immersive-3d"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas",
+    "corporate"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "prompts",
+  "alternatives": [
+    "prompt-motion"
+  ],
+  "accessibility": {
+    "reduced_motion": "unknown",
+    "notes": "Its documentation does not address accessibility or reduced motion; add both when porting."
+  },
+  "verified_facts": [
+    "robots.txt allows all paths except /api/ and /auth/.",
+    "Prompt bodies sampled were behind the paid Premium tier; plans were free plus lifetime tiers ($139/$199/$249) on 2026-12-18."
+  ],
+  "recommendations": [
+    "Structural lesson (inferred from its docs): separate craft parameters (motion, depth) from content and write tuned values into the prompt; this engine's templates follow the same split."
+  ],
+  "provenance": {
+    "retrieval_method": "html",
+    "sources": [
+      "https://www.getlayers.ai",
+      "https://www.getlayers.ai/robots.txt",
+      "https://studio.getlayers.ai"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "Premium prompt bodies not accessed (paywalled); prompt structure is inferred from public docs and descriptions."
+  },
+  "conflicts_with": []
+}

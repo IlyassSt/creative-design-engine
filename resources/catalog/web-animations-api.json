@@ -1,0 +1,68 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Compositor-accelerated for transform and opacity."
+  },
+  "kind": "browser-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "web-animations-api",
+  "name": "Web Animations API",
+  "url": "https://developer.mozilla.org/docs/Web/API/Web_Animations_API",
+  "summary": "Native element.animate() with keyframes, timing, playback control and finished promises; the engine underneath several libraries.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "interface motion",
+    "keyframes",
+    "playback control",
+    "deterministic rendering"
+  ],
+  "categories": [
+    "marketing",
+    "corporate",
+    "portfolio",
+    "ecommerce",
+    "saas",
+    "dashboard",
+    "ai-assistant",
+    "event-platform",
+    "storytelling",
+    "desktop-app"
+  ],
+  "intensity": [
+    0,
+    5
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Check matchMedia(\"(prefers-reduced-motion: reduce)\") before animating."
+  },
+  "verified_facts": [
+    "Supported by roughly 97% of users per caniuse data retrieved 2026-12-18."
+  ],
+  "recommendations": [
+    "Use for small interface transitions without adding a dependency; animation.currentTime makes timelines seekable for capture."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://developer.mozilla.org/docs/Web/API/Web_Animations_API",
+      "https://caniuse.com/web-animation"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

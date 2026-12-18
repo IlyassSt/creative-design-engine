@@ -1,0 +1,78 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Modular ES build; import only the modules you use."
+  },
+  "id": "animejs",
+  "name": "Anime.js",
+  "kind": "animation",
+  "url": "https://animejs.com",
+  "repo": "https://github.com/juliangarnier/anime",
+  "summary": "Lightweight MIT animation engine for CSS, SVG, DOM attributes and JS objects with timelines and springs; v5 adds an external-loop update hook useful for canvas and three.js.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "animejs"
+  ],
+  "frameworks": [
+    "vanilla",
+    "react",
+    "vue",
+    "svelte",
+    "astro"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "timeline",
+    "svg animation",
+    "springs",
+    "stagger",
+    "kinetic typography"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "storytelling",
+    "motion-graphics",
+    "event-platform"
+  ],
+  "avoid_categories": [
+    "dashboard"
+  ],
+  "intensity": [
+    2,
+    5
+  ],
+  "role": "animation-engine",
+  "conflicts_with": [
+    "gsap"
+  ],
+  "alternatives": [
+    "gsap",
+    "motion"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Check matchMedia(\"(prefers-reduced-motion: reduce)\") before creating animations."
+  },
+  "verified_facts": [
+    "v5.0.0 shipped 2026-12-01 and v5.1.0 on 2026-12-16 with breaking changes from v4 (timer durations, boolean values).",
+    "v5 adds engine.update(time) for driving it from an external loop."
+  ],
+  "recommendations": [
+    "Good fit for deterministic rendering because time can be driven externally; re-check v4 examples before reuse."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/animejs",
+      "https://github.com/juliangarnier/anime"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  }
+}

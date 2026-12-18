@@ -1,0 +1,68 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Guidance."
+  },
+  "id": "material-3",
+  "name": "Material Design 3 and M3 Expressive",
+  "kind": "design-system",
+  "url": "https://m3.material.io",
+  "repo": "https://github.com/material-components/material-web",
+  "summary": "Google's design system; M3 Expressive adds spring-based motion schemes (spatial vs effects), shape morphing and emphasized type, backed by usability research.",
+  "license": {
+    "spdx": "Apache-2.0",
+    "restrictions": "Guidelines are documentation; component libraries are Apache-2.0."
+  },
+  "distribution": "documentation",
+  "packages": [
+    "@material/web"
+  ],
+  "frameworks": [
+    "compose",
+    "flutter",
+    "any"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "spring motion tokens",
+    "shape morphing",
+    "platform conventions",
+    "design tokens",
+    "dynamic color"
+  ],
+  "categories": [
+    "mobile-app",
+    "saas",
+    "desktop-app",
+    "ai-assistant"
+  ],
+  "intensity": [
+    0,
+    3
+  ],
+  "role": "guidance",
+  "accessibility": {
+    "reduced_motion": "built-in",
+    "notes": "Effects springs never overshoot; research notes Expressive is not appropriate everywhere (e.g. banking) and removing familiar labels hurt usability."
+  },
+  "verified_facts": [
+    "M3 Expressive motion: Expressive scheme springs FastSpatial 0.6/800, DefaultSpatial 0.8/380, SlowSpatial 0.8/200; Standard 0.9/1400, 0.9/700, 0.9/300; Effects damping 1.0 with stiffness 3800/1600/800 (from androidx source)."
+  ],
+  "recommendations": [
+    "Use the spatial/effects spring split as a default motion vocabulary for app interfaces; use the standard scheme for utilitarian products."
+  ],
+  "provenance": {
+    "retrieval_method": "github",
+    "sources": [
+      "https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MotionSchemeKeyTokens.kt",
+      "https://design.google/library/expressive-material-design-google-research"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "partial",
+    "limitations": "m3.material.io renders client-side and could not be fetched; values taken from androidx sources and Google Design research article."
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

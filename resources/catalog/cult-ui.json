@@ -1,0 +1,72 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Mostly CSS and Motion; inspect texture-heavy components for image weight."
+  },
+  "id": "cult-ui",
+  "name": "Cult UI",
+  "kind": "ui-components",
+  "url": "https://www.cult-ui.com",
+  "repo": "https://github.com/nolly-studio/cult-ui",
+  "summary": "Shadcn-compatible component collection with tactile, playful interactions (dynamic island, texture buttons, animated cards) for product marketing and apps.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "MIT for free components; paid Pro templates exist (not re-verified)."
+  },
+  "distribution": "registry",
+  "packages": [],
+  "registry": "https://www.cult-ui.com/r/registry.json",
+  "mcp": null,
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "tailwindcss",
+    "motion"
+  ],
+  "techniques": [
+    "tactile buttons",
+    "dynamic island",
+    "textures",
+    "animated cards"
+  ],
+  "categories": [
+    "marketing",
+    "saas",
+    "portfolio",
+    "ai-assistant"
+  ],
+  "avoid_categories": [
+    "dashboard"
+  ],
+  "intensity": [
+    2,
+    4
+  ],
+  "role": "effect-components",
+  "alternatives": [
+    "magic-ui",
+    "motion-primitives"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Verify per component."
+  },
+  "verified_facts": [
+    "Registry listed 307 items on 2026-12-18."
+  ],
+  "recommendations": [
+    "Useful when a product identity is tactile and playful; restyle to avoid recognizable defaults."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.cult-ui.com/r/registry.json"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": []
+}

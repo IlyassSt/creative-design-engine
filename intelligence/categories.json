@@ -1,17 +1,67 @@
 {
   "$comment": "Project categories. Each defines its creative intensity envelope, the disciplines that matter most, detection signals and acceptance criteria. Signals are heuristics: the router reports confidence and alternates instead of pretending to be certain.",
   "version": 1,
+  "motion_profiles": {
+    "$comment": "Motion modules that carry each motion profile. Modules listed here get a routing bonus for categories with that profile.",
+    "functional": [
+      "motion/interface-motion"
+    ],
+    "expressive": [
+      "motion/interface-motion",
+      "motion/scroll-choreography"
+    ],
+    "cinematic": [
+      "motion/scroll-choreography",
+      "motion/camera-language",
+      "motion/kinetic-typography"
+    ],
+    "production": [
+      "motion/deterministic-rendering",
+      "motion/audiovisual-sync",
+      "motion/kinetic-typography"
+    ]
+  },
   "categories": [
     {
       "id": "marketing",
       "name": "Marketing website",
       "description": "Campaign and product marketing pages whose job is to communicate a proposition and convert attention into action.",
-      "intensity": { "default": 3, "min": 1, "max": 5 },
+      "intensity": {
+        "default": 3,
+        "min": 1,
+        "max": 5
+      },
       "motion_profile": "expressive",
-      "priorities": ["clear proposition above the fold", "distinctive art direction", "conversion path", "loading performance", "scannable narrative"],
-      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/color", "disciplines/spacing-rhythm", "disciplines/responsive-layout", "disciplines/accessibility"],
+      "priorities": [
+        "clear proposition above the fold",
+        "distinctive art direction",
+        "conversion path",
+        "loading performance",
+        "scannable narrative"
+      ],
+      "disciplines": [
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "disciplines/color",
+        "disciplines/spacing-rhythm",
+        "disciplines/responsive-layout",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["landing page", "landing", "marketing", "campaign", "launch", "homepage", "hero", "waitlist", "pricing page", "conversion", "signup page", "startup site"],
+        "keywords": [
+          "landing page",
+          "landing",
+          "marketing",
+          "campaign",
+          "launch",
+          "homepage",
+          "hero",
+          "waitlist",
+          "pricing page",
+          "conversion",
+          "signup page",
+          "startup site"
+        ],
         "dependencies": [],
         "files": []
       },
@@ -26,12 +76,43 @@
       "id": "corporate",
       "name": "Corporate website",
       "description": "Institutional sites for companies, firms and organizations where trust, clarity and findability outweigh spectacle.",
-      "intensity": { "default": 2, "min": 1, "max": 3 },
+      "intensity": {
+        "default": 2,
+        "min": 1,
+        "max": 3
+      },
       "motion_profile": "functional",
-      "priorities": ["credibility", "information architecture", "findability", "consistent brand expression", "accessibility compliance"],
-      "disciplines": ["disciplines/information-architecture", "disciplines/typography", "disciplines/grid-systems", "disciplines/color", "disciplines/accessibility", "disciplines/design-tokens"],
+      "priorities": [
+        "credibility",
+        "information architecture",
+        "findability",
+        "consistent brand expression",
+        "accessibility compliance"
+      ],
+      "disciplines": [
+        "disciplines/information-architecture",
+        "disciplines/typography",
+        "disciplines/grid-systems",
+        "disciplines/color",
+        "disciplines/accessibility",
+        "disciplines/design-tokens"
+      ],
       "signals": {
-        "keywords": ["corporate", "company website", "investor", "about us", "law firm", "consultancy", "institutional", "annual report", "careers", "foundation", "nonprofit", "bank", "insurance"],
+        "keywords": [
+          "corporate",
+          "company website",
+          "investor",
+          "about us",
+          "law firm",
+          "consultancy",
+          "institutional",
+          "annual report",
+          "careers",
+          "foundation",
+          "nonprofit",
+          "bank",
+          "insurance"
+        ],
         "dependencies": [],
         "files": []
       },
@@ -46,12 +127,41 @@
       "id": "portfolio",
       "name": "Creative portfolio",
       "description": "Personal or studio portfolios where the site itself is evidence of taste and craft.",
-      "intensity": { "default": 4, "min": 2, "max": 5 },
+      "intensity": {
+        "default": 4,
+        "min": 2,
+        "max": 5
+      },
       "motion_profile": "cinematic",
-      "priorities": ["signature identity", "work presentation", "art-directed composition", "memorable transitions", "fast access to case studies"],
-      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/grid-systems", "disciplines/spacing-rhythm", "disciplines/color", "disciplines/accessibility"],
+      "priorities": [
+        "signature identity",
+        "work presentation",
+        "art-directed composition",
+        "memorable transitions",
+        "fast access to case studies"
+      ],
+      "disciplines": [
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "disciplines/grid-systems",
+        "disciplines/spacing-rhythm",
+        "disciplines/color",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["portfolio", "studio", "showcase my work", "case studies", "designer", "photographer", "illustrator", "creative director", "agency site", "personal site", "art director"],
+        "keywords": [
+          "portfolio",
+          "studio",
+          "showcase my work",
+          "case studies",
+          "designer",
+          "photographer",
+          "illustrator",
+          "creative director",
+          "agency site",
+          "personal site",
+          "art director"
+        ],
         "dependencies": [],
         "files": []
       },
@@ -66,13 +176,53 @@
       "id": "ecommerce",
       "name": "E-commerce and product showcase",
       "description": "Stores and product pages where desire and trust must be built without slowing the purchase path.",
-      "intensity": { "default": 3, "min": 1, "max": 5 },
+      "intensity": {
+        "default": 3,
+        "min": 1,
+        "max": 5
+      },
       "motion_profile": "expressive",
-      "priorities": ["product clarity", "material and detail presentation", "trust signals", "purchase path speed", "mobile performance"],
-      "disciplines": ["disciplines/composition-hierarchy", "disciplines/typography", "disciplines/color", "disciplines/responsive-layout", "disciplines/interaction-design", "disciplines/accessibility"],
+      "priorities": [
+        "product clarity",
+        "material and detail presentation",
+        "trust signals",
+        "purchase path speed",
+        "mobile performance"
+      ],
+      "disciplines": [
+        "disciplines/composition-hierarchy",
+        "disciplines/typography",
+        "disciplines/color",
+        "disciplines/responsive-layout",
+        "disciplines/interaction-design",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["e-commerce", "ecommerce", "shop", "store", "product page", "product showcase", "checkout", "cart", "catalog", "product launch", "collection", "luxury goods", "dtc"],
-        "dependencies": ["@shopify/hydrogen", "@shopify/polaris", "@medusajs/medusa", "@medusajs/js-sdk", "@commercelayer/sdk", "snipcart", "@stripe/stripe-js", "@saleor/sdk"],
+        "keywords": [
+          "e-commerce",
+          "ecommerce",
+          "shop",
+          "store",
+          "product page",
+          "product showcase",
+          "checkout",
+          "cart",
+          "catalog",
+          "product launch",
+          "collection",
+          "luxury goods",
+          "dtc"
+        ],
+        "dependencies": [
+          "@shopify/hydrogen",
+          "@shopify/polaris",
+          "@medusajs/medusa",
+          "@medusajs/js-sdk",
+          "@commercelayer/sdk",
+          "snipcart",
+          "@stripe/stripe-js",
+          "@saleor/sdk"
+        ],
         "files": []
       },
       "acceptance": [
@@ -86,13 +236,52 @@
       "id": "saas",
       "name": "SaaS application",
       "description": "Logged-in product interfaces for repeated, task-focused use by the same people.",
-      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
       "motion_profile": "functional",
-      "priorities": ["task efficiency", "consistency", "learnability", "state clarity", "keyboard support"],
-      "disciplines": ["disciplines/interaction-design", "disciplines/design-tokens", "disciplines/information-architecture", "disciplines/typography", "disciplines/spacing-rhythm", "disciplines/accessibility"],
+      "priorities": [
+        "task efficiency",
+        "consistency",
+        "learnability",
+        "state clarity",
+        "keyboard support"
+      ],
+      "disciplines": [
+        "disciplines/interaction-design",
+        "disciplines/design-tokens",
+        "disciplines/information-architecture",
+        "disciplines/typography",
+        "disciplines/spacing-rhythm",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["saas", "web app", "admin", "settings page", "onboarding flow", "workspace", "crm", "project management", "b2b app", "billing", "user management", "form flow"],
-        "dependencies": ["@tanstack/react-query", "@tanstack/react-table", "react-hook-form", "@clerk/nextjs", "next-auth", "@supabase/supabase-js", "@radix-ui/react-dialog", "zod"],
+        "keywords": [
+          "saas",
+          "web app",
+          "admin",
+          "settings page",
+          "onboarding flow",
+          "workspace",
+          "crm",
+          "project management",
+          "b2b app",
+          "billing",
+          "user management",
+          "form flow"
+        ],
+        "dependencies": [
+          "@tanstack/react-query",
+          "@tanstack/react-table",
+          "react-hook-form",
+          "@clerk/nextjs",
+          "next-auth",
+          "@supabase/supabase-js",
+          "@radix-ui/react-dialog",
+          "zod"
+        ],
         "files": []
       },
       "acceptance": [
@@ -106,13 +295,60 @@
       "id": "dashboard",
       "name": "Operational dashboard",
       "description": "Monitoring and decision surfaces where operators scan dense, changing data under time pressure.",
-      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
       "motion_profile": "functional",
-      "priorities": ["information density", "semantic status color", "scan paths", "predictable interaction", "data integrity"],
-      "disciplines": ["disciplines/data-visualization", "disciplines/information-architecture", "disciplines/color", "disciplines/typography", "disciplines/grid-systems", "disciplines/accessibility"],
+      "priorities": [
+        "information density",
+        "semantic status color",
+        "scan paths",
+        "predictable interaction",
+        "data integrity"
+      ],
+      "disciplines": [
+        "disciplines/data-visualization",
+        "disciplines/information-architecture",
+        "disciplines/color",
+        "disciplines/typography",
+        "disciplines/grid-systems",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["dashboard", "monitoring", "analytics", "operations", "ops", "kpi", "metrics", "control room", "observability", "fleet", "telemetry", "admin panel", "reporting", "data table"],
-        "dependencies": ["recharts", "chart.js", "react-chartjs-2", "echarts", "echarts-for-react", "@nivo/core", "@visx/visx", "d3", "ag-grid-react", "@tremor/react", "victory", "plotly.js", "highcharts", "uplot"],
+        "keywords": [
+          "dashboard",
+          "monitoring",
+          "analytics",
+          "operations",
+          "ops",
+          "kpi",
+          "metrics",
+          "control room",
+          "observability",
+          "fleet",
+          "telemetry",
+          "admin panel",
+          "reporting",
+          "data table"
+        ],
+        "dependencies": [
+          "recharts",
+          "chart.js",
+          "react-chartjs-2",
+          "echarts",
+          "echarts-for-react",
+          "@nivo/core",
+          "@visx/visx",
+          "d3",
+          "ag-grid-react",
+          "@tremor/react",
+          "victory",
+          "plotly.js",
+          "highcharts",
+          "uplot"
+        ],
         "files": []
       },
       "acceptance": [
@@ -126,14 +362,60 @@
       "id": "mobile-app",
       "name": "Mobile application",
       "description": "Native or cross-platform phone apps used one-handed, in motion, in variable light and attention.",
-      "intensity": { "default": 2, "min": 0, "max": 3 },
+      "intensity": {
+        "default": 2,
+        "min": 0,
+        "max": 3
+      },
       "motion_profile": "functional",
-      "priorities": ["platform conventions", "thumb reach", "readable type at small sizes", "touch target size", "offline and slow states"],
-      "disciplines": ["disciplines/platform-conventions", "disciplines/interaction-design", "disciplines/typography", "disciplines/accessibility", "disciplines/information-architecture", "disciplines/design-tokens"],
+      "priorities": [
+        "platform conventions",
+        "thumb reach",
+        "readable type at small sizes",
+        "touch target size",
+        "offline and slow states"
+      ],
+      "disciplines": [
+        "disciplines/platform-conventions",
+        "disciplines/interaction-design",
+        "disciplines/typography",
+        "disciplines/accessibility",
+        "disciplines/information-architecture",
+        "disciplines/design-tokens"
+      ],
       "signals": {
-        "keywords": ["mobile app", "ios app", "android app", "iphone", "react native", "expo", "flutter", "swiftui", "jetpack compose", "tab bar", "app screen", "mobile application"],
-        "dependencies": ["react-native", "expo", "expo-router", "@react-navigation/native", "react-native-reanimated", "nativewind", "@ionic/react", "@capacitor/core"],
-        "files": ["pubspec.yaml", "app.json", "Podfile", "ios/", "android/", "Package.swift"]
+        "keywords": [
+          "mobile app",
+          "ios app",
+          "android app",
+          "iphone",
+          "react native",
+          "expo",
+          "flutter",
+          "swiftui",
+          "jetpack compose",
+          "tab bar",
+          "app screen",
+          "mobile application"
+        ],
+        "dependencies": [
+          "react-native",
+          "expo",
+          "expo-router",
+          "@react-navigation/native",
+          "react-native-reanimated",
+          "nativewind",
+          "@ionic/react",
+          "@capacitor/core"
+        ],
+        "files": [
+          "pubspec.yaml",
+          "app.json",
+          "Podfile",
+          "ios/",
+          "android/",
+          "Package.swift"
+        ]
       },
       "acceptance": [
         "Touch targets are at least 44x44pt (iOS) or 48x48dp (Android).",
@@ -146,14 +428,55 @@
       "id": "desktop-app",
       "name": "Desktop application",
       "description": "Installed or desktop-class tools used for long sessions with pointer, keyboard and multiple windows.",
-      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
       "motion_profile": "functional",
-      "priorities": ["keyboard shortcuts", "density control", "window and panel layout", "native conventions", "focus management"],
-      "disciplines": ["disciplines/platform-conventions", "disciplines/interaction-design", "disciplines/information-architecture", "disciplines/design-tokens", "disciplines/typography", "disciplines/accessibility"],
+      "priorities": [
+        "keyboard shortcuts",
+        "density control",
+        "window and panel layout",
+        "native conventions",
+        "focus management"
+      ],
+      "disciplines": [
+        "disciplines/platform-conventions",
+        "disciplines/interaction-design",
+        "disciplines/information-architecture",
+        "disciplines/design-tokens",
+        "disciplines/typography",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["desktop app", "electron", "tauri", "macos app", "windows app", "editor", "ide", "native desktop", "menu bar app", "productivity tool"],
-        "dependencies": ["electron", "@tauri-apps/api", "@tauri-apps/cli", "electron-builder", "@electron-forge/cli", "@neutralinojs/lib", "wails"],
-        "files": ["tauri.conf.json", "src-tauri/", "electron-builder.yml", "forge.config.js"]
+        "keywords": [
+          "desktop app",
+          "electron",
+          "tauri",
+          "macos app",
+          "windows app",
+          "editor",
+          "ide",
+          "native desktop",
+          "menu bar app",
+          "productivity tool"
+        ],
+        "dependencies": [
+          "electron",
+          "@tauri-apps/api",
+          "@tauri-apps/cli",
+          "electron-builder",
+          "@electron-forge/cli",
+          "@neutralinojs/lib",
+          "wails"
+        ],
+        "files": [
+          "tauri.conf.json",
+          "src-tauri/",
+          "electron-builder.yml",
+          "forge.config.js"
+        ]
       },
       "acceptance": [
         "Every frequent command has a keyboard shortcut and appears in a menu or command palette.",
@@ -166,13 +489,56 @@
       "id": "ai-assistant",
       "name": "AI assistant and conversational interface",
       "description": "Chat, voice and agent interfaces where the system's state (listening, thinking, acting) must be legible and trustworthy.",
-      "intensity": { "default": 2, "min": 1, "max": 4 },
+      "intensity": {
+        "default": 2,
+        "min": 1,
+        "max": 4
+      },
       "motion_profile": "expressive",
-      "priorities": ["legible system state", "streaming content readability", "trust and attribution", "interruptibility", "input ergonomics"],
-      "disciplines": ["disciplines/interaction-design", "disciplines/typography", "disciplines/accessibility", "disciplines/information-architecture", "disciplines/color", "disciplines/spacing-rhythm"],
+      "priorities": [
+        "legible system state",
+        "streaming content readability",
+        "trust and attribution",
+        "interruptibility",
+        "input ergonomics"
+      ],
+      "disciplines": [
+        "disciplines/interaction-design",
+        "disciplines/typography",
+        "disciplines/accessibility",
+        "disciplines/information-architecture",
+        "disciplines/color",
+        "disciplines/spacing-rhythm"
+      ],
       "signals": {
-        "keywords": ["ai assistant", "chatbot", "chat interface", "voice assistant", "copilot", "agent ui", "conversational", "llm app", "voice visualizer", "assistant ui", "chat ui"],
-        "dependencies": ["ai", "@ai-sdk/react", "@anthropic-ai/sdk", "openai", "langchain", "@langchain/core", "@livekit/components-react", "assistant-ui", "@assistant-ui/react"],
+        "keywords": [
+          "ai assistant",
+          "chatbot",
+          "chat interface",
+          "voice assistant",
+          "copilot",
+          "agent ui",
+          "conversational",
+          "llm app",
+          "voice visualizer",
+          "assistant ui",
+          "chat ui",
+          "chat",
+          "assistant",
+          "customer support",
+          "support bot"
+        ],
+        "dependencies": [
+          "ai",
+          "@ai-sdk/react",
+          "@anthropic-ai/sdk",
+          "openai",
+          "langchain",
+          "@langchain/core",
+          "@livekit/components-react",
+          "assistant-ui",
+          "@assistant-ui/react"
+        ],
         "files": []
       },
       "acceptance": [
@@ -186,12 +552,43 @@
       "id": "event-platform",
       "name": "Event and congress platform",
       "description": "Conference, congress and festival sites or apps that combine a public identity with dense schedules and logistics.",
-      "intensity": { "default": 2, "min": 1, "max": 4 },
+      "intensity": {
+        "default": 2,
+        "min": 1,
+        "max": 4
+      },
       "motion_profile": "functional",
-      "priorities": ["schedule legibility", "wayfinding", "time and location clarity", "registration path", "on-site mobile use"],
-      "disciplines": ["disciplines/information-architecture", "disciplines/typography", "disciplines/platform-conventions", "disciplines/accessibility", "disciplines/color", "disciplines/grid-systems"],
+      "priorities": [
+        "schedule legibility",
+        "wayfinding",
+        "time and location clarity",
+        "registration path",
+        "on-site mobile use"
+      ],
+      "disciplines": [
+        "disciplines/information-architecture",
+        "disciplines/typography",
+        "disciplines/platform-conventions",
+        "disciplines/accessibility",
+        "disciplines/color",
+        "disciplines/grid-systems"
+      ],
       "signals": {
-        "keywords": ["congress", "conference", "event", "summit", "festival", "agenda", "schedule", "speakers", "sessions", "venue", "symposium", "meetup", "tickets"],
+        "keywords": [
+          "congress",
+          "conference",
+          "event",
+          "summit",
+          "festival",
+          "agenda",
+          "schedule",
+          "speakers",
+          "sessions",
+          "venue",
+          "symposium",
+          "meetup",
+          "tickets"
+        ],
         "dependencies": [],
         "files": []
       },
@@ -206,13 +603,46 @@
       "id": "storytelling",
       "name": "Interactive storytelling",
       "description": "Editorial features, scrollytelling, data stories and brand narratives that unfold through reading and scrolling.",
-      "intensity": { "default": 4, "min": 2, "max": 5 },
+      "intensity": {
+        "default": 4,
+        "min": 2,
+        "max": 5
+      },
       "motion_profile": "cinematic",
-      "priorities": ["narrative pacing", "reading comfort", "scroll choreography", "editorial typography", "meaningful transitions"],
-      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/grid-systems", "disciplines/spacing-rhythm", "disciplines/data-visualization", "disciplines/accessibility"],
+      "priorities": [
+        "narrative pacing",
+        "reading comfort",
+        "scroll choreography",
+        "editorial typography",
+        "meaningful transitions"
+      ],
+      "disciplines": [
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "disciplines/grid-systems",
+        "disciplines/spacing-rhythm",
+        "disciplines/data-visualization",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["scrollytelling", "story", "storytelling", "editorial", "long-form", "longform", "narrative", "feature article", "data story", "interactive essay", "magazine", "journalism"],
-        "dependencies": ["scrollama", "@scrollama/scrollama"],
+        "keywords": [
+          "scrollytelling",
+          "story",
+          "storytelling",
+          "editorial",
+          "long-form",
+          "longform",
+          "narrative",
+          "feature article",
+          "data story",
+          "interactive essay",
+          "magazine",
+          "journalism"
+        ],
+        "dependencies": [
+          "scrollama",
+          "@scrollama/scrollama"
+        ],
         "files": []
       },
       "acceptance": [
@@ -226,14 +656,53 @@
       "id": "motion-graphics",
       "name": "Motion graphics and audiovisual experience",
       "description": "Showreels, title sequences, generative loops and rendered videos where time is the primary medium.",
-      "intensity": { "default": 5, "min": 3, "max": 5 },
+      "intensity": {
+        "default": 5,
+        "min": 3,
+        "max": 5
+      },
       "motion_profile": "production",
-      "priorities": ["concept and constraint", "choreography and timing", "frame-level quality", "audio synchronization", "deterministic rendering"],
-      "disciplines": ["disciplines/composition-hierarchy", "disciplines/typography", "disciplines/color", "disciplines/grid-systems"],
+      "priorities": [
+        "concept and constraint",
+        "choreography and timing",
+        "frame-level quality",
+        "audio synchronization",
+        "deterministic rendering"
+      ],
+      "disciplines": [
+        "disciplines/composition-hierarchy",
+        "disciplines/typography",
+        "disciplines/color",
+        "disciplines/grid-systems"
+      ],
       "signals": {
-        "keywords": ["showreel", "motion graphics", "title sequence", "video", "render", "loop", "generative animation", "music video", "audiovisual", "kinetic", "animation reel", "mp4", "frames", "storyboard"],
-        "dependencies": ["remotion", "@remotion/cli", "@motion-canvas/core", "theatre", "@theatre/core", "fluent-ffmpeg"],
-        "files": ["remotion.config.ts"]
+        "keywords": [
+          "showreel",
+          "motion graphics",
+          "title sequence",
+          "video",
+          "render",
+          "loop",
+          "generative animation",
+          "music video",
+          "audiovisual",
+          "kinetic",
+          "animation reel",
+          "mp4",
+          "frames",
+          "storyboard"
+        ],
+        "dependencies": [
+          "remotion",
+          "@remotion/cli",
+          "@motion-canvas/core",
+          "theatre",
+          "@theatre/core",
+          "fluent-ffmpeg"
+        ],
+        "files": [
+          "remotion.config.ts"
+        ]
       },
       "acceptance": [
         "Rendering is deterministic: the same time t always produces the same frame.",
@@ -246,13 +715,54 @@
       "id": "immersive-3d",
       "name": "Experimental 3D and immersive experience",
       "description": "WebGL and WebGPU experiences, interactive 3D scenes and spatial interfaces where the medium itself is the message.",
-      "intensity": { "default": 5, "min": 3, "max": 5 },
+      "intensity": {
+        "default": 5,
+        "min": 3,
+        "max": 5
+      },
       "motion_profile": "cinematic",
-      "priorities": ["spatial concept", "materials and lighting", "frame budget", "progressive loading", "fallbacks for low-end and reduced motion"],
-      "disciplines": ["disciplines/composition-hierarchy", "disciplines/color", "disciplines/interaction-design", "disciplines/accessibility"],
+      "priorities": [
+        "spatial concept",
+        "materials and lighting",
+        "frame budget",
+        "progressive loading",
+        "fallbacks for low-end and reduced motion"
+      ],
+      "disciplines": [
+        "disciplines/composition-hierarchy",
+        "disciplines/color",
+        "disciplines/interaction-design",
+        "disciplines/accessibility"
+      ],
       "signals": {
-        "keywords": ["3d", "webgl", "webgpu", "three.js", "threejs", "immersive", "shader", "spatial", "virtual gallery", "experimental", "metaverse", "particles", "r3f"],
-        "dependencies": ["three", "@react-three/fiber", "@react-three/drei", "@react-three/postprocessing", "ogl", "babylonjs", "@babylonjs/core", "pixi.js", "regl", "postprocessing", "@splinetool/react-spline"],
+        "keywords": [
+          "3d",
+          "webgl",
+          "webgpu",
+          "three.js",
+          "threejs",
+          "immersive",
+          "shader",
+          "spatial",
+          "virtual gallery",
+          "experimental",
+          "metaverse",
+          "particles",
+          "r3f"
+        ],
+        "dependencies": [
+          "three",
+          "@react-three/fiber",
+          "@react-three/drei",
+          "@react-three/postprocessing",
+          "ogl",
+          "babylonjs",
+          "@babylonjs/core",
+          "pixi.js",
+          "regl",
+          "postprocessing",
+          "@splinetool/react-spline"
+        ],
         "files": []
       },
       "acceptance": [

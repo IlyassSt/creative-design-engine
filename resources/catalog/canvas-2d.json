@@ -1,0 +1,67 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "CPU-bound; OffscreenCanvas in a worker keeps the main thread free."
+  },
+  "kind": "graphics-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "canvas-2d",
+  "name": "Canvas 2D",
+  "url": "https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D",
+  "summary": "Immediate-mode 2D drawing API for procedural graphics, particles, generative patterns and frame-based motion pieces.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "procedural graphics",
+    "particles",
+    "halftone",
+    "dot matrix",
+    "ascii art",
+    "stippling",
+    "deterministic rendering"
+  ],
+  "categories": [
+    "portfolio",
+    "marketing",
+    "storytelling",
+    "motion-graphics",
+    "immersive-3d",
+    "dashboard"
+  ],
+  "intensity": [
+    1,
+    5
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Canvas is opaque to assistive tech: expose content in the DOM and stop loops under reduced motion."
+  },
+  "verified_facts": [
+    "Universally supported; OffscreenCanvas is available in all evergreen browsers."
+  ],
+  "recommendations": [
+    "Ideal for deterministic, time-driven motion pieces: draw(t) is easy to make a pure function of time."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://developer.mozilla.org/docs/Web/API/CanvasRenderingContext2D",
+      "https://developer.mozilla.org/docs/Web/API/OffscreenCanvas"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

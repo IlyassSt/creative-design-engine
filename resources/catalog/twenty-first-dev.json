@@ -1,0 +1,73 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Discovery service; cost depends on the component chosen."
+  },
+  "id": "twenty-first-dev",
+  "name": "21st.dev",
+  "kind": "directory",
+  "url": "https://21st.dev",
+  "repo": "https://github.com/21st-dev/magic-mcp",
+  "summary": "Community marketplace of shadcn-style React components with an HTTP MCP server and CLI for installing components into coding agents.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Each community component carries its author's terms; MCP generation features need an account/API key with paid tiers."
+  },
+  "distribution": "hosted-service",
+  "packages": [
+    "@21st-dev/cli"
+  ],
+  "registry": null,
+  "mcp": "https://21st.dev/api/mcp",
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "tailwindcss"
+  ],
+  "techniques": [
+    "component discovery",
+    "ai component generation"
+  ],
+  "categories": [
+    "marketing",
+    "saas",
+    "portfolio",
+    "ecommerce"
+  ],
+  "intensity": [
+    1,
+    4
+  ],
+  "role": "discovery",
+  "alternatives": [
+    "libraries-dev"
+  ],
+  "accessibility": {
+    "reduced_motion": "unknown",
+    "notes": "Community components vary widely; audit each."
+  },
+  "integration": {
+    "install": "npx @21st-dev/cli@latest init --client claude"
+  },
+  "verified_facts": [
+    "The former Magic MCP was replaced by the 21st MCP at https://21st.dev/api/mcp (OAuth or x-api-key); old Magic API keys were reset.",
+    "No public /r/registry.json (404)."
+  ],
+  "recommendations": [
+    "Use for browsing ideas; check each component's license and accessibility individually before adopting it."
+  ],
+  "provenance": {
+    "retrieval_method": "html",
+    "sources": [
+      "https://21st.dev",
+      "https://github.com/21st-dev/magic-mcp"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial"
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

@@ -1,0 +1,66 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Offline rendering; cost is render time, not runtime."
+  },
+  "id": "remotion",
+  "name": "Remotion",
+  "kind": "video",
+  "url": "https://www.remotion.dev",
+  "repo": "https://github.com/remotion-dev/remotion",
+  "summary": "Framework for producing videos programmatically with React components rendered frame by frame; a higher-level alternative to a hand-rolled Playwright + FFmpeg pipeline.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Remotion License: free for individuals and small companies; larger companies need a paid company license."
+  },
+  "distribution": "npm",
+  "packages": [
+    "remotion",
+    "@remotion/cli"
+  ],
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [
+    "ffmpeg (bundled)",
+    "chromium"
+  ],
+  "techniques": [
+    "programmatic video",
+    "deterministic rendering",
+    "frame rendering"
+  ],
+  "categories": [
+    "motion-graphics"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "capture",
+  "alternatives": [
+    "playwright"
+  ],
+  "accessibility": {
+    "reduced_motion": "not-applicable",
+    "notes": "Output is video: provide captions and avoid flashes above 3 per second."
+  },
+  "verified_facts": [
+    "Uses its own Remotion License with a company tier."
+  ],
+  "recommendations": [
+    "Choose when the team already works in React and needs many templated videos; for a single piece, the seek(t) + Playwright + FFmpeg pipeline has fewer constraints."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://www.remotion.dev/docs/license"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "License thresholds not re-verified in this pass."
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

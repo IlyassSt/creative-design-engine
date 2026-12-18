@@ -1,0 +1,10 @@
+{
+  "id": "cursor",
+  "name": "Cursor project rule",
+  "agents": ["Cursor"],
+  "verified": "2026-12-18",
+  "sources": ["https://docs.grok.com/build/agents-window/rules", "https://docs.grok.com/build/agents-window/skills", "https://cursor.com/docs/context/rules"],
+  "notes": "Cursor already discovers the skill through .agents/skills (or .claude/skills). This optional agent-requested rule (.mdc with description, alwaysApply false) makes the pointer to CREATIVE.md explicit. Cursor's docs now redirect to docs.grok.com but still document .cursor/ paths: medium confidence.",
+  "project": { "skill_dir": null, "block_file": null, "rule_file": ".cursor/rules/creative-design-engine.mdc", "rule_template": "cursor" },
+  "global": { "skill_dirs": ["~/.cursor/skills/creative-design-engine"] }
+}

@@ -1,0 +1,62 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Reference."
+  },
+  "id": "prompt-motion",
+  "name": "Prompt Motion",
+  "kind": "prompt-library",
+  "url": "https://prompt-motion.com",
+  "repo": null,
+  "summary": "Free gallery of AI-made motion graphics videos paired with their prompts, plus published notes on prompting deterministic, beat-timed motion pieces.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Prompts belong to their creators. robots.txt declares ai-train=no and blocks AI training crawlers: reference only, never ingest or redistribute."
+  },
+  "distribution": "hosted-service",
+  "packages": [],
+  "frameworks": [
+    "vanilla"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "motion graphics prompts",
+    "beat-based choreography",
+    "deterministic rendering",
+    "banned lists"
+  ],
+  "categories": [
+    "motion-graphics"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "prompts",
+  "alternatives": [
+    "getlayers"
+  ],
+  "accessibility": {
+    "reduced_motion": "not-applicable",
+    "notes": "Video output: watch for flashing above 3 per second."
+  },
+  "verified_facts": [
+    "Its published method: one governing concept, an explicit banned list, beat-based timing, a single HTML file computing each frame from time, headless capture with motion blur, and one review frame per beat before the full render."
+  ],
+  "recommendations": [
+    "The research pipeline treats it as manual-only (no automated fetching) to honor its AI-crawler signals."
+  ],
+  "provenance": {
+    "retrieval_method": "html",
+    "sources": [
+      "https://prompt-motion.com",
+      "https://prompt-motion.com/robots.txt"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "Only a few user-initiated reference fetches were made, in line with its robots signals."
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

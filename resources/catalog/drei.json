@@ -1,0 +1,70 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "Import helpers individually; environment maps and fonts are large downloads."
+  },
+  "id": "drei",
+  "name": "Drei",
+  "kind": "3d",
+  "url": "https://drei.docs.pmnd.rs",
+  "repo": "https://github.com/pmndrs/drei",
+  "summary": "Helper collection for React Three Fiber: cameras, controls, environment maps, text, loaders, and materials such as transmission and iridescence presets.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "None beyond MIT."
+  },
+  "distribution": "npm",
+  "packages": [
+    "@react-three/drei"
+  ],
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "@react-three/fiber",
+    "three"
+  ],
+  "techniques": [
+    "environment lighting",
+    "3d text",
+    "camera controls",
+    "materials and lighting"
+  ],
+  "categories": [
+    "immersive-3d",
+    "portfolio",
+    "ecommerce",
+    "marketing"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "3d-react",
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Disable auto-rotating controls and float animations under reduced motion."
+  },
+  "verified_facts": [
+    "@react-three/drei 10.7.9 on npm as of 2026-12-18."
+  ],
+  "recommendations": [
+    "Add only alongside React Three Fiber; it is not useful on its own."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/@react-three/drei"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": [],
+  "alternatives": []
+}

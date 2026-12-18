@@ -1,0 +1,71 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Development-time only."
+  },
+  "id": "playwright",
+  "name": "Playwright",
+  "kind": "tooling",
+  "url": "https://playwright.dev",
+  "repo": "https://github.com/microsoft/playwright",
+  "summary": "Browser automation and testing for Chromium, Firefox and WebKit: screenshots, visual comparisons, accessibility checks, emulation and deterministic frame capture.",
+  "license": {
+    "spdx": "Apache-2.0",
+    "restrictions": "None beyond Apache-2.0."
+  },
+  "distribution": "npm",
+  "packages": [
+    "@playwright/test",
+    "playwright",
+    "@playwright/mcp"
+  ],
+  "mcp": "@playwright/mcp",
+  "frameworks": [
+    "any"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "screenshot review",
+    "visual regression",
+    "frame capture",
+    "deterministic rendering",
+    "reduced motion emulation",
+    "accessibility testing"
+  ],
+  "categories": [
+    "all"
+  ],
+  "intensity": [
+    0,
+    5
+  ],
+  "role": "capture",
+  "alternatives": [
+    "remotion"
+  ],
+  "accessibility": {
+    "reduced_motion": "not-applicable",
+    "notes": "Can emulate prefers-reduced-motion and run axe-core via @axe-core/playwright."
+  },
+  "integration": {
+    "install": "npm i -D @playwright/test && npx playwright install chromium"
+  },
+  "verified_facts": [
+    "@playwright/test 1.66.1 (Apache-2.0) as of 2026-12-18; official MCP server @playwright/mcp."
+  ],
+  "recommendations": [
+    "Use for every visual verification step: desktop and mobile screenshots, overflow checks, reduced-motion emulation, and frame capture for video."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://www.npmjs.com/package/@playwright/test",
+      "https://github.com/microsoft/playwright"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

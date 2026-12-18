@@ -5,80 +5,345 @@
   "description": "One curated resource. Verified facts (from a cited source) are kept apart from recommendations (our inference), and every record carries provenance.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "kind", "url", "summary", "license", "distribution", "frameworks", "techniques", "categories", "intensity", "performance", "accessibility", "verified_facts", "recommendations", "provenance"],
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "url",
+    "summary",
+    "license",
+    "distribution",
+    "frameworks",
+    "techniques",
+    "categories",
+    "intensity",
+    "performance",
+    "accessibility",
+    "verified_facts",
+    "recommendations",
+    "provenance"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "name": { "type": "string", "minLength": 2 },
-    "kind": {
-      "enum": ["ui-components", "animation", "scroll", "3d", "graphics-api", "vector-animation", "browser-api", "tooling", "video", "audio", "design-system", "agent-skill", "prompt-library", "reference", "directory"]
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
-    "url": { "type": "string", "format": "uri" },
-    "repo": { "type": ["string", "null"] },
-    "summary": { "type": "string", "minLength": 30, "maxLength": 300 },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "kind": {
+      "enum": [
+        "ui-components",
+        "animation",
+        "scroll",
+        "3d",
+        "graphics-api",
+        "vector-animation",
+        "browser-api",
+        "tooling",
+        "video",
+        "audio",
+        "design-system",
+        "agent-skill",
+        "prompt-library",
+        "reference",
+        "directory"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 300
+    },
     "license": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["spdx", "restrictions"],
+      "required": [
+        "spdx",
+        "restrictions"
+      ],
       "properties": {
-        "spdx": { "type": ["string", "null"], "description": "SPDX identifier, or null when proprietary/unknown." },
-        "restrictions": { "type": "string" }
+        "spdx": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SPDX identifier, or null when proprietary/unknown."
+        },
+        "restrictions": {
+          "type": "string"
+        }
       }
     },
-    "distribution": { "enum": ["npm", "copy-paste", "registry", "cdn", "native-api", "binary", "hosted-service", "documentation", "mixed"] },
-    "packages": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "registry": { "type": ["string", "null"], "description": "Public machine-readable registry or index URL, if any." },
-    "mcp": { "type": ["string", "null"], "description": "Official MCP endpoint or package, if any." },
-    "frameworks": { "type": "array", "items": { "enum": ["vanilla", "react", "next", "vue", "nuxt", "svelte", "angular", "solid", "astro", "react-native", "flutter", "swiftui", "compose", "any"] }, "minItems": 1, "uniqueItems": true },
-    "dependencies": { "type": "array", "items": { "type": "string" } },
-    "techniques": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "categories": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "avoid_categories": { "type": "array", "items": { "type": "string" } },
-    "intensity": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 5 }, "minItems": 2, "maxItems": 2 },
-    "role": { "type": "string", "description": "Functional slot the resource fills; resources sharing a role are alternatives and should not be combined without reason.", "enum": ["component-primitives", "effect-components", "animation-engine", "smooth-scroll", "3d-engine", "3d-react", "vector-playback", "capture", "encoding", "audio", "guidance", "prompts", "discovery", "platform-api"] },
-    "conflicts_with": { "type": "array", "items": { "type": "string" } },
-    "alternatives": { "type": "array", "items": { "type": "string" } },
+    "distribution": {
+      "enum": [
+        "npm",
+        "copy-paste",
+        "registry",
+        "cdn",
+        "native-api",
+        "binary",
+        "hosted-service",
+        "documentation",
+        "mixed"
+      ]
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "registry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Public machine-readable registry or index URL, if any."
+    },
+    "mcp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Official MCP endpoint or package, if any."
+    },
+    "frameworks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "vanilla",
+          "react",
+          "next",
+          "vue",
+          "nuxt",
+          "svelte",
+          "angular",
+          "solid",
+          "astro",
+          "react-native",
+          "flutter",
+          "swiftui",
+          "compose",
+          "any"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "avoid_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "intensity": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "role": {
+      "type": "string",
+      "description": "Functional slot the resource fills; resources sharing a role are alternatives and should not be combined without reason.",
+      "enum": [
+        "component-primitives",
+        "effect-components",
+        "animation-engine",
+        "smooth-scroll",
+        "3d-engine",
+        "3d-react",
+        "vector-playback",
+        "capture",
+        "encoding",
+        "audio",
+        "guidance",
+        "prompts",
+        "discovery",
+        "platform-api"
+      ]
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "performance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cost", "notes"],
+      "required": [
+        "cost",
+        "notes"
+      ],
       "properties": {
-        "cost": { "enum": ["none", "low", "medium", "high"] },
-        "bundle": { "type": "string" },
-        "notes": { "type": "string" }
+        "cost": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "bundle": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "accessibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["reduced_motion", "notes"],
+      "required": [
+        "reduced_motion",
+        "notes"
+      ],
       "properties": {
-        "reduced_motion": { "enum": ["built-in", "manual", "not-applicable", "unknown"] },
-        "notes": { "type": "string" }
+        "reduced_motion": {
+          "enum": [
+            "built-in",
+            "manual",
+            "not-applicable",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "integration": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "install": { "type": "string" },
-        "example": { "type": "string" },
-        "notes": { "type": "string" }
+        "install": {
+          "type": "string"
+        },
+        "example": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
-    "verified_facts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "recommendations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "verified_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["retrieval_method", "sources", "verified", "confidence", "status"],
+      "required": [
+        "retrieval_method",
+        "sources",
+        "verified",
+        "confidence",
+        "status"
+      ],
       "properties": {
-        "retrieval_method": { "enum": ["api", "mcp", "registry", "github", "documentation", "sitemap", "html", "browser", "manual"] },
-        "sources": { "type": "array", "items": { "type": "string", "format": "uri" }, "minItems": 1 },
-        "verified": { "type": "string", "format": "date" },
-        "confidence": { "enum": ["high", "medium", "low"] },
-        "status": { "enum": ["verified", "partial", "inferred", "unverified"] },
-        "limitations": { "type": "string" }
+        "retrieval_method": {
+          "enum": [
+            "api",
+            "mcp",
+            "registry",
+            "github",
+            "documentation",
+            "sitemap",
+            "html",
+            "browser",
+            "manual"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partial",
+            "inferred",
+            "unverified"
+          ]
+        },
+        "limitations": {
+          "type": "string"
+        }
       }
+    },
+    "observed": {
+      "type": "object",
+      "description": "Structured observations from approved research syncs (creative resources review --approve), keyed by adapter. Never free text guidance."
     }
   }
 }

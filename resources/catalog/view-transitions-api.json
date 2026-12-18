@@ -1,0 +1,65 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Snapshots are composited; large numbers of named elements increase capture cost."
+  },
+  "kind": "browser-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "view-transitions-api",
+  "name": "View Transitions API",
+  "url": "https://developer.mozilla.org/docs/Web/API/View_Transition_API",
+  "summary": "Native animated transitions between DOM states (document.startViewTransition) and between pages (@view-transition { navigation: auto }), including shared-element morphs.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "page transition",
+    "shared element transitions",
+    "state transitions",
+    "cinematic transitions"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "ecommerce",
+    "storytelling",
+    "saas",
+    "event-platform",
+    "corporate"
+  ],
+  "intensity": [
+    1,
+    5
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Disable or shorten ::view-transition animations under prefers-reduced-motion."
+  },
+  "verified_facts": [
+    "Same-document view transitions Baseline since 2025-10-14; cross-document Baseline since 2026-12-08 (Firefox 162, Safari 18.2)."
+  ],
+  "recommendations": [
+    "Prefer over JavaScript page-transition libraries for continuity between views; keep durations under 400ms in applications."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://webstatus.dev/features/view-transitions",
+      "https://developer.mozilla.org/docs/Web/API/View_Transition_API"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "avoid_categories": [],
+  "conflicts_with": [],
+  "alternatives": []
+}

@@ -1,0 +1,67 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Single-purpose packages."
+  },
+  "id": "libraries-dev",
+  "name": "libraries.dev",
+  "kind": "directory",
+  "url": "https://libraries.dev",
+  "repo": null,
+  "summary": "Small catalog of focused UI effect libraries (e.g. border-beam, thinking-orbs) published as MIT npm packages, each with a copyable agent prompt.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "Libraries are MIT; on-device ML models require Pro/Business for commercial use; Studio is paid."
+  },
+  "distribution": "npm",
+  "packages": [
+    "border-beam",
+    "thinking-orbs"
+  ],
+  "registry": null,
+  "mcp": null,
+  "frameworks": [
+    "react"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "ai thinking indicators",
+    "border effects"
+  ],
+  "categories": [
+    "ai-assistant",
+    "saas",
+    "marketing"
+  ],
+  "intensity": [
+    2,
+    4
+  ],
+  "role": "discovery",
+  "alternatives": [
+    "twenty-first-dev"
+  ],
+  "accessibility": {
+    "reduced_motion": "unknown",
+    "notes": "Not verified."
+  },
+  "verified_facts": [
+    "border-beam and thinking-orbs are MIT packages on npm."
+  ],
+  "recommendations": [
+    "Relevant for AI-assistant state visuals (thinking, listening); verify reduced-motion handling."
+  ],
+  "provenance": {
+    "retrieval_method": "html",
+    "sources": [
+      "https://libraries.dev",
+      "https://www.npmjs.com/package/thinking-orbs"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "Full package list and the agent skill details were not verified."
+  },
+  "avoid_categories": [],
+  "conflicts_with": []
+}

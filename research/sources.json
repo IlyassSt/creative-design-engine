@@ -1,0 +1,168 @@
+{
+  "$comment": "Sources for `creative resources sync`. Adapters in preference order: npm/github/shadcn-registry (official APIs and registries) > html-meta/sitemap (public structured data). manual = never fetched automatically.",
+  "version": 1,
+  "sources": [
+    {
+      "resource": "gsap",
+      "adapter": "npm",
+      "target": "gsap"
+    },
+    {
+      "resource": "motion",
+      "adapter": "npm",
+      "target": "motion"
+    },
+    {
+      "resource": "motion",
+      "adapter": "github",
+      "target": "motiondivision/motion"
+    },
+    {
+      "resource": "lenis",
+      "adapter": "npm",
+      "target": "lenis"
+    },
+    {
+      "resource": "animejs",
+      "adapter": "npm",
+      "target": "animejs"
+    },
+    {
+      "resource": "animejs",
+      "adapter": "github",
+      "target": "juliangarnier/anime"
+    },
+    {
+      "resource": "lottie",
+      "adapter": "npm",
+      "target": "lottie-web"
+    },
+    {
+      "resource": "lottie",
+      "adapter": "github",
+      "target": "airbnb/lottie-web"
+    },
+    {
+      "resource": "dotlottie",
+      "adapter": "npm",
+      "target": "@lottiefiles/dotlottie-web"
+    },
+    {
+      "resource": "threejs",
+      "adapter": "npm",
+      "target": "three"
+    },
+    {
+      "resource": "threejs",
+      "adapter": "github",
+      "target": "mrdoob/three.js"
+    },
+    {
+      "resource": "react-three-fiber",
+      "adapter": "npm",
+      "target": "@react-three/fiber"
+    },
+    {
+      "resource": "drei",
+      "adapter": "npm",
+      "target": "@react-three/drei"
+    },
+    {
+      "resource": "playwright",
+      "adapter": "npm",
+      "target": "@playwright/test"
+    },
+    {
+      "resource": "radix-ui",
+      "adapter": "npm",
+      "target": "radix-ui"
+    },
+    {
+      "resource": "react-native-reanimated",
+      "adapter": "npm",
+      "target": "react-native-reanimated"
+    },
+    {
+      "resource": "remotion",
+      "adapter": "npm",
+      "target": "remotion"
+    },
+    {
+      "resource": "shadcn-ui",
+      "adapter": "shadcn-registry",
+      "target": "https://ui.shadcn.com/r/index.json"
+    },
+    {
+      "resource": "shadcn-ui",
+      "adapter": "npm",
+      "target": "shadcn"
+    },
+    {
+      "resource": "magic-ui",
+      "adapter": "shadcn-registry",
+      "target": "https://magicui.design/r/registry.json"
+    },
+    {
+      "resource": "animate-ui",
+      "adapter": "shadcn-registry",
+      "target": "https://animate-ui.com/r/registry.json"
+    },
+    {
+      "resource": "react-bits",
+      "adapter": "shadcn-registry",
+      "target": "https://reactbits.dev/r/registry.json"
+    },
+    {
+      "resource": "motion-primitives",
+      "adapter": "shadcn-registry",
+      "target": "https://motion-primitives.com/c/registry.json"
+    },
+    {
+      "resource": "cult-ui",
+      "adapter": "shadcn-registry",
+      "target": "https://www.cult-ui.com/r/registry.json"
+    },
+    {
+      "resource": "affect-ui",
+      "adapter": "shadcn-registry",
+      "target": "https://www.affectui.com/r/registry.json"
+    },
+    {
+      "resource": "impeccable",
+      "adapter": "github",
+      "target": "pbakaus/impeccable"
+    },
+    {
+      "resource": "motionsites-skill",
+      "adapter": "github",
+      "target": "Motionsites-AI/claude-skill"
+    },
+    {
+      "resource": "getlayers",
+      "adapter": "html-meta",
+      "target": "https://www.getlayers.ai/"
+    },
+    {
+      "resource": "twenty-first-dev",
+      "adapter": "html-meta",
+      "target": "https://21st.dev/"
+    },
+    {
+      "resource": "libraries-dev",
+      "adapter": "html-meta",
+      "target": "https://libraries.dev/"
+    },
+    {
+      "resource": "prompt-motion",
+      "adapter": "manual",
+      "target": "https://prompt-motion.com/",
+      "note": "robots.txt declares ai-train=no and blocks AI crawlers; verify manually only."
+    },
+    {
+      "resource": "aceternity-ui",
+      "adapter": "manual",
+      "target": "https://ui.aceternity.com/",
+      "note": "No public index; proprietary license. Verify manually."
+    }
+  ]
+}

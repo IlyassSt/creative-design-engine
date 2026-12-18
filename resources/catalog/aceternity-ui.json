@@ -1,0 +1,79 @@
+{
+  "performance": {
+    "cost": "medium",
+    "notes": "Several components use large blurs, canvas or continuous animation; budget them per page."
+  },
+  "id": "aceternity-ui",
+  "name": "Aceternity UI",
+  "kind": "ui-components",
+  "url": "https://ui.aceternity.com",
+  "repo": null,
+  "summary": "Effect-heavy React/Tailwind/Motion components (spotlights, 3D cards, beams, parallax) with free components and a paid all-access tier; source is not open.",
+  "license": {
+    "spdx": null,
+    "restrictions": "Proprietary license: free components may be used in projects, but redistributing source, selling items or derivatives, or creating templates from them is prohibited. Templates and blocks require a one-time All-Access purchase."
+  },
+  "distribution": "copy-paste",
+  "packages": [],
+  "registry": "https://ui.aceternity.com/registry/{name}.json",
+  "mcp": null,
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "tailwindcss",
+    "motion"
+  ],
+  "techniques": [
+    "spotlight",
+    "3d card",
+    "beams",
+    "parallax scroll",
+    "background effects"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "saas"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "corporate",
+    "desktop-app"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "effect-components",
+  "alternatives": [
+    "magic-ui",
+    "react-bits",
+    "animate-ui"
+  ],
+  "accessibility": {
+    "reduced_motion": "unknown",
+    "notes": "Reduced-motion support varies by component and was not verified."
+  },
+  "verified_facts": [
+    "No public source repository was found; the license page prohibits redistribution of source.",
+    "Per-item registry URLs follow https://ui.aceternity.com/registry/{name}.json; no index was available and the shadcn directory marked it degraded."
+  ],
+  "recommendations": [
+    "Use for a single signature moment in expressive marketing or portfolio work, never as the whole page.",
+    "Never vendor its code into this framework or a public template."
+  ],
+  "provenance": {
+    "retrieval_method": "html",
+    "sources": [
+      "https://ui.aceternity.com",
+      "https://ui.aceternity.com/licence"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "medium",
+    "status": "partial",
+    "limitations": "MCP claims on the site could not be verified."
+  },
+  "conflicts_with": []
+}

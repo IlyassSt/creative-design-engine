@@ -1,0 +1,10 @@
+{
+  "id": "antigravity",
+  "name": "Google Antigravity workspace rule",
+  "agents": ["Google Antigravity"],
+  "verified": "2026-12-18",
+  "sources": ["https://antigravity.google/docs/skills.md", "https://antigravity.google/docs/rules.md"],
+  "notes": "Antigravity loads skills from .agents/skills (covered by the 'agents' adapter). This optional rule uses trigger: model_decision; rule files without a trigger are silently dropped. Rule files are truncated at 24,000 bytes, so the rule is only a pointer. Workflow paths could not be verified (docs returned 404), so no workflows are installed.",
+  "project": { "skill_dir": null, "block_file": null, "rule_file": ".agents/rules/creative-design-engine.md", "rule_template": "antigravity" },
+  "global": { "skill_dirs": ["~/.gemini/config/skills/creative-design-engine"] }
+}

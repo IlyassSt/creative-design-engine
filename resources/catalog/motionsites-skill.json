@@ -1,0 +1,64 @@
+{
+  "performance": {
+    "cost": "none",
+    "notes": "Development-time; generated pages often use video and heavy effects."
+  },
+  "id": "motionsites-skill",
+  "name": "MotionSites Claude skill",
+  "kind": "agent-skill",
+  "url": "https://github.com/Motionsites-AI/claude-skill",
+  "repo": "https://github.com/Motionsites-AI/claude-skill",
+  "summary": "Claude Code plugin that builds cinematic landing pages from a library of reference designs and technique recipes, with a screenshot-and-fix review loop.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "Skill code is MIT; example designs, prompts and media are copyright MotionSites and must not be redistributed."
+  },
+  "distribution": "mixed",
+  "packages": [],
+  "frameworks": [
+    "react",
+    "vanilla"
+  ],
+  "dependencies": [],
+  "techniques": [
+    "cinematic landing pages",
+    "video backgrounds",
+    "scroll storytelling",
+    "screenshot review"
+  ],
+  "categories": [
+    "marketing",
+    "portfolio",
+    "ecommerce"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas"
+  ],
+  "intensity": [
+    3,
+    5
+  ],
+  "role": "guidance",
+  "accessibility": {
+    "reduced_motion": "unknown",
+    "notes": "Its workflow mentions reduced-motion support; verify generated output."
+  },
+  "verified_facts": [
+    "Workflow: three mood words, pick one reference, adapt to brand, build, then one desktop+mobile screenshot pass fixing blockers plus the two weakest checklist items."
+  ],
+  "recommendations": [
+    "Its start-from-a-reference-template approach conflicts with identity-first design if used verbatim; borrow the screenshot review loop instead."
+  ],
+  "provenance": {
+    "retrieval_method": "github",
+    "sources": [
+      "https://github.com/Motionsites-AI/claude-skill"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": [],
+  "alternatives": []
+}

@@ -1,0 +1,71 @@
+{
+  "performance": {
+    "cost": "low",
+    "notes": "Relies on Motion layout animations; avoid on very long lists."
+  },
+  "id": "motion-primitives",
+  "name": "Motion Primitives",
+  "kind": "ui-components",
+  "url": "https://motion-primitives.com",
+  "repo": "https://github.com/ibelick/motion-primitives",
+  "summary": "Small set of well-crafted Motion-based components (text effects, morphing dialogs, transitions) distributed in shadcn registry format.",
+  "license": {
+    "spdx": "MIT",
+    "restrictions": "MIT for open components; a paid Pro offering has existed (not re-verified)."
+  },
+  "distribution": "registry",
+  "packages": [],
+  "registry": "https://motion-primitives.com/c/registry.json",
+  "mcp": null,
+  "frameworks": [
+    "react",
+    "next"
+  ],
+  "dependencies": [
+    "tailwindcss",
+    "motion"
+  ],
+  "techniques": [
+    "morphing dialog",
+    "text effects",
+    "shared layout transitions"
+  ],
+  "categories": [
+    "saas",
+    "marketing",
+    "portfolio",
+    "ai-assistant"
+  ],
+  "avoid_categories": [
+    "dashboard"
+  ],
+  "intensity": [
+    1,
+    4
+  ],
+  "role": "effect-components",
+  "alternatives": [
+    "animate-ui",
+    "magic-ui"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "Motion supports MotionConfig reducedMotion=\"user\"; wrap the app with it."
+  },
+  "verified_facts": [
+    "Registry path uses /c/ instead of /r/: https://motion-primitives.com/c/registry.json listed 33 items on 2026-12-18."
+  ],
+  "recommendations": [
+    "Good reference for restrained, physically plausible UI motion."
+  ],
+  "provenance": {
+    "retrieval_method": "registry",
+    "sources": [
+      "https://motion-primitives.com/c/registry.json"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": []
+}

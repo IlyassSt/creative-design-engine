@@ -1,0 +1,10 @@
+{
+  "id": "claude",
+  "name": "Claude Code",
+  "agents": ["Claude Code"],
+  "verified": "2026-12-18",
+  "sources": ["https://code.claude.com/docs/en/skills", "https://agentskills.io/specification"],
+  "notes": "Claude Code discovers skills in .claude/skills/<name>/SKILL.md (project) and ~/.claude/skills/<name>/SKILL.md (personal). It does not read .agents/skills, so it needs its own copy. SKILL.md frontmatter is kept to Agent Skills spec fields so it also uploads to claude.ai and the Skills API.",
+  "project": { "skill_dir": ".claude/skills/creative-design-engine", "block_file": null, "rule_file": null, "rule_template": null },
+  "global": { "skill_dirs": ["~/.claude/skills/creative-design-engine"] }
+}

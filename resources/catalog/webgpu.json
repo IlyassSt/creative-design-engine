@@ -1,0 +1,68 @@
+{
+  "performance": {
+    "cost": "high",
+    "notes": "Efficient per draw, but feature detection, async adapter setup and fallbacks add complexity."
+  },
+  "kind": "graphics-api",
+  "repo": null,
+  "license": {
+    "spdx": null,
+    "restrictions": "Web platform standard; no license constraints on use."
+  },
+  "distribution": "native-api",
+  "packages": [],
+  "dependencies": [],
+  "role": "platform-api",
+  "id": "webgpu",
+  "name": "WebGPU",
+  "url": "https://developer.mozilla.org/docs/Web/API/WebGPU_API",
+  "summary": "Modern GPU API for rendering and compute in the browser; faster than WebGL for heavy scenes and compute, but not yet Baseline, so it always needs a WebGL2 fallback.",
+  "frameworks": [
+    "any"
+  ],
+  "techniques": [
+    "webgpu",
+    "gpu compute",
+    "particles",
+    "3d scenes",
+    "shader backgrounds"
+  ],
+  "categories": [
+    "immersive-3d",
+    "motion-graphics"
+  ],
+  "avoid_categories": [
+    "dashboard",
+    "saas",
+    "corporate",
+    "mobile-app"
+  ],
+  "intensity": [
+    4,
+    5
+  ],
+  "alternatives": [
+    "webgl"
+  ],
+  "accessibility": {
+    "reduced_motion": "manual",
+    "notes": "As any canvas: DOM equivalents and reduced-motion states are required."
+  },
+  "verified_facts": [
+    "Not Baseline as of 2026-12-18: Chrome supports it; Safari 26 by default only on macOS 26+; Firefox 141+ by default only on Windows."
+  ],
+  "recommendations": [
+    "Feature-detect navigator.gpu and fall back to WebGL2 (three.js three/webgpu does this). Choose WebGPU only for compute-heavy work such as large particle systems."
+  ],
+  "provenance": {
+    "retrieval_method": "documentation",
+    "sources": [
+      "https://webstatus.dev/features/webgpu",
+      "https://developer.mozilla.org/docs/Web/API/WebGPU_API"
+    ],
+    "verified": "2026-12-18",
+    "confidence": "high",
+    "status": "verified"
+  },
+  "conflicts_with": []
+}
