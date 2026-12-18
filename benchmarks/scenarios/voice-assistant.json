@@ -1,0 +1,21 @@
+{
+  "id": "voice-assistant",
+  "brief": "Design the interface for an AI voice assistant for home cooking: it listens, thinks, talks back and shows recipe steps.",
+  "holdout": false,
+  "expect": {
+    "category": "ai-assistant",
+    "task": "design",
+    "intensity": [
+      2,
+      4
+    ],
+    "include": [
+      "disciplines/interaction-design",
+      "motion/interface-motion"
+    ],
+    "exclude": [
+      "disciplines/data-visualization",
+      "motion/scroll-choreography"
+    ]
+  }
+}

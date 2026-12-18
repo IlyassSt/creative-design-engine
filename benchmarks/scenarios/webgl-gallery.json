@@ -1,0 +1,19 @@
+{
+  "id": "webgl-gallery",
+  "brief": "An experimental WebGL virtual gallery where visitors walk through a generative sculpture garden.",
+  "holdout": false,
+  "expect": {
+    "category": "immersive-3d",
+    "task": "design",
+    "intensity": [
+      4,
+      5
+    ],
+    "include": [
+      "techniques/three-d-scenes"
+    ],
+    "resources_include": [
+      "threejs"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "figma-recreation",
+  "brief": "Recreate this approved Figma hero section pixel-perfect: 1440px frame, exact type sizes, a masked product image and parallax layers.",
+  "holdout": false,
+  "expect": {
+    "task": "recreate",
+    "include": [
+      "methodologies/visual-specification-engineering"
+    ]
+  }
+}

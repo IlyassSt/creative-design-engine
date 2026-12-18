@@ -1,0 +1,18 @@
+{
+  "id": "bank-support-chat",
+  "brief": "An AI customer support chat for a retail bank, embedded in their app.",
+  "holdout": false,
+  "expect": {
+    "category": "ai-assistant",
+    "task": "design",
+    "intensity": [
+      1,
+      2
+    ],
+    "exclude": [
+      "styles/iridescent-3d",
+      "styles/lens-distortion",
+      "techniques/three-d-scenes"
+    ]
+  }
+}

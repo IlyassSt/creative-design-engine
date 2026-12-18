@@ -1,0 +1,17 @@
+{
+  "id": "headphones-launch",
+  "brief": "Cinematic product launch page for new studio headphones: exploded view of the drivers, material close-ups and a pre-order flow.",
+  "holdout": false,
+  "expect": {
+    "category": "ecommerce",
+    "task": "design",
+    "intensity": [
+      3,
+      5
+    ],
+    "include": [
+      "motion/scroll-choreography",
+      "disciplines/composition-hierarchy"
+    ]
+  }
+}

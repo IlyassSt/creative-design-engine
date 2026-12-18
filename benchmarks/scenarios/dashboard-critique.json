@@ -1,0 +1,15 @@
+{
+  "id": "dashboard-critique",
+  "brief": "Review these screenshots of our analytics dashboard and tell me what to fix.",
+  "holdout": false,
+  "expect": {
+    "task": "review",
+    "category": "dashboard",
+    "include": [
+      "methodologies/design-critique"
+    ],
+    "exclude": [
+      "styles/*"
+    ]
+  }
+}

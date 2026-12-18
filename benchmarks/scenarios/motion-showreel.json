@@ -1,0 +1,22 @@
+{
+  "id": "motion-showreel",
+  "brief": "Produce a 30-second motion showreel for a type foundry, rendered to MP4 at 60fps and synchronized to a 120 BPM track.",
+  "holdout": false,
+  "expect": {
+    "category": "motion-graphics",
+    "task": "motion-production",
+    "intensity": [
+      4,
+      5
+    ],
+    "include": [
+      "methodologies/procedural-motion-engineering",
+      "motion/deterministic-rendering",
+      "motion/audiovisual-sync"
+    ],
+    "resources_include": [
+      "playwright",
+      "ffmpeg"
+    ]
+  }
+}

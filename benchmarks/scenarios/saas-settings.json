@@ -1,0 +1,25 @@
+{
+  "id": "saas-settings",
+  "brief": "Design the account and billing settings pages for our B2B SaaS app (Next.js, Tailwind, shadcn/ui).",
+  "holdout": false,
+  "expect": {
+    "category": "saas",
+    "task": "design",
+    "intensity": [
+      0,
+      2
+    ],
+    "include": [
+      "disciplines/design-tokens",
+      "disciplines/interaction-design"
+    ],
+    "exclude": [
+      "styles/*",
+      "motion/scroll-choreography"
+    ],
+    "resources_exclude": [
+      "threejs",
+      "lenis"
+    ]
+  }
+}

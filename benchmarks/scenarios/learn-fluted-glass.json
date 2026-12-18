@@ -1,0 +1,15 @@
+{
+  "id": "learn-fluted-glass",
+  "brief": "How do I make a fluted glass effect over a photo, like reeded glass?",
+  "holdout": false,
+  "expect": {
+    "task": "learn-technique",
+    "include": [
+      "styles/fluted-glass"
+    ],
+    "prompt_tokens": [
+      0,
+      900
+    ]
+  }
+}

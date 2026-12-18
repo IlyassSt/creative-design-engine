@@ -1,0 +1,15 @@
+{
+  "id": "zine-halftone-hero",
+  "brief": "A halftone print-style hero section for an indie riso zine shop landing page.",
+  "holdout": false,
+  "expect": {
+    "category_any": [
+      "marketing",
+      "ecommerce"
+    ],
+    "task": "design",
+    "include": [
+      "styles/halftone"
+    ]
+  }
+}

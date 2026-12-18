@@ -1,0 +1,266 @@
+{
+  "$comment": "Project categories. Each defines its creative intensity envelope, the disciplines that matter most, detection signals and acceptance criteria. Signals are heuristics: the router reports confidence and alternates instead of pretending to be certain.",
+  "version": 1,
+  "categories": [
+    {
+      "id": "marketing",
+      "name": "Marketing website",
+      "description": "Campaign and product marketing pages whose job is to communicate a proposition and convert attention into action.",
+      "intensity": { "default": 3, "min": 1, "max": 5 },
+      "motion_profile": "expressive",
+      "priorities": ["clear proposition above the fold", "distinctive art direction", "conversion path", "loading performance", "scannable narrative"],
+      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/color", "disciplines/spacing-rhythm", "disciplines/responsive-layout", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["landing page", "landing", "marketing", "campaign", "launch", "homepage", "hero", "waitlist", "pricing page", "conversion", "signup page", "startup site"],
+        "dependencies": [],
+        "files": []
+      },
+      "acceptance": [
+        "The value proposition is readable within 5 seconds on a 375px viewport without scrolling.",
+        "Largest Contentful Paint element is real content (headline or hero image), not a decorative effect.",
+        "Every animated section has a static, fully legible prefers-reduced-motion state.",
+        "Primary call to action has at least 4.5:1 text contrast and a visible focus state."
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate website",
+      "description": "Institutional sites for companies, firms and organizations where trust, clarity and findability outweigh spectacle.",
+      "intensity": { "default": 2, "min": 1, "max": 3 },
+      "motion_profile": "functional",
+      "priorities": ["credibility", "information architecture", "findability", "consistent brand expression", "accessibility compliance"],
+      "disciplines": ["disciplines/information-architecture", "disciplines/typography", "disciplines/grid-systems", "disciplines/color", "disciplines/accessibility", "disciplines/design-tokens"],
+      "signals": {
+        "keywords": ["corporate", "company website", "investor", "about us", "law firm", "consultancy", "institutional", "annual report", "careers", "foundation", "nonprofit", "bank", "insurance"],
+        "dependencies": [],
+        "files": []
+      },
+      "acceptance": [
+        "Primary navigation exposes every top-level section with no more than 7 items.",
+        "All body text meets WCAG 2.2 AA contrast and reflows at 320 CSS px without horizontal scrolling.",
+        "Brand expression is carried by typography, color and imagery, not by decorative motion.",
+        "Contact and key trust information are reachable in at most two interactions from any page."
+      ]
+    },
+    {
+      "id": "portfolio",
+      "name": "Creative portfolio",
+      "description": "Personal or studio portfolios where the site itself is evidence of taste and craft.",
+      "intensity": { "default": 4, "min": 2, "max": 5 },
+      "motion_profile": "cinematic",
+      "priorities": ["signature identity", "work presentation", "art-directed composition", "memorable transitions", "fast access to case studies"],
+      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/grid-systems", "disciplines/spacing-rhythm", "disciplines/color", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["portfolio", "studio", "showcase my work", "case studies", "designer", "photographer", "illustrator", "creative director", "agency site", "personal site", "art director"],
+        "dependencies": [],
+        "files": []
+      },
+      "acceptance": [
+        "A visitor can reach any project within two interactions and without waiting for an intro animation to finish.",
+        "Work imagery is presented at sufficient size and is never obscured by decorative overlays.",
+        "Signature transitions run at 60fps on a mid-range laptop and degrade to instant cuts under reduced motion.",
+        "The identity cannot be mistaken for a stock template: at least one compositional or typographic decision is unique to the owner."
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce and product showcase",
+      "description": "Stores and product pages where desire and trust must be built without slowing the purchase path.",
+      "intensity": { "default": 3, "min": 1, "max": 5 },
+      "motion_profile": "expressive",
+      "priorities": ["product clarity", "material and detail presentation", "trust signals", "purchase path speed", "mobile performance"],
+      "disciplines": ["disciplines/composition-hierarchy", "disciplines/typography", "disciplines/color", "disciplines/responsive-layout", "disciplines/interaction-design", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["e-commerce", "ecommerce", "shop", "store", "product page", "product showcase", "checkout", "cart", "catalog", "product launch", "collection", "luxury goods", "dtc"],
+        "dependencies": ["@shopify/hydrogen", "@shopify/polaris", "@medusajs/medusa", "@medusajs/js-sdk", "@commercelayer/sdk", "snipcart", "@stripe/stripe-js", "@saleor/sdk"],
+        "files": []
+      },
+      "acceptance": [
+        "Price, primary product image and add-to-cart are visible without interaction on a 375px viewport.",
+        "Cinematic product sequences never block the purchase path and can be skipped or scrolled past.",
+        "Product imagery has explicit dimensions so layout shift stays below 0.1 CLS.",
+        "Variant selectors are operable by keyboard and announce state changes to assistive technology."
+      ]
+    },
+    {
+      "id": "saas",
+      "name": "SaaS application",
+      "description": "Logged-in product interfaces for repeated, task-focused use by the same people.",
+      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "motion_profile": "functional",
+      "priorities": ["task efficiency", "consistency", "learnability", "state clarity", "keyboard support"],
+      "disciplines": ["disciplines/interaction-design", "disciplines/design-tokens", "disciplines/information-architecture", "disciplines/typography", "disciplines/spacing-rhythm", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["saas", "web app", "admin", "settings page", "onboarding flow", "workspace", "crm", "project management", "b2b app", "billing", "user management", "form flow"],
+        "dependencies": ["@tanstack/react-query", "@tanstack/react-table", "react-hook-form", "@clerk/nextjs", "next-auth", "@supabase/supabase-js", "@radix-ui/react-dialog", "zod"],
+        "files": []
+      },
+      "acceptance": [
+        "Every interactive element has hover, focus-visible, active, disabled and loading states defined by tokens.",
+        "Primary workflows are completable by keyboard alone in a logical focus order.",
+        "Interface motion is under 300ms, communicates state change, and is removed under reduced motion.",
+        "Empty, loading and error states are designed, not left as defaults."
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Operational dashboard",
+      "description": "Monitoring and decision surfaces where operators scan dense, changing data under time pressure.",
+      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "motion_profile": "functional",
+      "priorities": ["information density", "semantic status color", "scan paths", "predictable interaction", "data integrity"],
+      "disciplines": ["disciplines/data-visualization", "disciplines/information-architecture", "disciplines/color", "disciplines/typography", "disciplines/grid-systems", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["dashboard", "monitoring", "analytics", "operations", "ops", "kpi", "metrics", "control room", "observability", "fleet", "telemetry", "admin panel", "reporting", "data table"],
+        "dependencies": ["recharts", "chart.js", "react-chartjs-2", "echarts", "echarts-for-react", "@nivo/core", "@visx/visx", "d3", "ag-grid-react", "@tremor/react", "victory", "plotly.js", "highcharts", "uplot"],
+        "files": []
+      },
+      "acceptance": [
+        "Status is never encoded by color alone: every state also carries an icon, label or pattern.",
+        "Numbers use tabular figures and align on their decimal or right edge.",
+        "Critical alerts are distinguishable in under 2 seconds at a glance and are announced via an ARIA live region.",
+        "No decorative motion; live updates animate only the changed value and at most 200ms."
+      ]
+    },
+    {
+      "id": "mobile-app",
+      "name": "Mobile application",
+      "description": "Native or cross-platform phone apps used one-handed, in motion, in variable light and attention.",
+      "intensity": { "default": 2, "min": 0, "max": 3 },
+      "motion_profile": "functional",
+      "priorities": ["platform conventions", "thumb reach", "readable type at small sizes", "touch target size", "offline and slow states"],
+      "disciplines": ["disciplines/platform-conventions", "disciplines/interaction-design", "disciplines/typography", "disciplines/accessibility", "disciplines/information-architecture", "disciplines/design-tokens"],
+      "signals": {
+        "keywords": ["mobile app", "ios app", "android app", "iphone", "react native", "expo", "flutter", "swiftui", "jetpack compose", "tab bar", "app screen", "mobile application"],
+        "dependencies": ["react-native", "expo", "expo-router", "@react-navigation/native", "react-native-reanimated", "nativewind", "@ionic/react", "@capacitor/core"],
+        "files": ["pubspec.yaml", "app.json", "Podfile", "ios/", "android/", "Package.swift"]
+      },
+      "acceptance": [
+        "Touch targets are at least 44x44pt (iOS) or 48x48dp (Android).",
+        "Navigation uses the platform's expected patterns (tab bar, stack, back gesture) unless there is a documented reason.",
+        "Text supports Dynamic Type / font scaling up to 200% without truncating critical information.",
+        "Motion follows platform timing and respects the OS reduce-motion setting."
+      ]
+    },
+    {
+      "id": "desktop-app",
+      "name": "Desktop application",
+      "description": "Installed or desktop-class tools used for long sessions with pointer, keyboard and multiple windows.",
+      "intensity": { "default": 1, "min": 0, "max": 2 },
+      "motion_profile": "functional",
+      "priorities": ["keyboard shortcuts", "density control", "window and panel layout", "native conventions", "focus management"],
+      "disciplines": ["disciplines/platform-conventions", "disciplines/interaction-design", "disciplines/information-architecture", "disciplines/design-tokens", "disciplines/typography", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["desktop app", "electron", "tauri", "macos app", "windows app", "editor", "ide", "native desktop", "menu bar app", "productivity tool"],
+        "dependencies": ["electron", "@tauri-apps/api", "@tauri-apps/cli", "electron-builder", "@electron-forge/cli", "@neutralinojs/lib", "wails"],
+        "files": ["tauri.conf.json", "src-tauri/", "electron-builder.yml", "forge.config.js"]
+      },
+      "acceptance": [
+        "Every frequent command has a keyboard shortcut and appears in a menu or command palette.",
+        "Layouts respond to window resizing down to the minimum supported window size without clipping.",
+        "Focus is always visible and restored after dialogs close.",
+        "Title bar, menus and context menus follow the host OS conventions."
+      ]
+    },
+    {
+      "id": "ai-assistant",
+      "name": "AI assistant and conversational interface",
+      "description": "Chat, voice and agent interfaces where the system's state (listening, thinking, acting) must be legible and trustworthy.",
+      "intensity": { "default": 2, "min": 1, "max": 4 },
+      "motion_profile": "expressive",
+      "priorities": ["legible system state", "streaming content readability", "trust and attribution", "interruptibility", "input ergonomics"],
+      "disciplines": ["disciplines/interaction-design", "disciplines/typography", "disciplines/accessibility", "disciplines/information-architecture", "disciplines/color", "disciplines/spacing-rhythm"],
+      "signals": {
+        "keywords": ["ai assistant", "chatbot", "chat interface", "voice assistant", "copilot", "agent ui", "conversational", "llm app", "voice visualizer", "assistant ui", "chat ui"],
+        "dependencies": ["ai", "@ai-sdk/react", "@anthropic-ai/sdk", "openai", "langchain", "@langchain/core", "@livekit/components-react", "assistant-ui", "@assistant-ui/react"],
+        "files": []
+      },
+      "acceptance": [
+        "Listening, thinking, responding, acting and error states are visually distinct and announced to screen readers.",
+        "Streaming text does not cause layout jumps of previously rendered content.",
+        "The user can stop or interrupt generation from the keyboard at any time.",
+        "Expressive state visuals (orbs, waveforms) never carry information that is not also available as text."
+      ]
+    },
+    {
+      "id": "event-platform",
+      "name": "Event and congress platform",
+      "description": "Conference, congress and festival sites or apps that combine a public identity with dense schedules and logistics.",
+      "intensity": { "default": 2, "min": 1, "max": 4 },
+      "motion_profile": "functional",
+      "priorities": ["schedule legibility", "wayfinding", "time and location clarity", "registration path", "on-site mobile use"],
+      "disciplines": ["disciplines/information-architecture", "disciplines/typography", "disciplines/platform-conventions", "disciplines/accessibility", "disciplines/color", "disciplines/grid-systems"],
+      "signals": {
+        "keywords": ["congress", "conference", "event", "summit", "festival", "agenda", "schedule", "speakers", "sessions", "venue", "symposium", "meetup", "tickets"],
+        "dependencies": [],
+        "files": []
+      },
+      "acceptance": [
+        "Session time, room and status (live, upcoming, ended) are readable at arm's length on a phone.",
+        "Time zones are explicit wherever times are shown to remote attendees.",
+        "The schedule is usable offline or on poor venue Wi-Fi once loaded.",
+        "Brand expression lives in the public pages; schedule and logistics views stay calm and dense."
+      ]
+    },
+    {
+      "id": "storytelling",
+      "name": "Interactive storytelling",
+      "description": "Editorial features, scrollytelling, data stories and brand narratives that unfold through reading and scrolling.",
+      "intensity": { "default": 4, "min": 2, "max": 5 },
+      "motion_profile": "cinematic",
+      "priorities": ["narrative pacing", "reading comfort", "scroll choreography", "editorial typography", "meaningful transitions"],
+      "disciplines": ["disciplines/typography", "disciplines/composition-hierarchy", "disciplines/grid-systems", "disciplines/spacing-rhythm", "disciplines/data-visualization", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["scrollytelling", "story", "storytelling", "editorial", "long-form", "longform", "narrative", "feature article", "data story", "interactive essay", "magazine", "journalism"],
+        "dependencies": ["scrollama", "@scrollama/scrollama"],
+        "files": []
+      },
+      "acceptance": [
+        "The full story can be read with animations disabled; motion enhances but never gates content.",
+        "Body text measure stays between 45 and 75 characters per line on desktop.",
+        "Scroll-linked sequences never hijack scroll speed or direction.",
+        "Each chapter transition expresses a narrative change (time, place, scale or perspective)."
+      ]
+    },
+    {
+      "id": "motion-graphics",
+      "name": "Motion graphics and audiovisual experience",
+      "description": "Showreels, title sequences, generative loops and rendered videos where time is the primary medium.",
+      "intensity": { "default": 5, "min": 3, "max": 5 },
+      "motion_profile": "production",
+      "priorities": ["concept and constraint", "choreography and timing", "frame-level quality", "audio synchronization", "deterministic rendering"],
+      "disciplines": ["disciplines/composition-hierarchy", "disciplines/typography", "disciplines/color", "disciplines/grid-systems"],
+      "signals": {
+        "keywords": ["showreel", "motion graphics", "title sequence", "video", "render", "loop", "generative animation", "music video", "audiovisual", "kinetic", "animation reel", "mp4", "frames", "storyboard"],
+        "dependencies": ["remotion", "@remotion/cli", "@motion-canvas/core", "theatre", "@theatre/core", "fluent-ffmpeg"],
+        "files": ["remotion.config.ts"]
+      },
+      "acceptance": [
+        "Rendering is deterministic: the same time t always produces the same frame.",
+        "Every scene connects to the next through a continuous transformation or a motivated cut.",
+        "Frame-by-frame QA finds no popping, single-frame flashes or unintended tearing.",
+        "Loops are seamless: frame 0 and the frame after the last are visually continuous."
+      ]
+    },
+    {
+      "id": "immersive-3d",
+      "name": "Experimental 3D and immersive experience",
+      "description": "WebGL and WebGPU experiences, interactive 3D scenes and spatial interfaces where the medium itself is the message.",
+      "intensity": { "default": 5, "min": 3, "max": 5 },
+      "motion_profile": "cinematic",
+      "priorities": ["spatial concept", "materials and lighting", "frame budget", "progressive loading", "fallbacks for low-end and reduced motion"],
+      "disciplines": ["disciplines/composition-hierarchy", "disciplines/color", "disciplines/interaction-design", "disciplines/accessibility"],
+      "signals": {
+        "keywords": ["3d", "webgl", "webgpu", "three.js", "threejs", "immersive", "shader", "spatial", "virtual gallery", "experimental", "metaverse", "particles", "r3f"],
+        "dependencies": ["three", "@react-three/fiber", "@react-three/drei", "@react-three/postprocessing", "ogl", "babylonjs", "@babylonjs/core", "pixi.js", "regl", "postprocessing", "@splinetool/react-spline"],
+        "files": []
+      },
+      "acceptance": [
+        "Sustains 60fps (or 30fps with a documented decision) on the target device class, measured.",
+        "Shows meaningful content within 2.5s; heavy assets stream progressively behind a designed loading state.",
+        "Provides a non-WebGL fallback and a reduced-motion variant that preserve the core message.",
+        "Every interaction is discoverable without instructions and has a keyboard-operable equivalent."
+      ]
+    }
+  ]
+}

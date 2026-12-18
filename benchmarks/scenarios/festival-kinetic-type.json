@@ -1,0 +1,15 @@
+{
+  "id": "festival-kinetic-type",
+  "brief": "Animate the festival lineup announcement with kinetic typography for the music festival website.",
+  "holdout": false,
+  "expect": {
+    "task": "motion",
+    "category_any": [
+      "event-platform",
+      "marketing"
+    ],
+    "include": [
+      "motion/kinetic-typography"
+    ]
+  }
+}

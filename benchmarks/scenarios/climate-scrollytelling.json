@@ -1,0 +1,17 @@
+{
+  "id": "climate-scrollytelling",
+  "brief": "A scrollytelling data story about glacier retreat over 100 years, with maps and charts that change as you read.",
+  "holdout": false,
+  "expect": {
+    "category": "storytelling",
+    "task": "design",
+    "intensity": [
+      3,
+      5
+    ],
+    "include": [
+      "disciplines/data-visualization",
+      "motion/scroll-choreography"
+    ]
+  }
+}

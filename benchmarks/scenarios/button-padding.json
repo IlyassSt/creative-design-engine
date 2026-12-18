@@ -1,0 +1,19 @@
+{
+  "id": "button-padding",
+  "brief": "The primary button padding looks off on mobile, can you fix the spacing?",
+  "holdout": false,
+  "expect": {
+    "task": "quick",
+    "size": "micro",
+    "include": [],
+    "exclude": [
+      "styles/*",
+      "workflows/explore-directions",
+      "methodologies/art-direction"
+    ],
+    "prompt_tokens": [
+      0,
+      250
+    ]
+  }
+}

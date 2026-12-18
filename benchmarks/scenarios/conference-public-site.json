@@ -1,0 +1,13 @@
+{
+  "id": "conference-public-site",
+  "brief": "Public website for a design conference: speakers, tickets, venue and a bold identity.",
+  "holdout": false,
+  "expect": {
+    "category": "event-platform",
+    "task": "design",
+    "intensity": [
+      2,
+      4
+    ]
+  }
+}

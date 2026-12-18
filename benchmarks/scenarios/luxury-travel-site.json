@@ -1,0 +1,21 @@
+{
+  "id": "luxury-travel-site",
+  "brief": "Design the homepage for a luxury travel company selling private expeditions to Patagonia and Svalbard. It should feel cinematic and editorial.",
+  "holdout": false,
+  "expect": {
+    "category": "marketing",
+    "task": "design",
+    "intensity": [
+      3,
+      5
+    ],
+    "include": [
+      "disciplines/typography",
+      "motion/scroll-choreography",
+      "methodologies/art-direction"
+    ],
+    "exclude": [
+      "disciplines/data-visualization"
+    ]
+  }
+}

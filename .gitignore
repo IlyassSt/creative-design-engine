@@ -1,0 +1,11 @@
+node_modules/
+.creative-cache/
+test-results/
+playwright-report/
+blob-report/
+render-output/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

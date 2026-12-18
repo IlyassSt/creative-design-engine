@@ -1,0 +1,74 @@
+{
+  "name": "creative-design-engine",
+  "version": "0.1.0",
+  "description": "A modular creative design intelligence framework for coding agents: project discovery, contextual art direction, visual technique knowledge, motion engineering, prompt composition and evaluation.",
+  "type": "module",
+  "license": "MIT",
+  "author": "IlyassSt",
+  "homepage": "https://github.com/IlyassSt/creative-design-engine#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IlyassSt/creative-design-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IlyassSt/creative-design-engine/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-system",
+    "creative-coding",
+    "motion-design",
+    "art-direction"
+  ],
+  "bin": {
+    "creative": "bin/creative.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "files": [
+    "SKILL.md",
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "bin/",
+    "lib/",
+    "core/",
+    "intelligence/",
+    "disciplines/",
+    "methodologies/",
+    "styles/",
+    "techniques/",
+    "motion/",
+    "workflows/",
+    "templates/",
+    "resources/",
+    "adapters/",
+    "research/sources.json",
+    "research/README.md",
+    "knowledge-index.json"
+  ],
+  "scripts": {
+    "creative": "node bin/creative.mjs",
+    "index": "node bin/creative.mjs index",
+    "validate": "node bin/creative.mjs validate",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:integration": "node --test \"tests/integration/*.test.mjs\"",
+    "benchmark": "node bin/creative.mjs benchmark",
+    "lint": "eslint .",
+    "format:check": "prettier --check \"**/*.{mjs,js,json,css,html,yml}\"",
+    "format": "prettier --write \"**/*.{mjs,js,json,css,html,yml}\"",
+    "e2e": "playwright test",
+    "e2e:update": "playwright test --update-snapshots",
+    "render:motion": "node scripts/render-motion.mjs",
+    "contact-sheet": "node scripts/contact-sheet.mjs",
+    "research:live": "node scripts/research-live.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {}
+}

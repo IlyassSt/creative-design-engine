@@ -1,0 +1,27 @@
+{
+  "id": "grid-ops-dashboard",
+  "brief": "Build an operational dashboard for a regional power grid control room: substation status, load curves, outage alerts and crew dispatch.",
+  "holdout": false,
+  "expect": {
+    "category": "dashboard",
+    "task": "design",
+    "intensity": [
+      0,
+      1
+    ],
+    "include": [
+      "disciplines/data-visualization",
+      "disciplines/color"
+    ],
+    "exclude": [
+      "styles/*",
+      "motion/scroll-choreography",
+      "techniques/three-d-scenes"
+    ],
+    "resources_exclude": [
+      "lenis",
+      "threejs",
+      "gsap"
+    ]
+  }
+}

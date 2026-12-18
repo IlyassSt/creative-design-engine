@@ -1,0 +1,13 @@
+{
+  "id": "fintech-design-system",
+  "brief": "Establish a design system for a fintech startup: tokens, type scale, color roles, components.",
+  "holdout": false,
+  "expect": {
+    "task": "design-system",
+    "include": [
+      "disciplines/design-tokens",
+      "disciplines/color",
+      "disciplines/typography"
+    ]
+  }
+}

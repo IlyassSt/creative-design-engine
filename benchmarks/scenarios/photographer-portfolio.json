@@ -1,0 +1,17 @@
+{
+  "id": "photographer-portfolio",
+  "brief": "A portfolio site for an architectural photographer. The work should dominate; navigation must stay out of the way.",
+  "holdout": false,
+  "expect": {
+    "category": "portfolio",
+    "task": "design",
+    "intensity": [
+      3,
+      5
+    ],
+    "include": [
+      "disciplines/composition-hierarchy",
+      "disciplines/grid-systems"
+    ]
+  }
+}

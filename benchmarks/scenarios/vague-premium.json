@@ -1,0 +1,9 @@
+{
+  "id": "vague-premium",
+  "brief": "Make my site feel more premium.",
+  "holdout": true,
+  "expect": {
+    "task": "refine",
+    "low_confidence": true
+  }
+}

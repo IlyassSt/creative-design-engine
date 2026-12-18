@@ -1,0 +1,20 @@
+{
+  "id": "tauri-editor",
+  "brief": "Design a distraction-free markdown editor desktop app built with Tauri.",
+  "holdout": false,
+  "expect": {
+    "category": "desktop-app",
+    "task": "design",
+    "intensity": [
+      0,
+      2
+    ],
+    "include": [
+      "disciplines/platform-conventions"
+    ],
+    "exclude": [
+      "motion/scroll-choreography",
+      "styles/*"
+    ]
+  }
+}
