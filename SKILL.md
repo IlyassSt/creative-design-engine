@@ -38,6 +38,7 @@ Read the listed module files, nothing more. Size governs process:
 
 - Read [core/principles.md](core/principles.md) for any standard or major task.
 - Stay inside the category's intensity envelope ([core/intensity-model.md](core/intensity-model.md)). If the route flags `intensity-conflict`, explain the trade-off to the user. Confine expression to non-critical surfaces.
+- Combine styles and techniques as one idea, not a sampler: one per role, one or two material worlds. `creative directions "<brief>"` proposes directions that differ in idea; `creative combine <a> <b> ...` scores a stack and exits 2 when it is incoherent ([methodologies/technique-combination.md](methodologies/technique-combination.md)).
 - Every animation gets a `prefers-reduced-motion` path. Every interactive element is keyboard-operable with visible focus. Text meets WCAG 2.2 AA contrast.
 - Treat [core/anti-patterns.md](core/anti-patterns.md) as context, not dogma. A technique is fine when you can state its purpose and have paid its accessibility and performance costs.
 - Before handing over UI work, run `creative audit`. Accessibility and broken behaviour are objective failures. Aesthetic patterns are judged in context and in combination: one default can be a choice, several unexplained ones read as a template. Record three product-specific decisions, and any deliberate exception, in `creative-direction.json` with evidence the audit can verify ([core/evaluation.md](core/evaluation.md)).

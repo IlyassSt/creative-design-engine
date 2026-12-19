@@ -20,6 +20,10 @@ test('cli: route/prompt/resources produce JSON from local knowledge', () => {
   const res = JSON.parse(cli(['resources', 'search', '--json', 'scroll']).stdout);
   assert.ok(res.some((x) => x.id === 'lenis'));
   assert.match(cli(['resources', 'show', 'gsap']).stdout, /not OSI/);
+  // combine exits 2 on an incoherent stack so agents and CI can gate on it.
+  assert.equal(cli(['combine', 'fluted-glass', 'halftone', 'scanline-crt']).status, 2);
+  assert.equal(cli(['combine', 'paper-textures,risograph-print']).status, 0);
+  assert.ok(JSON.parse(cli(['directions', '--json', 'zine-style festival poster site']).stdout).directions.length >= 1);
 });
 
 test('cli: helpful errors and exit codes', () => {
