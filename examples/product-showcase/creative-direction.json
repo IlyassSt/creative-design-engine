@@ -55,5 +55,11 @@
         }
       ]
     }
-  ]
+  ],
+  "ambition": {
+    "target": 4,
+    "assessed": 4,
+    "assessor": "demo author (self-assessment, not independent)",
+    "notes": "One concept (the meridian line and its star) carried through type, palette, caption and the exploded movement. Held back from 5 by a familiar dark-and-gold luxury frame and comparison assets that lack the strap."
+  }
 }

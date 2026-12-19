@@ -65,5 +65,11 @@
         }
       ]
     }
-  ]
+  ],
+  "ambition": {
+    "target": 3,
+    "assessed": 3,
+    "assessor": "demo author (self-assessment, not independent)",
+    "notes": "Distinctive through information design (status by shape and hatching, sheet codes, banded chart with a text summary), deliberately restrained in form. The machine ceiling (4) is higher than this judgment."
+  }
 }

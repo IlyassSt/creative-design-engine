@@ -46,5 +46,11 @@
         }
       ]
     }
-  ]
+  ],
+  "ambition": {
+    "target": 3,
+    "assessed": 2,
+    "assessor": "demo author (self-assessment, not independent)",
+    "notes": "Polished and well reasoned (venue time zone, live-session coral, shape-coded tracks), but the form is a familiar app pattern and the mark is a stock pulse glyph. The machine ceiling (4) overstates it: evidence of craft is not identity."
+  }
 }

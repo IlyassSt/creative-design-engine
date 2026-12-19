@@ -72,5 +72,11 @@
         }
       ]
     }
-  ]
+  ],
+  "ambition": {
+    "target": 4,
+    "assessed": 4,
+    "assessor": "demo author (self-assessment, not independent)",
+    "notes": "Letterforms as landforms, with a survey-sheet layout and an overprint that lands on the beat. The machine ceiling (1) understates it because the craft is in canvas code that the static audit cannot see."
+  }
 }

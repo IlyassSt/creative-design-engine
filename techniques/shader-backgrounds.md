@@ -97,6 +97,8 @@ For heavier scenes or compute-driven fields, see [[techniques/webgpu]]; to integ
 
 ## Performance
 
+**Load the shader after the content.** Render real headings, copy and a static fallback image or CSS gradient first. Then import the WebGL code once the page is usable, for example on `requestIdleCallback` or when the section nears the viewport, and cross-fade the canvas in. The page is readable and indexable without the effect, and a failed context or slow GPU leaves the fallback in place.
+
 Cost is `pixels × instructions per pixel`. A 2560×1440 display at DPR 2 is 14.7 million pixels per frame — 880 million shader invocations per second at 60 fps. Therefore:
 
 - Cap DPR at 1.5 and render at 0.5 scale for soft fields: about 1/9 of the native pixel count.
