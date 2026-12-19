@@ -60,3 +60,12 @@ test('audit: flags contextual anti-patterns and stays quiet on clean code', () =
   fs.writeFileSync(path.join(clean, 'ok.css'), '.a{transition:opacity .2s}\n.a:focus-visible{outline:2px solid}\n@media (prefers-reduced-motion: reduce){.a{transition:none}}\n');
   assert.deepEqual(auditProject(clean).findings, []);
 });
+
+test('audit: recognises a stack of generic-AI defaults as template work', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-slop-'));
+  fs.writeFileSync(path.join(dir, 's.css'), 'body{font-family:Inter,sans-serif}\n.h{background:linear-gradient(#667eea,#764ba2);background-clip:text}\n');
+  fs.writeFileSync(path.join(dir, 'i.html'), '<h1>Unlock your potential</h1><p>Supercharge your workflow. Lorem ipsum.</p>');
+  const { summary } = auditProject(dir);
+  assert.equal(summary.template_likelihood, 'high');
+  for (const rule of ['ai-purple-gradient', 'gradient-text', 'generic-copy', 'default-typeface']) assert.ok(summary.template_signals.includes(rule), rule);
+});
