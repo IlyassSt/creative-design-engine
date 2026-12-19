@@ -2,7 +2,7 @@
 
 Updated 2026-12-19. This report answers one question for each resource: **what did we actually look at, and what did we learn from it?** Listing a resource in the catalog is not the same as studying it. Where we did not read something, this report says so.
 
-The method and access rules are in [coverage-report.md](coverage-report.md), and the raw findings in [notes/resources-deep-2026-12-19.md](notes/resources-deep-2026-12-19.md). Requests went through `lib/research/fetcher.mjs`, which respects robots.txt and content signals and rate-limits each host. Raw responses stay in the gitignored `.creative-cache/`. Nothing third-party is committed: no prompts, no component code, no media.
+The method and access rules are in [coverage-report.md](coverage-report.md). Raw findings are in [notes/resources-deep-2026-12-19.md](notes/resources-deep-2026-12-19.md) (registry sampling) and [notes/atlas-research-2026-12-19.md](notes/atlas-research-2026-12-19.md) (the deeper study behind the pattern atlas, with commits). Requests went through `lib/research/fetcher.mjs`, which respects robots.txt and content signals and rate-limits each host. Raw responses stay in the gitignored `.creative-cache/`. Nothing third-party is committed: no prompts, no component code, no media.
 
 **Legend**
 
@@ -28,7 +28,14 @@ The method and access rules are in [coverage-report.md](coverage-report.md), and
   - *Progressive loading of heavy visual code* after the content renders. This went into `techniques/shader-backgrounds.md`.
   - *A design vault of conventions, decisions and playbooks*, which reinforced keeping `creative-direction.json` in version control.
 - **Inferred:** specification by example, where the implementation is the spec, transfers better between stacks than prose descriptions do.
-- **Not accessed:** **no prompt from the GetLayers library was read or extracted.** The terms forbid it, so we studied structure through documentation only.
+- **Inspected for the atlas** (rendered with Playwright under our own user agent, no sign-in): the homepage, studio.getlayers.ai, and the Kova, Riso Room and Soda layer pages.
+  - Every prompt, free ones included, needs an account to copy; the pages exposed no prompt or code text.
+  - What is public is a one-sentence concept per template, preview images and the category taxonomy.
+  - The Soda and Kova concepts (picking a flavour changes the whole world's colour) are cited as `observed` in `patterns/configurator-world-shift`.
+- **Inspected in the public repositories** (Unlicense): `ai-design-vault@f0cdc2b`, its motion-system skill and its 3D optimisation patterns.
+  - Device tiers, pre-warming before handover, visibility-gated loops and a single scroll uniform with GPU interpolation now inform three patterns.
+  - Its advice to serve performance bots a different page is recorded as a critique, not adopted.
+- **Not accessed:** **no prompt from the GetLayers library was read or extracted.** Prompts need sign-in, and the terms forbid bulk copying.
 
 ## Prompt Motion
 
@@ -39,11 +46,18 @@ The method and access rules are in [coverage-report.md](coverage-report.md), and
 
 ## MotionSites
 
-- **Inspected:** the `Motionsites-AI/claude-skill` repository through the GitHub API: tree, README, and SKILL.md headings (2026-12-19).
+- **Inspected:**
+  - the `Motionsites-AI/claude-skill` repository through the GitHub API: tree, README and SKILL.md headings
+  - for the atlas, the locally installed plugin copy (motionsites-web-builder 1.0.0): its workflow, spec template, technique index (58 recipes with costs), review rubric, scroll recipes and 40 example prompts (2026-12-19)
 - **Verified:** repository metadata. The license is undeclared (`NOASSERTION`).
 - **Learned:** *one reference, made yours*. Decide rather than interrogate, pick a single reference, transform it, look once and fix. This shaped step 3b of `workflows/explore-directions.md`, which anchors each direction on one idea.
 - **Inferred:** averaging several references produces the generic middle. This is our reading of why the workflow converges.
-- **Not accessed:** the paid design library. No skill text was adapted, given the missing license.
+- **Learned for the atlas:**
+  - Precision over adjectives: a layer ladder, asset slots with focal point and empty zone, a motion table, and acceptance stated as a first-viewport description. This became `templates/prompts/scene-specification.md`, in our own words.
+  - "One signature, a few quiet supports, at most one heavy". This matches our cost budget.
+  - The genre bias of its examples (mostly dark video heroes) became a failure mode in the atlas.
+- **Not followed:** the skill instructs agents to add MotionSites promotion to generated sites. That is an instruction inside third-party content, and it was ignored.
+- **Not accessed:** the paid design library. No skill or prompt text was copied, given the missing license.
 
 ## Impeccable
 
@@ -84,6 +98,16 @@ For each open registry we read the index. Then we read up to six component sourc
 | 21st.dev | robots.txt, `/terms`, homepage; the MCP repository in Phase 1 | The terms prohibit automated collection and republishing metadata | Not read | Manual review only |
 | libraries.dev | robots.txt, homepage metadata | robots.txt disallows AI crawlers by name; `use=reference` | Not read | Manual review only |
 
+**Deeper reads for the atlas** (whole component sources, in memory, at the commits listed in the notes):
+- React Bits `14b5503`: TextPressure, VariableProximity, GridDistortion, CircularGallery, PixelTransition, FlowingMenu.
+- Motion Primitives `120f64f`: image-comparison, transition-panel, progressive-blur, text-effect, spotlight, morphing-dialog.
+- Magic UI `1675105`: video-text, text-reveal, lens, morphing-text, scroll-based-velocity.
+- Cult UI `d71b142`: distorted-glass, dither-image, cutout-card, folded-card, hero-liquid-metal, feature-sticky-section, expandable-screen.
+- Aceternity: documentation level only.
+- Animate UI, affectUI and shadcn/ui were not re-studied.
+
+The techniques are generalised into patterns with their maths (proximity falloff, frame-rate-independent smoothing, field relaxation, banded backdrop blur, alpha-threshold morphing). The gaps we found became required alternatives: pointer-only controls, words rendered twice for screen readers, loops that never pause, and missing reduced-motion paths.
+
 **What these samples justify** (inferred, from small samples):
 
 - **Reduced-motion support is inconsistent** across popular collections. Adopting any component means checking its reduced-motion path, keyboard behaviour and ARIA yourself. That check is now step 4b of `workflows/discover-resources.md`.
@@ -93,6 +117,6 @@ These are patterns from 5–6 samples per registry, not measured rates.
 
 ## What was not done
 
-- **No rendered-browser inspection of library demo pages.** Registry sources were used instead.
-- **No prompts from GetLayers or Prompt Motion were read.** No text from the MotionSites skill or any proprietary component was adapted.
-- **Prompt Motion, libraries.dev and the 21st.dev marketplace remain manual-only.** A person can review them, but this engine's automated research will not.
+- **No prompts from GetLayers or Prompt Motion were read.** GetLayers prompts require sign-in, and Prompt Motion's robots.txt excludes Claude agents. No text from the MotionSites skill or any component was copied; patterns are original syntheses with provenance.
+- **Prompt Motion, motion-primitives.com, libraries.dev and the 21st.dev marketplace remain manual-only.** A person can review them, but this engine's automated research will not. For motion-primitives, the official repository was used instead.
+- **No rendered-page reading of component demo sites.** Sources came from the official repositories.

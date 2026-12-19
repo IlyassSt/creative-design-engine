@@ -5645,6 +5645,41 @@
       "tokens": 1268
     },
     {
+      "id": "templates/prompts/scene-specification",
+      "type": "prompt",
+      "title": "Scene specification",
+      "summary": "Prompt that turns a creative direction into a buildable scene spec: a layer ladder, asset slots with focal points, a scroll-window table, a motion table, and an acceptance description of the first viewport. Precision instead of adjectives.",
+      "path": "templates/prompts/scene-specification.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "ecommerce",
+        "storytelling",
+        "event-platform",
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "explore"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "workflows/create-motion",
+        "disciplines/composition-hierarchy",
+        "motion/scroll-choreography",
+        "motion/reduced-motion",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1304
+    },
+    {
       "id": "templates/prompts/screenshot-critique",
       "type": "prompt",
       "title": "Screenshot critique",

@@ -7,7 +7,7 @@ What has been verified, where, and what is known not to work. "Verified" means a
 | Area | Status | Evidence |
 |---|---|---|
 | Windows 11, Node 24 | Verified locally | `npm run verify` and `npm run verify -- --e2e`, plus `node scripts/smoke-install.mjs` |
-| Linux and macOS, Node 22 and 24 | Configured in CI, **not verified from this machine** | `.github/workflows/ci.yml` runs a 3 × 2 matrix. Check the repository's Actions tab for the latest result |
+| Linux, Windows and macOS, Node 22 and 24 | **Verified in CI** (runs 50494571219, 50496258323) | `.github/workflows/ci.yml` runs a 3 × 2 matrix, including clean install and the packaged tarball |
 | Offline operation | Verified by test | `tests/integration/offline.test.mjs` blocks `fetch`, sockets, HTTP and DNS, then runs route, prompt, directions, combine, audit, validate, resources search and benchmark |
 | Clean install from a clone | Verified locally (Windows) and configured in CI | `scripts/smoke-install.mjs`: clone → `npm pack` → global install into a temp prefix → init → second init is a no-op → uninstall restores the original bytes |
 | Update over an older install | Verified by test | `tests/integration/install.test.mjs` installs from a modified engine copy, upgrades it, adds a second agent, then uninstalls |
@@ -58,7 +58,7 @@ Existing files are never overwritten silently:
 
 ## Known limitations
 
-- **CI results cannot be checked from the development machine.** The GitHub CLI is not installed there, and the repository is private, so verify Actions in the browser.
+- **Pixel baselines are Linux-only.** Frame hashes match across operating systems under software raster; GPU raster and other browsers are not covered.
 - **Installing straight from GitHub needs a public repository.** `npm install -g github:IlyassSt/creative-design-engine` will not work while the repository is private. Until then, clone it and run `npm install -g .`, or install a packed tarball.
 - **Global installs on Windows** produce `creative.cmd` in the npm prefix. Shells other than PowerShell and cmd may need the prefix on `PATH`.
 - **The audit reads source files only.** `creative audit` is static analysis; it cannot see runtime styles, canvas or WebGL output. Rendered decision checks run only in the e2e suite.

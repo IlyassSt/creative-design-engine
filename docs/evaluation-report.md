@@ -11,7 +11,7 @@ It has two kinds of finding, kept apart on purpose:
 
 ### Functional floor (Playwright, from `tests/e2e/demos.spec.mjs`)
 
-Each demo is checked at 320, 375 and 1440 px wide. Each one must have no horizontal overflow, no serious or critical axe violations once animations settle, no console errors, and no requests to other hosts. The comparison pages and the experiment get the same floor checks. Latest run (2026-12-19, `node scripts/verify.mjs --e2e`): format, lint, validation, index, 47 of 47 unit and integration tests, benchmarks and e2e all pass. The e2e suite gave **31 passed, 8 skipped, 0 failed**; section 4 classifies the skips.
+Each demo is checked at 320, 375 and 1440 px wide. Each one must have no horizontal overflow, no serious or critical axe violations once animations settle, no console errors, and no requests to other hosts. The comparison pages and the experiment get the same floor checks. Latest run (2026-12-19, `node scripts/verify.mjs --e2e` on Windows): format, lint, validation, index, 55 of 55 unit and integration tests, benchmarks and e2e all pass. The e2e suite gave **35 passed, 8 skipped, 0 failed** on Windows and 39 passed, 4 skipped in Linux CI. It now includes a layout-shift test; section 4 classifies the skips.
 
 ### Performance, measured 2026-12-19
 
@@ -31,7 +31,7 @@ Page weight is the decoded size of the document plus every resource, from Resour
 
 The watch baselines and the experiment each carry a 104 KB raster of the watch. The engine's watch page draws its watch in SVG and weighs less overall. LCP, CLS and long-task figures come from an earlier pass; an earlier weight column that missed image bytes was replaced.
 
-**Note on the dashboard's CLS.** The one reading of 0.178 did not come back in six traced reloads, which logged every layout-shift source and found none. It is unconfirmed, not fixed. The page renders its rows from JavaScript, so a shift on a slow first paint is possible. Reserving space for the alarm list and the table would remove the risk.
+**Correction on the dashboard's CLS.** An earlier version of this report called the 0.178 reading unconfirmed, because six traced reloads did not reproduce it. That conclusion was wrong. A dedicated e2e test (CLS for every demo at 375 and 1440 px) reproduced 0.178 at 1440 px every time: the empty shell painted before the script rendered the data. The script now loads with `defer blocking="render"`, every demo measures under 0.1, and the test guards it in CI.
 
 ### Static audit (`creative audit`)
 
@@ -181,14 +181,14 @@ Treat the comparisons as illustrations of what the engine changes, not as proof 
 | Test | Count | Class | Reason |
 |---|---:|---|---|
 | Screenshot capture | 4 | Optional by design | Runs only with `CAPTURE_SHOTS=1`; it produces docs images, not assertions |
-| Visual regression | 4 | Missing infrastructure, platform-dependent | No committed baselines. Pixels differ between operating systems, so baselines come from the manual Linux workflow `visual-baselines.yml` |
+| Visual regression | 4 on Windows and macOS, 0 on Linux | Platform-dependent | **Linux baselines are now committed** (from `visual-baselines.yml` run 50493812846, reviewed by eye) and the checks pass in CI. Other operating systems have no baselines, so the checks skip there |
 | Claimed-decision checks for the dashboard and motion demos | 0 (was 2) | Missing coverage | **Resolved this phase**: rendered anchors were added and the tests now run |
 
 ### Cross-platform reproducibility
 
 - **Local result.** Procedural-motion frame hashes at five times are identical from run to run on Windows.
-- **CI.** The `frames` job renders the same frames on Linux, Windows and macOS, and `frames-compare` diffs them. **Those CI results have not been seen.** The repository is private and no authenticated GitHub CLI is available here, so cross-OS reproducibility is **unverified**.
-- **Install.** The packed-tarball install smoke test (`scripts/smoke-install.mjs`) passed on Windows only.
+- **CI.** The `frames` job renders the same frames on Linux, Windows and macOS, and `frames-compare` diffs them. **Verified in Actions** (runs 50492399812, 50494571219, 50496258323): hashes were identical on all three at all five sample times, under Chromium 161 with software raster. That does not prove GPU raster or other browsers.
+- **Install.** The packed-tarball install smoke test (`scripts/smoke-install.mjs`) passes in CI on Linux, Windows and macOS, Node 22 and 24.
 
 ## 5. What this evaluation cannot tell you
 

@@ -109,6 +109,44 @@ $ creative route "Hospital triage dashboard, but the client wants a cinematic We
     Holding at 0; contain any expressive moment to a non-critical surface.
 ```
 
+**Proposing art directions from the pattern atlas:**
+
+```console
+$ creative directions "cinematic product launch for wireless headphones with scroll exploded view"
+Art directions for ecommerce at intensity 4 (pattern atlas)
+
+A. Scroll-driven exploded product view
+   concept      A product separates into its layers as the visitor scrolls, each part labelled
+                as it moves apart, then reassembles. …
+   motion       scroll-scrubbed
+   patterns     patterns/scroll-exploded-product (lead, medium)
+   why          … leads because the brief names "exploded view"; it sets an object-centred
+                composition with scroll-scrubbed motion. Cost 2 of 7 allowed at intensity 4.
+
+B. Layered panel wipes between scenes
+…
+```
+
+The directions differ pairwise on at least two of material, composition and motion. A brief that asks for nothing a pattern is for, such as `"settings screen for a banking app"`, gets none, and an operations dashboard gets the restrained schematic-sheet system rather than spectacle. Browse the atlas with `creative patterns search <idea>` and `creative patterns show <id>`.
+
+**Learning from a source, with a person in the loop** (a URL, `github:owner/repo/path`, a file or stdin):
+
+```console
+$ creative learn tests/fixtures/learn/cursor-lens.js
++ tests-fixtures-learn-cursor-lens-js-48c4c593  (source, license MIT)
+  signals       css mask / mask-image, spring physics, pointer tracking
+  dependencies  motion, react
+  motion        pointer-reactive · family cursor and pointer
+  nearest       motion/easing-and-springs (2), patterns/spotlight-layer-reveal (1)
+  duplicate     new: related modules exist but none covers this idea
+  note          no reduced-motion handling found: the pattern must define a still or reduced alternative
+  note          pointer-only interaction: define a keyboard and touch equivalent
+$ creative learn draft <id>      # skeleton outside the knowledge folders, provenance prefilled
+$ creative learn promote <id>    # refuses until reviewed, original (no 12-word runs) and valid
+```
+
+Source text never enters staging or knowledge. Sources whose robots.txt excludes Claude's agents are recorded as inaccessible, not bypassed.
+
 **Checking whether techniques combine:**
 
 ```console
@@ -200,7 +238,8 @@ The full write-up, including where the engine did not help, is in [docs/evaluati
 | `methodologies/` (8) | Art direction, creative constraints, technique combination, visual specification, procedural motion, critique, visual QA and prompt engineering |
 | `styles/` (26), `techniques/` (11) | Visual materials (risograph, fluted glass, topographic lines…) and the techniques behind them (shaders, SVG filters, scroll-driven animation, 3D, image-filled type…). Each one records role, material, accessibility risk and conflicts |
 | `motion/` (9) | Interface motion, easing and springs, scroll choreography, kinetic type, deterministic rendering and audiovisual sync |
-| `workflows/` (16), `templates/prompts/` (14) | Task procedures from quick fixes to showreels, and size-aware prompt patterns |
+| `patterns/` (19) | The creative pattern atlas: complete ideas (monumental type behind a subject, pinned cinematic stage, world-shifting configurator, schematic sheets…) with composition, motion language, assets, stack, failure modes, prompt fragments and dated provenance |
+| `workflows/` (16), `templates/prompts/` (15) | Task procedures from quick fixes to showreels, and size-aware prompt patterns |
 | `resources/catalog/` (37) | Libraries and tools, each with license, role, trade-offs, dated verified facts and separate recommendations |
 
 The validator rejects a module that skips a required section, has too little content, or references something that does not exist.
@@ -214,12 +253,12 @@ Listing a resource is not the same as studying it. [research/resource-intelligen
 - what is our inference
 - what we did not access, and why
 
-The resources covered are GetLayers, Prompt Motion, MotionSites, Impeccable, Material 3 and the component registries.
+The resources covered are GetLayers, Prompt Motion, MotionSites, Impeccable, Material 3 and the component registries. For the pattern atlas, whole component sources were studied at pinned commits (React Bits, Motion Primitives, Magic UI, Cult UI), along with GetLayers' public concepts and repositories and the MotionSites spec method; see [research/notes/atlas-research-2026-12-19.md](research/notes/atlas-research-2026-12-19.md).
 
 Some resources were not read at all:
 
-- **GetLayers prompts:** its terms forbid extraction.
-- **Prompt Motion:** its robots.txt names AI crawlers.
+- **GetLayers prompts:** they need sign-in, and its terms forbid bulk copying.
+- **Prompt Motion, motion-primitives.com, libraries.dev:** their robots.txt excludes Claude agents (the official motion-primitives repository was used instead).
 - **Several marketplaces:** these are marked as manual review only.
 
 Fetching respects robots.txt, content signals and rate limits. Everything fetched is treated as untrusted data and staged for human approval before it reaches the catalog. No third-party prompts, component code or media are redistributed.
@@ -237,11 +276,11 @@ Results from 2026-12-19, Windows 11, Node 24, Chromium 161:
 | Check | Result |
 |---|---|
 | `npm run verify -- --e2e` | All stages pass |
-| Unit and integration tests | 47 passed, 0 failed |
-| E2E (Playwright) | 31 passed, 8 skipped, 0 failed, with retries off. Skipped: 4 screenshot captures (opt-in) and 4 visual-regression checks (no committed baselines) |
+| Unit and integration tests | 55 passed, 0 failed |
+| E2E (Playwright) | Linux CI: 39 passed, 4 skipped (opt-in captures), with retries off; visual regression runs against committed Linux baselines. Windows: 35 passed, 8 skipped (no Windows baselines) |
 | Routing benchmarks | Tuned 99% (gate 90%); holdout 86%. The holdout figure is optimistic, because one author wrote both the router and the scenarios |
-| Validation | 108 modules and 37 resources, 0 errors |
-| Linux and macOS CI, cross-OS frame hashes | Configured. **Not yet confirmed** from these results |
+| Validation | 128 modules (including 19 patterns) and 37 resources, 0 errors |
+| CI on Linux, Windows and macOS (Node 22 and 24), clean install, tarball, cross-OS frame hashes | **Green.** Runs 50494571219 and 50496258323; details in [docs/release-0.2.0.md](docs/release-0.2.0.md) |
 
 ## Agent support
 
@@ -264,8 +303,8 @@ The integration tests check installing, upgrading, adding an agent and uninstall
   - It underrated the canvas motion study: its craft lives in code the scan cannot read.
   - It missed the glow filter on one baseline.
 - **Every comparison and creative judgment was made by the same author**, without blind review, on two briefs.
-- **Cross-platform reproducibility is unverified.** It is configured in CI, but the results have not been checked.
-- **Visual regression baselines are not committed yet.**
+- **Cross-platform reproducibility is proven narrowly.** Motion frames hash identically on Linux, Windows and macOS under one Chromium build with software raster. Not proven for GPU raster or other browsers.
+- **Pixel baselines exist for Linux only.** Visual regression skips on Windows and macOS.
 
 ## Contributing
 

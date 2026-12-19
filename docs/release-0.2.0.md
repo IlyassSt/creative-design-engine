@@ -1,49 +1,61 @@
 # Release 0.2.0: release report
 
-Date: 2026-12-19. Status: **release candidate, not release-ready.** Two items in "Blocking" are still unverified.
+Date: 2026-12-19. Status: **release candidate. The CI evidence is in and green.** It stays a candidate until the maintainer decides to tag it; nothing below blocks it.
 
-## Evidence
+## CI evidence (GitHub Actions)
 
-All results below are from Windows 11, Node 24 and Chromium 161.
-
-| Check | Command | Result |
+| Commit | Run | Result |
 |---|---|---|
-| Format, lint, validate, index, tests, benchmarks, e2e | `node scripts/verify.mjs --e2e` | All stages PASS |
-| Unit and integration | `node --test` | 47 passed, 0 failed, 0 skipped |
-| E2E | `npx playwright test` | 31 passed, 8 skipped, 0 failed, with retries set to 0 |
-| Congress flake stress test | 4 workers, repeat-each 4, run three times | 276 runs, 0 failures (before the fix: 1 of 92 and 5 of 92) |
-| Routing benchmarks | `creative benchmark` | Tuned 31 scenarios, 99%. Holdout 17 scenarios, 86% (reported, not gated) |
-| Knowledge validation | `creative validate` | 108 modules, 37 resources, 0 errors, 0 warnings |
-| Clean install | `node scripts/smoke-install.mjs` | PASS, re-run on the 0.2.0 commit: clone, pack, global install, init, a second init that changes nothing, uninstall that restores the original bytes |
-| Frame determinism, same OS | `scripts/frame-hashes.mjs` run twice | Identical hashes at all five sample times |
+| `d8b040b` (baselines and fixes) | [50494571219](https://github.com/IlyassSt/creative-design-engine/actions/runs/50494571219) | All jobs succeeded |
+| `54ccbd5` (pattern atlas) | [50496258323](https://github.com/IlyassSt/creative-design-engine/actions/runs/50496258323) | All jobs succeeded |
 
-### Skipped e2e tests
+Each run includes:
 
-- 4 screenshot captures, optional by design: they run only with `CAPTURE_SHOTS=1`.
-- 4 visual-regression checks. No baselines are committed yet, and the baselines depend on the platform.
+- **Check, a 3 × 2 matrix** (ubuntu, windows and macos × Node 22 and 24). It runs format, lint, validate, index, unit and integration tests, and benchmarks. It then does a clean install (`scripts/smoke-install.mjs`: clone, pack, global install, init, a second init that must change nothing, uninstall that restores the original bytes) and runs the packaged tarball.
+- **Demo checks** (Playwright, Linux): 39 passed, 4 skipped. The skips are the opt-in screenshot captures (`CAPTURE_SHOTS=1`). The visual-regression checks ran against the committed Linux baselines and passed.
+- **Motion frames** on ubuntu, macos and windows, and **"Motion frames identical across operating systems"**. Run 50492399812 logged identical hashes on linux, win32 and darwin at all five sample times.
+- The manual **visual baselines** workflow (run 50493812846) produced the committed Linux screenshots, which were reviewed by eye before committing.
 
-The full classification is in [evaluation-report.md](evaluation-report.md#skipped-tests).
+## Failures found by CI and fixed in this release
 
-## Blocking items, unverified
+Single-OS runs had all passed. Each failure below only appeared on another OS, which is why the cross-OS evidence mattered.
 
-1. **CI on Linux and macOS, Node 22 and 24.** The workflow is configured, but its results have not been seen. The repository is private and no authenticated GitHub CLI is available on the release machine.
-2. **Cross-OS reproducibility.** The `frames` and `frames-compare` jobs have to run and pass. They may legitimately show that pixel hashes differ between operating systems. If so, the documentation must say that determinism holds per platform only.
+1. **Packaged validation failed under npm 10 and 11.** Those versions pack nested READMEs that npm 12 leaves out. The validator now ignores nested READMEs in package mode, and a test reproduces the CI layout.
+2. **Horizontal overflow at 320 px under Linux fonts.**
+   - DejaVu Sans is wider than Windows fonts. It was reproduced locally by forcing a wide font.
+   - Comparison navigations now wrap.
+   - A crew grid overflowed by 0.97 px; its column is now allowed to shrink.
+   - Overflow failures now name the elements that overflow.
+3. **A second `init` was not a no-op** in a project without AGENTS.md. Profile detection counted the engine's own block as foreign instructions. Fixed, with a regression test.
+4. **Layout shift on the operations dashboard: 0.178 at 1440 px, and reproducible.** An earlier report called it unconfirmed; that was wrong. A new e2e test measures CLS for every demo at 375 and 1440 px and reproduced it every time. The empty shell painted before the script filled it. The script now loads with `defer blocking="render"`, and every demo measures under 0.1.
 
-To close both, open the latest run of this commit in the repository's Actions tab and record the outcome of each job here. Alternatively, run `gh auth login` on the release machine and `gh run view --log-failed` for any failing job.
+## What the cross-OS evidence does and does not show
+
+- **Frame identity holds** for the motion study across Linux, Windows and macOS, under one Chromium build (161.0.8219.4) with `--disable-gpu`, which means software raster.
+- **It is not proven** for GPU rasterisation, other Chromium versions, or other browsers.
+- **Pixel baselines exist for Linux only.** On Windows and macOS the 4 visual-regression checks skip, with a message saying why. Locally on Windows the e2e result is 35 passed, 8 skipped.
+
+## Local evidence (Windows 11, Node 24, Chromium 161)
+
+| Check | Result |
+|---|---|
+| `node scripts/verify.mjs` | format, lint, validate, index, tests, benchmarks: all PASS |
+| Unit and integration | 55 passed, 0 failed, 0 skipped |
+| E2E | 35 passed, 8 skipped (4 opt-in captures, 4 Linux-only baselines), 0 failed, retries 0 |
+| Routing benchmarks | Tuned 31 scenarios at 99%; holdout 17 at 86% (reported, not gated) |
+| Knowledge validation | 128 modules (19 patterns), 37 resources, 0 errors |
 
 ## Known non-blocking issues
 
-- **Visual regression baselines** are not committed. They come from the manual `visual-baselines.yml` workflow.
-- **One reading of 0.178 CLS** on the operations dashboard. It did not come back in six traced reloads, so it is unconfirmed.
+- **GitHub warns that some actions run on the deprecated Node 20 runtime.** It does not fail the build. Update the action versions before the runtime is removed.
 - **Static audit misses:**
   - It overrates the congress app: ceiling 4, against a human judgment of 2.
   - It underrates canvas work.
   - It misses glow filters and radial gradients.
-- **Creative judgments and comparisons are single-author and not blind.**
+- **Creative judgments, comparisons and the atlas were written by one author**, without blind review.
 - **The skill has not been exercised end to end inside each supported agent.**
-- **The Impeccable hook** flagged gradient text and dark glow on the polished-generic comparison pages. They are intentional for that baseline and were left in, without persistent ignores.
 
-## Release steps, once the blocking items pass
+## Release steps, when the maintainer decides
 
 ```bash
 git tag -a v0.2.0 -m "0.2.0"

@@ -4,9 +4,39 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [0.2.0] — 2026-12-19
 
-From design rules to creative judgment. Release status: **candidate**. Linux and macOS CI and the cross-OS frame comparison have not been confirmed; see [docs/release-0.2.0.md](docs/release-0.2.0.md).
+From design rules to creative judgment. Release status: **candidate**. CI is green on Linux, Windows and macOS (Node 22 and 24), including the clean install, the packaged tarball and the cross-OS frame comparison; see [docs/release-0.2.0.md](docs/release-0.2.0.md).
 
 ### Added
+
+- **Creative pattern atlas** (`patterns/`, 19 modules). Each pattern is a complete creative idea with these sections:
+  - concept, rationale, visual anatomy and implementation
+  - assets, motion and interaction, responsive alternatives
+  - accessibility and performance, failure modes
+  - original prompt fragments, and provenance
+  Validated facets cover composition, motion language, material, stack, conflicts and cost. Every source is written as `kind|reference|license|date`, with a verification status (studied, observed or synthesized). Restrained patterns (schematic sheets, wayfinding legibility) mean low-intensity work also gets real directions.
+- **`creative patterns search|show`.** Search the atlas by idea, filtered by category, intensity, composition or motion.
+- **Pattern-led `creative directions`.**
+  - Each art direction is led by a pattern the brief asks for, and gives concept, visual language, typography, motion, patterns, stack, assets, trade-off and a rationale built from the facets.
+  - Leads differ pairwise on at least two of material, composition and motion.
+  - Supports share the lead's world, never compete with it in motion, and stay within the intensity's cost budget.
+  - A brief that names nothing a pattern is for gets none.
+- **`creative learn <source>`.** Studies a URL, a `github:owner/repo/path`, a file or stdin.
+  - It stages facts for human review in `research/staging/learn/`: technique signals, dependencies, license, nearest modules, duplicate status, motion classification, compatibility notes and injection flags. Source text is never staged.
+  - `learn draft` writes a skeleton outside the knowledge folders.
+  - `learn promote` refuses unless a person removed the review marker and every TODO, the draft shares no 12-word run with the cached source (never skipped), and the module validates.
+- **`templates/prompts/scene-specification.md`.** Asks for a layer ladder, asset slots with focal points, a scroll-window table, a motion table and a first-viewport acceptance: precision instead of adjectives.
+- **Layout-stability e2e test.** CLS under 0.1 for every demo at 375 and 1440 px.
+- **Linux visual baselines** for the four demos.
+
+### Fixed in the release-verification pass
+
+- The robots check now honours Claude's agent tokens even when the engine's own user agent is allowed.
+- Packaged validation under npm 10 and 11 (nested READMEs).
+- Overflow at 320 px under wider Linux fonts.
+- The second `init` is now a no-op in a project without AGENTS.md.
+- Dashboard layout shift of 0.178. It was reproducible; an earlier report wrongly called it unconfirmed.
+
+### Added (earlier in 0.2.0)
 
 - **Contextual evaluation.** `creative audit` sorts findings into five tiers: objective, engineering, generic, maintainability and direction. Generic defaults are judged in combination, not one at a time.
 - **`creative-direction.json`.** Records decisions and exceptions, and the audit checks each one against the code.
