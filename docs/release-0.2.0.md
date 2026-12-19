@@ -1,6 +1,6 @@
 # Release 0.2.0: release report
 
-Date: 2026-12-19. Status: **release candidate. The CI evidence is in and green.** It stays a candidate until the maintainer decides to tag it; nothing below blocks it.
+Date: 2026-12-19. Status: **stable, v0.2.0.** Tagged `v0.2.0` after the CI evidence below was green. Not published to npm.
 
 ## CI evidence (GitHub Actions)
 
@@ -11,7 +11,9 @@ Date: 2026-12-19. Status: **release candidate. The CI evidence is in and green.*
 | `3e18791` (pattern-led directions, `creative learn`) | [50497035075](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497035075) | All jobs succeeded |
 | `85d6f88` (scene template, reports) | [50497606569](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497606569) | All jobs succeeded |
 
-Later commits are listed in the repository's Actions tab.
+| `b06d1c8` (direction and learn fixes) | [50498539750](https://github.com/IlyassSt/creative-design-engine/actions/runs/50498539750) | All jobs succeeded |
+
+The tagged release commit's own run is linked from the GitHub release notes.
 
 Each run includes:
 
@@ -65,7 +67,6 @@ SKILL.md was 5,142 bytes before this phase and is 5,131 bytes after it. The atla
 
 ## Known non-blocking issues
 
-- **GitHub warns that some actions run on the deprecated Node 20 runtime.** It does not fail the build. Update the action versions before the runtime is removed.
 - **Static audit misses:**
   - It overrates the congress app: ceiling 4, against a human judgment of 2.
   - It underrates canvas work.
@@ -73,11 +74,6 @@ SKILL.md was 5,142 bytes before this phase and is 5,131 bytes after it. The atla
 - **Creative judgments, comparisons and the atlas were written by one author**, without blind review.
 - **The skill has not been exercised end to end inside each supported agent.**
 
-## Release steps, when the maintainer decides
+## Node 20 action-runtime warning
 
-```bash
-git tag -a v0.2.0 -m "0.2.0"
-git push origin v0.2.0
-```
-
-Then update the status line at the top of this file and in the CHANGELOG.
+Resolved for the release. The workflows moved to `actions/checkout@v5`, `actions/setup-node@v5`, `actions/upload-artifact@v6` and `actions/download-artifact@v7`. Each one's `action.yml` declares `using: node24`, checked through the GitHub API. These are the smallest major versions that run on Node 24. The breaking change in download-artifact v5 affects only single-artifact downloads by ID; this repository downloads by pattern.

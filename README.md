@@ -11,11 +11,14 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#usage">Usage</a> ·
   <a href="#what-it-produces">Demos</a> ·
   <a href="#evaluation">Evaluation</a> ·
   <a href="#limitations">Limitations</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
+
+<p align="center"><strong>v0.2.0</strong> · MIT · Node.js 22+ · no runtime dependencies</p>
 
 <p align="center">
   <img src="docs/media/contact-sheet-desktop.png" alt="Four demos built with the engine: a chronometer launch page, a water-utility operations dashboard, a medical congress app and a contour-type motion study." width="100%">
@@ -40,7 +43,7 @@ Each brief goes through five steps. Each step either writes a file or prints its
 1. **Classify.** The brief is matched to project categories (13) and a task kind (16), and given a size: a padding fix never gets a creative workshop. Ambiguity is reported, not guessed away.
 2. **Set intensity.** This is how expressive the surface should be, from 0 (functional) to 5 (experimental), within the range the category allows. It is set per surface: a congress can have a level-4 identity page above a level-1 schedule.
 3. **Set ambition.** This is how well the work should be crafted, from 1 (functional) to 5 (exceptional). It is a separate axis: a restrained dashboard can still be art-directed. See [core/quality-levels.md](core/quality-levels.md).
-4. **Load only what applies.** The engine selects from 108 validated knowledge modules and gives the reason for each one it loads. Visual techniques are combined with a coherence check: shared material, intensity overlap, cost budget, accessibility risk and known conflicts.
+4. **Load only what applies.** The engine selects from 109 routable knowledge modules and gives the reason for each one it loads. The 19 atlas patterns are reached on demand through `creative directions` and `creative patterns`. Visual techniques are combined with a coherence check: shared material, intensity overlap, cost budget, accessibility risk and known conflicts.
 5. **Verify.** The static audit separates five kinds of finding:
    - objective failures
    - engineering issues
@@ -49,6 +52,19 @@ Each brief goes through five steps. Each step either writes a file or prints its
    - direction decisions recorded in `creative-direction.json`, each checked against the code
 
    The audit also reports **verified strengths**, but only from evidence present in the code; avoiding a pattern earns nothing. It then gives an **ambition ceiling**, the highest level that evidence allows. A machine never assigns art-directed or exceptional: those need a person looking at the rendered page.
+
+### Progressive disclosure
+
+The engine never hands an agent the whole library. Context is spent in layers:
+
+| Layer | What the agent reads | Approximate size |
+|---|---|---|
+| Skill entry | `SKILL.md`: when to use the engine, the routing step, the non-negotiables | about 1.3k tokens |
+| Route | The modules `creative route` lists for this brief, each with a reason | micro fix about 2k, standard page about 18k, major redesign about 23k tokens (measured on example briefs) |
+| On demand | Atlas patterns, resource entries, prompt templates, a pattern's full module | only when a command names them |
+| Project memory | `CREATIVE.md` and `creative-direction.json` in the project | a few hundred tokens |
+
+For comparison, all knowledge files together are about 1 MB of Markdown. Size governs process too: a padding fix gets a short procedure, not a creative workshop.
 
 ## Install
 
@@ -109,6 +125,8 @@ $ creative route "Hospital triage dashboard, but the client wants a cinematic We
     Holding at 0; contain any expressive moment to a non-critical surface.
 ```
 
+### Explore creative directions
+
 **Proposing art directions from the pattern atlas:**
 
 ```console
@@ -129,6 +147,8 @@ B. Layered panel wipes between scenes
 
 The directions differ pairwise on at least two of material, composition and motion. A brief that asks for nothing a pattern is for, such as `"settings screen for a banking app"`, gets none, and an operations dashboard gets the restrained schematic-sheet system rather than spectacle. Browse the atlas with `creative patterns search <idea>` and `creative patterns show <id>`.
 
+### Learn from new creative resources
+
 **Learning from a source, with a person in the loop** (a URL, `github:owner/repo/path`, a file or stdin):
 
 ```console
@@ -147,6 +167,10 @@ $ creative learn promote <id>    # refuses until reviewed, original (no 12-word 
 
 `learn` writes into the engine repository, so run it from a clone. Source text never enters staging or knowledge. Sources whose robots.txt excludes Claude's agents are recorded as inaccessible, not bypassed.
 
+### Discover patterns and combine techniques
+
+`creative patterns search "<idea>"` ranks atlas patterns by the idea you name and filters by `--category`, `--intensity`, `--composition` or `--motion`. `creative patterns show <id>` prints a pattern's facets and sources.
+
 **Checking whether techniques combine:**
 
 ```console
@@ -155,6 +179,16 @@ Combination at intensity 3: 0.6 (workable)
   coherence 0 · intensity 1 · complexity 1 (cost 5/5) · accessibility 1 · roles 1
   - Fluted Glass (optical-glass), Thermal Gradients (atmospheric), Halftone (print) share no material world with the rest.
 ```
+
+### Audit and refine existing designs
+
+The loop for existing work is to audit, fix, record and audit again:
+
+1. Run `creative audit <path>` for objective failures (accessibility, broken behaviour), engineering issues and generic default combinations.
+2. Fix objective failures first. Generic defaults are judged in combination: one default can be a choice; several unexplained ones read as a template.
+3. Record three product-specific decisions, and any deliberate exception with its reason, in `creative-direction.json`. The audit checks each claim against the code.
+4. Use the refinement workflows (`creative route "refine …"`) and the steering vocabulary in `methodologies/design-critique.md` (bolder, quieter, distill, typeset) to change intensity without starting over.
+5. Look at the rendered page. The audit reads code, not pixels.
 
 **Auditing a polished but generic page** (the comparison baseline described below):
 
@@ -280,7 +314,9 @@ Results from 2026-12-19, Windows 11, Node 24, Chromium 161:
 | E2E (Playwright) | Linux CI: 39 passed, 4 skipped (opt-in captures), with retries off; visual regression runs against committed Linux baselines. Windows: 35 passed, 8 skipped (no Windows baselines) |
 | Routing benchmarks | Tuned 99% (gate 90%); holdout 86%. The holdout figure is optimistic, because one author wrote both the router and the scenarios |
 | Validation | 128 modules (including 19 patterns) and 37 resources, 0 errors |
-| CI on Linux, Windows and macOS (Node 22 and 24), clean install, tarball, cross-OS frame hashes | **Green.** Runs 50494571219, 50496258323, 50497035075 and 50497606569; details in [docs/release-0.2.0.md](docs/release-0.2.0.md) |
+| CI on Linux, Windows and macOS (Node 22 and 24), clean install, tarball, cross-OS frame hashes | **Green** on the release commits; run IDs in [docs/release-0.2.0.md](docs/release-0.2.0.md) |
+
+**What these results do not show.** Passing tests and benchmarks show that the code behaves as specified and that routing decisions match the scenarios. They do not show that pages built with the engine are better designed. No independent evaluation with real coding agents has been run yet; it is the first item on the [roadmap](ROADMAP.md).
 
 ## Agent support
 
@@ -297,14 +333,29 @@ The integration tests check installing, upgrading, adding an agent and uninstall
 
 ## Limitations
 
-- **Classification is lexical.** Briefs with unusual vocabulary may land in the wrong category. The route says when it is unsure; `--category` overrides it.
-- **The static audit sees code, not pixels.**
-  - It overrated the congress app: its ceiling is 4, against a human judgment of 2.
-  - It underrated the canvas motion study: its craft lives in code the scan cannot read.
-  - It missed the glow filter on one baseline.
-- **Every comparison and creative judgment was made by the same author**, without blind review, on two briefs.
-- **Cross-platform reproducibility is proven narrowly.** Motion frames hash identically on Linux, Windows and macOS under one Chromium build with software raster. Not proven for GPU raster or other browsers.
-- **Pixel baselines exist for Linux only.** Visual regression skips on Windows and macOS.
+**Routing and directions are keyword-based.**
+- Categories, tasks and patterns are matched on words and phrases in the brief, with a term-similarity fallback. There is no language model inside the engine.
+- Briefs with unusual vocabulary may land in the wrong category. The route says when it is unsure, and `--category` and `--intensity` override it.
+- `creative directions` only proposes a pattern the brief names in some way. A brief that never mentions its idea gets no atlas directions, which is safe but not clever.
+
+**Creative evaluation is subjective and single-author.**
+- Every comparison, ambition assessment and atlas pattern was written by the same author, without blind review, on two comparison briefs.
+- The static audit sees code, not pixels. It overrated the congress app (ceiling 4, against a human judgment of 2), underrated the canvas motion study, and missed a glow filter on one baseline.
+- Benchmarks test routing decisions against scenarios written by the same author. The holdout score (86%) is therefore optimistic.
+
+**External resource access is limited by design.**
+- Fetching respects robots.txt (including rules aimed only at Claude's crawlers), content signals, terms and rate limits. Prompt Motion, libraries.dev, motion-primitives.com and the 21st.dev marketplace are manual-review only. GetLayers prompts were never read.
+- `creative learn` produces facts and a skeleton. Writing the pattern is human work, and promotion refuses copied text. It runs from a clone, not from an installed package.
+
+**Agent-specific behaviour is unverified.**
+- `creative init` writes to the locations each agent documents, and the install tests check the files byte for byte.
+- Whether each agent actually discovers the skill, follows the route and respects the non-negotiables has not been tested inside Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode or Antigravity.
+
+**Platform coverage is narrow in places.**
+- Motion frames hash identically on Linux, Windows and macOS under one Chromium build with software rasterisation. GPU rasterisation and other browsers are not covered.
+- Pixel baselines exist for Linux only; visual regression skips on Windows and macOS.
+
+**Experimental in v0.2.0:** the pattern atlas and pattern-led directions, `creative learn`, the audit's ambition ceiling and verified strengths. Their interfaces may change.
 
 ## Contributing
 

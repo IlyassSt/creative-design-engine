@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [0.2.0] — 2026-12-19
 
-From design rules to creative judgment. Release status: **candidate**. CI is green on Linux, Windows and macOS (Node 22 and 24), including the clean install, the packaged tarball and the cross-OS frame comparison; see [docs/release-0.2.0.md](docs/release-0.2.0.md).
+From design rules to creative judgment. Release status: **stable**, tagged `v0.2.0`. CI is green on Linux, Windows and macOS (Node 22 and 24), including the clean install, the packaged tarball and the cross-OS frame comparison; see [docs/release-0.2.0.md](docs/release-0.2.0.md).
 
 ### Added
 
@@ -30,6 +30,7 @@ From design rules to creative judgment. Release status: **candidate**. CI is gre
 
 ### Fixed in the release-verification pass
 
+- CI actions moved to versions that run on Node 24 (checkout v5, setup-node v5, upload-artifact v6, download-artifact v7), removing the Node 20 deprecation warning.
 - The robots check now honours Claude's agent tokens even when the engine's own user agent is allowed.
 - Packaged validation under npm 10 and 11 (nested READMEs).
 - Overflow at 320 px under wider Linux fonts.
