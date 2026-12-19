@@ -36,19 +36,7 @@ for (const demo of DEMOS) {
         await page.goto(`/${demo}/`);
         await page.waitForLoadState('networkidle');
         await settle(page);
-        const m = await page.evaluate(() => {
-          const root = document.documentElement;
-          const limit = root.clientWidth;
-          const culprits = [...document.querySelectorAll('body *')]
-            .map((el) => ({ el, r: el.getBoundingClientRect() }))
-            .filter(({ r }) => r.right > limit + 0.5 && r.width > 0)
-            .slice(0, 8)
-            .map(
-              ({ el, r }) =>
-                `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${r.right.toFixed(1)} w=${r.width.toFixed(1)} "${(el.textContent ?? '').trim().slice(0, 40)}"`,
-            );
-          return { overflow: root.scrollWidth - limit, viewport: `${innerWidth}x${innerHeight}`, clientWidth: limit, culprits };
-        });
+        const m = await measureOverflow(page);
         expect(m.overflow, `horizontal overflow at ${width}px: ${JSON.stringify(m)}`).toBeLessThanOrEqual(0);
       }
       expect(external, 'demos must work offline').toEqual([]);
@@ -142,6 +130,24 @@ for (const demo of DEMOS) {
 
 // Motion frames must not depend on installed fonts: text in the film is drawn as
 // geometry, so the same Chromium renders the same frame on every operating system.
+
+// Horizontal overflow plus the elements that cause it, so a failure explains itself.
+async function measureOverflow(page) {
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    const limit = root.clientWidth;
+    const culprits = [...document.querySelectorAll('body *')]
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.right > limit + 0.5 && r.width > 0)
+      .slice(0, 8)
+      .map(
+        ({ el, r }) =>
+          `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${r.right.toFixed(1)} w=${r.width.toFixed(1)} "${(el.textContent ?? '').trim().slice(0, 40)}"`,
+      );
+    return { overflow: root.scrollWidth - limit, viewport: `${innerWidth}x${innerHeight}`, clientWidth: limit, culprits };
+  });
+}
+
 test('procedural motion: frames are deterministic and never use system text rendering', async ({ page }) => {
   await page.addInitScript(() => {
     window.__textCalls = 0;
@@ -218,7 +224,8 @@ for (const page_ of ['comparisons/watch-conventional', 'comparisons/watch-polish
       await page.goto(`/${page_}/?still=1`);
       await page.waitForLoadState('networkidle');
       await settle(page);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `overflow at ${width}`).toBeLessThanOrEqual(0);
+      const m = await measureOverflow(page);
+      expect(m.overflow, `overflow at ${width}: ${JSON.stringify(m)}`).toBeLessThanOrEqual(0);
     }
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`)).toEqual([]);

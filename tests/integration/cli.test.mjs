@@ -77,3 +77,18 @@ test('audit: recognises a stack of generic-AI defaults as template work', () => 
   for (const rule of ['ai-purple-gradient', 'gradient-text', 'generic-copy', 'default-typeface', 'cream-default-surface', 'hero-eyebrow', 'pulsing-indicator'])
     assert.ok(summary.template_signals.includes(rule), rule);
 });
+
+test('packaged layout validates whatever nested READMEs the npm version packs', async () => {
+  const { validateRepository } = await import('../../lib/validate.mjs');
+  const root = path.resolve(import.meta.dirname, '../..');
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-pkg-'));
+  try {
+    // npm 10/11 on CI packed research/README.md, whose links point at unpacked research/notes/.
+    for (const entry of [...pkg.files, 'research/README.md']) fs.cpSync(path.join(root, entry), path.join(tmp, entry), { recursive: true });
+    const result = validateRepository(tmp);
+    assert.deepEqual(result.errors, []);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
