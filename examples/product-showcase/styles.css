@@ -1047,6 +1047,8 @@ legend,
     }
     @supports (animation-timeline: view()) {
       :root[data-motion='full']:not(.still):not(.no-sda) .x-scene {
+        animation: explode linear both;
+        animation-timeline: view();
         animation-range: contain 0% contain 100%;
       }
     }

@@ -156,3 +156,24 @@ for (const query of ['', '?fallback=1'])
       expect(b.bottom).toBeLessThanOrEqual(664 + 1);
     }
   });
+
+// Desktop: the pinned stage scrubs --p from 0 to 1 (a regression once left it stuck at 1).
+for (const query of ['', '?fallback=1'])
+  test(`product showcase: on desktop the exploded view scrubs with scroll ${query || '(scroll-driven CSS)'}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/product-showcase/${query}`);
+    const top = await page.evaluate(() => document.querySelector('.x-scene').getBoundingClientRect().top + scrollY);
+    const p = async (offset) => {
+      await page.evaluate((y) => window.scrollTo(0, y), top + offset);
+      await page.waitForTimeout(300);
+      return page.evaluate(() => Number(getComputedStyle(document.querySelector('.x-scene')).getPropertyValue('--p')));
+    };
+    const start = await p(0);
+    const middle = await p(900 * 0.75);
+    const end = await p(900 * 1.6);
+    expect(start).toBeLessThan(0.1);
+    expect(middle).toBeGreaterThan(0.2);
+    expect(middle).toBeLessThan(0.8);
+    expect(end).toBeGreaterThan(0.95);
+  });
