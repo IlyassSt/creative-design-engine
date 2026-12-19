@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 3]
 keywords: [blueprint, grid lines, technical drawing, engineering, schematic, graph paper, construction lines, wireframe]
 cost: low
+role: structure
+material: [technical]
+a11y_risk: low
+conflicts: []
 related: [disciplines/grid-systems, styles/topographic-lines, styles/dot-matrix, techniques/svg-filters, disciplines/typography, disciplines/composition-hierarchy]
 ---
 

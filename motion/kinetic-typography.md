@@ -7,6 +7,10 @@ categories: [marketing, storytelling, motion-graphics, event-platform, portfolio
 intensity: [2, 5]
 keywords: [kinetic typography, kinetic type, text animation, split text, animated headline, title sequence, lyric video, typographic motion]
 tasks: [design, motion, motion-production, explore, specify]
+role: type
+material: []
+a11y_risk: medium
+conflicts: []
 related: [disciplines/typography, techniques/variable-fonts, motion/audiovisual-sync, motion/easing-and-springs, motion/reduced-motion, motion/deterministic-rendering]
 ---
 

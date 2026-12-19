@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 4]
 keywords: [blur, blurred background, bokeh, defocus, out of focus, motion blur, frosted, depth of field, soft focus]
 cost: low
+role: image
+material: [photographic, atmospheric]
+a11y_risk: low
+conflicts: []
 related: [styles/cloudy-skies, styles/grainy-gradients, styles/noise-textures, styles/lens-distortion, techniques/image-treatment, techniques/svg-filters, disciplines/color, disciplines/accessibility]
 ---
 

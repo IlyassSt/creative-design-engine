@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 4]
 keywords: [clouds, sky, cloudy, dreamy, heavenly, soft sky, sky gradient, volumetric clouds, atmosphere, aviation]
 cost: low
+role: surface
+material: [natural, atmospheric]
+a11y_risk: low
+conflicts: []
 related: [styles/impressionist-paintings, styles/blurred-photography, styles/grainy-gradients, styles/noise-textures, techniques/shader-backgrounds, techniques/image-treatment, disciplines/color]
 ---
 

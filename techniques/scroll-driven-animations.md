@@ -7,6 +7,10 @@ categories: [marketing, storytelling, portfolio, ecommerce, event-platform, saas
 intensity: [1, 5]
 keywords: [scroll-driven animation, animation-timeline, scroll timeline, view timeline, animation-range, scroll progress, reveal on scroll, parallax css]
 cost: low
+role: motion
+material: []
+a11y_risk: medium
+conflicts: []
 related: [motion/scroll-choreography, motion/reduced-motion, techniques/view-transitions, motion/interface-motion, disciplines/accessibility]
 ---
 

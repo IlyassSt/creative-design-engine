@@ -7,6 +7,10 @@ categories: [marketing, motion-graphics, portfolio, mobile-app, saas, storytelli
 intensity: [1, 5]
 keywords: [morph, path morphing, svg morph, shape tween, clip-path animation, icon morph, blob, sdf]
 tasks: [motion, motion-production, design, learn-technique, refine]
+role: motion
+material: []
+a11y_risk: low
+conflicts: []
 related: [motion/easing-and-springs, techniques/svg-filters, techniques/shader-backgrounds, motion/interface-motion, motion/reduced-motion]
 ---
 

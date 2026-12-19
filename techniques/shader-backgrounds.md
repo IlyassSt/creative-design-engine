@@ -7,6 +7,10 @@ categories: [marketing, portfolio, storytelling, event-platform, immersive-3d, m
 intensity: [2, 5]
 keywords: [shader, glsl, webgl background, fragment shader, animated gradient, noise background, mesh gradient, hero shader]
 cost: medium
+role: rendering
+material: []
+a11y_risk: medium
+conflicts: []
 related: [techniques/webgpu, techniques/three-d-scenes, styles/grainy-gradients, styles/thermal-gradients, styles/water-caustics, styles/noise-textures, motion/reduced-motion]
 ---
 

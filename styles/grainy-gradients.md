@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 3]
 keywords: [grainy gradient, gradient noise, mesh gradient, aura gradient, noisy gradient, soft gradient, blurred blobs]
 cost: low
+role: surface
+material: [atmospheric]
+a11y_risk: low
+conflicts: []
 related: [styles/noise-textures, styles/thermal-gradients, styles/stippled-gradients, disciplines/color, techniques/svg-filters, techniques/shader-backgrounds]
 ---
 

@@ -32,17 +32,17 @@ Critique requires an image of the real thing: a screenshot or a recording at rea
 
 **4. Walk the rubric.** Score each dimension 0 (broken), 1 (works with issues) or 2 (strong), and record findings.
 
-| Dimension | What to check |
-|---|---|
-| Hierarchy | One clear entry point; reading order matches importance; primary action is the most prominent interactive element; no more than three visual levels competing per view |
-| Composition | Alignment to a grid; consistent edges; intentional asymmetry versus accidental misalignment; balance of mass; whitespace grouped, not scattered ([[disciplines/composition-hierarchy]]) |
-| Spacing and rhythm | Spacing values come from the scale; related items closer than unrelated ones; vertical rhythm consistent between sections ([[disciplines/spacing-rhythm]]) |
-| Typography | Line length 45 to 75 characters for body; line height 1.4 to 1.6 for body, tighter for display; size steps distinct; no orphaned single words in headlines; tracking appropriate per size ([[disciplines/typography]]) |
-| Color | Roles consistent (accent means action); contrast sufficient; no unintended hue clashes; color not the only carrier of meaning ([[disciplines/color]]) |
-| Accessibility | Text contrast at least 4.5:1, large text and UI boundaries 3:1; focus visible; touch targets at least 44 px; reduced-motion state legible; heading order logical ([[disciplines/accessibility]]) |
-| Identity | Each mood word visible; banned list respected; the signature moment present and not fighting the task; would not be mistaken for a template |
-| Content fit | Real copy fits without truncation; images cropped on their focal point; empty, loading and error states designed |
-| Motion (if any) | Each movement has a meaning; durations fit the context; no simultaneous competing animations |
+| Dimension          | What to check                                                                                                                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hierarchy          | One clear entry point; reading order matches importance; primary action is the most prominent interactive element; no more than three visual levels competing per view                                                 |
+| Composition        | Alignment to a grid; consistent edges; intentional asymmetry versus accidental misalignment; balance of mass; whitespace grouped, not scattered ([[disciplines/composition-hierarchy]])                                |
+| Spacing and rhythm | Spacing values come from the scale; related items closer than unrelated ones; vertical rhythm consistent between sections ([[disciplines/spacing-rhythm]])                                                             |
+| Typography         | Line length 45 to 75 characters for body; line height 1.4 to 1.6 for body, tighter for display; size steps distinct; no orphaned single words in headlines; tracking appropriate per size ([[disciplines/typography]]) |
+| Color              | Roles consistent (accent means action); contrast sufficient; no unintended hue clashes; color not the only carrier of meaning ([[disciplines/color]])                                                                  |
+| Accessibility      | Text contrast at least 4.5:1, large text and UI boundaries 3:1; focus visible; touch targets at least 44 px; reduced-motion state legible; heading order logical ([[disciplines/accessibility]])                       |
+| Identity           | Each mood word visible; banned list respected; the signature moment present and not fighting the task; would not be mistaken for a template                                                                            |
+| Content fit        | Real copy fits without truncation; images cropped on their focal point; empty, loading and error states designed                                                                                                       |
+| Motion (if any)    | Each movement has a meaning; durations fit the context; no simultaneous competing animations                                                                                                                           |
 
 **5. Assign severity.** Use four levels so the queue is ordered:
 
@@ -51,7 +51,7 @@ Critique requires an image of the real thing: a screenshot or a recording at rea
 - **S2 Minor:** misalignments of a few pixels, inconsistent spacing, a weak type pairing, an unbalanced section.
 - **S3 Polish:** optical tweaks, micro-timing, refinements a careful viewer notices.
 
-**6. Write actionable findings.** Each finding has four parts: *where* (element, breakpoint, coordinates if useful), *what* (observable fact, not opinion), *why it matters* (which principle or criterion it breaks), *fix* (a concrete change with values).
+**6. Write actionable findings.** Each finding has four parts: _where_ (element, breakpoint, coordinates if useful), _what_ (observable fact, not opinion), _why it matters_ (which principle or criterion it breaks), _fix_ (a concrete change with values).
 
 > S1 · Hero, 390 px · The illustration takes 70% of the first screen and pushes the headline below the fold. · The proposition must be readable within 5 seconds on mobile. · Move the illustration below the headline on screens under 600 px and cap its height at 40vh.
 
@@ -60,6 +60,21 @@ Weak: "The hero feels heavy." Strong: the example above. If you cannot name a fi
 **7. Prioritize.** Fix all S0, then S1. From S2 and S3, choose the two weakest rubric dimensions and fix those rather than spreading effort over every nit. One round of focused fixes followed by a new screenshot beats a long list applied blindly.
 
 **8. Re-capture and compare.** Take the same screenshots after fixes and check that each finding is resolved and nothing regressed.
+
+### Steering vocabulary
+
+After critique, the user often wants to adjust rather than restart. Map plain requests to specific levers so the direction survives:
+
+| Request  | Lever                                                                                      | Stays inside                           |
+| -------- | ------------------------------------------------------------------------------------------ | -------------------------------------- |
+| bolder   | +1 intensity: larger scale contrast, one stronger colour, a more decisive signature moment | the category envelope for that surface |
+| quieter  | −1 intensity: fewer accents, calmer motion, more white space                               | the identity's three decisions         |
+| distill  | remove elements until removal hurts; merge sections with the same job                      | the content the user needs             |
+| typeset  | hierarchy, scale ratio, measure, leading, optical alignment                                | the chosen typefaces                   |
+| colorize | introduce or strengthen a palette role (accent, surface, data)                             | contrast minimums                      |
+| layout   | grid, rhythm, spacing scale, alignment                                                     | the information architecture           |
+
+Critique one surface closely rather than a whole site at a glance; narrow targets produce better findings.
 
 ## Outputs
 

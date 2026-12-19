@@ -7,6 +7,10 @@ categories: [marketing, portfolio, ecommerce, corporate, storytelling, event-pla
 intensity: [1, 5]
 keywords: [image treatment, photo treatment, color grading, duotone, image overlay, art direction crop, blend mode, responsive images]
 cost: low
+role: rendering
+material: []
+a11y_risk: low
+conflicts: []
 related: [techniques/svg-filters, techniques/canvas-2d, styles/duotone-imagery, styles/halftone, styles/blurred-photography, styles/monochrome-landscapes, disciplines/color, methodologies/art-direction]
 ---
 

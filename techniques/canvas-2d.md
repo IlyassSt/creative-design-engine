@@ -7,6 +7,10 @@ categories: [marketing, portfolio, storytelling, dashboard, motion-graphics, eve
 intensity: [1, 5]
 keywords: [canvas, 2d canvas, generative art, particles, pixel manipulation, offscreencanvas, creative coding, dithering]
 cost: low
+role: rendering
+material: []
+a11y_risk: low
+conflicts: []
 related: [techniques/shader-backgrounds, techniques/image-treatment, motion/deterministic-rendering, disciplines/data-visualization, styles/dithered-imagery, styles/ascii-art, styles/dot-matrix]
 ---
 

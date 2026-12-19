@@ -8,6 +8,10 @@ avoid: [dashboard, desktop-app]
 intensity: [2, 4]
 keywords: [fluted glass, reeded glass, ribbed glass, glass refraction, frosted glass, glass panel, refraction]
 cost: medium
+role: material
+material: [optical-glass]
+a11y_risk: medium
+conflicts: []
 related: [styles/lens-distortion, styles/blurred-photography, styles/grainy-gradients, techniques/svg-filters, techniques/shader-backgrounds, techniques/image-treatment]
 ---
 

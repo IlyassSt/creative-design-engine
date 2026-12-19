@@ -35,7 +35,7 @@ The damping ratio decides the character:
   `x(t) = (A + B·t) · e^(−ω₀t)`.
 - **Over-damped, ζ > 1** — slow, sluggish creep to the target. Rarely useful in UI.
 
-Overshoot means *physical position*: use it for things that move (position, scale, size). For colour, opacity and blur, overshoot produces nonsense values (opacity 1.08, a colour past its target) — use ζ = 1 for those.
+Overshoot means _physical position_: use it for things that move (position, scale, size). For colour, opacity and blur, overshoot produces nonsense values (opacity 1.08, a colour past its target) — use ζ = 1 for those.
 
 ### Mapping stiffness and damping to duration
 
@@ -54,20 +54,20 @@ Inverting it lets you design from a target duration (mass 1):
 
 Example: you want a 300 ms move with slight life (ζ = 0.8). ω₀ = 4/(0.8·0.3) = 16.7, k ≈ 278, c ≈ 26.7. Perceived duration is shorter than settling time — the last 10% of travel is nearly invisible — so a spring with a 350 ms settle feels like a ~250 ms tween.
 
-**Unit trap:** Material 3 specifies *damping ratio* ζ. Motion (`motion`, MIT) and React Native Reanimated take *absolute* damping `c`. Convert with `c = 2ζ√(k·m)`. Passing `damping: 0.8` to Motion produces a wildly bouncy spring. Motion also accepts `{ visualDuration, bounce }`, where `bounce` 0 is critical damping and ~0.25 is a gentle overshoot — the friendlier API when designers own the numbers.
+**Unit trap:** Material 3 specifies _damping ratio_ ζ. Motion (`motion`, MIT) and React Native Reanimated take _absolute_ damping `c`. Convert with `c = 2ζ√(k·m)`. Passing `damping: 0.8` to Motion produces a wildly bouncy spring. Motion also accepts `{ visualDuration, bounce }`, where `bounce` 0 is critical damping and ~0.25 is a gentle overshoot — the friendlier API when designers own the numbers.
 
 ### Material 3 spring tokens (damping ratio / stiffness)
 
 Material 3 splits springs into **spatial** (position, size, rotation — may overshoot) and **effects** (colour, opacity — never overshoot):
 
-| Token | Expressive ζ / k | ~settle | Standard ζ / k | ~settle |
-|---|---|---|---|---|
-| Fast spatial | 0.6 / 800 | 236 ms | 0.9 / 1400 | 119 ms |
-| Default spatial | 0.8 / 380 | 257 ms | 0.9 / 700 | 168 ms |
-| Slow spatial | 0.8 / 200 | 354 ms | 0.9 / 300 | 257 ms |
-| Fast effects | 1.0 / 3800 | 94 ms | same | |
-| Default effects | 1.0 / 1600 | 145 ms | same | |
-| Slow effects | 1.0 / 800 | 205 ms | same | |
+| Token           | Expressive ζ / k | ~settle | Standard ζ / k | ~settle |
+| --------------- | ---------------- | ------- | -------------- | ------- |
+| Fast spatial    | 0.6 / 800        | 236 ms  | 0.9 / 1400     | 119 ms  |
+| Default spatial | 0.8 / 380        | 257 ms  | 0.9 / 700      | 168 ms  |
+| Slow spatial    | 0.8 / 200        | 354 ms  | 0.9 / 300      | 257 ms  |
+| Fast effects    | 1.0 / 3800       | 94 ms   | same           |         |
+| Default effects | 1.0 / 1600       | 145 ms  | same           |         |
+| Slow effects    | 1.0 / 800        | 205 ms  | same           |         |
 
 (Settling times computed from the formulas above.) Material's own research notes that the Expressive scheme does not suit every context — a bank or medical tool should use Standard. That maps directly to the intensity scale: Standard at intensity 0–2, Expressive at 3+.
 
@@ -75,16 +75,29 @@ Material 3 splits springs into **spatial** (position, size, rotation — may ove
 
 When you need fixed durations (CSS transitions, timelines, video), use a small named set:
 
-| Token | Curve | Use |
-|---|---|---|
-| standard | `cubic-bezier(0.2, 0, 0, 1)` | most on-screen moves |
-| emphasized-decelerate | `cubic-bezier(0.05, 0.7, 0.1, 1)` | entrances, things arriving |
-| emphasized-accelerate | `cubic-bezier(0.3, 0, 0.8, 0.15)` | exits, things leaving |
-| standard-decelerate | `cubic-bezier(0, 0, 0, 1)` | small entrances |
-| standard-accelerate | `cubic-bezier(0.3, 0, 1, 1)` | small exits |
-| linear | `linear` | progress, rotation loops, scrubbed timelines |
+| Token                 | Curve                             | Use                                          |
+| --------------------- | --------------------------------- | -------------------------------------------- |
+| standard              | `cubic-bezier(0.2, 0, 0, 1)`      | most on-screen moves                         |
+| emphasized-decelerate | `cubic-bezier(0.05, 0.7, 0.1, 1)` | entrances, things arriving                   |
+| emphasized-accelerate | `cubic-bezier(0.3, 0, 0.8, 0.15)` | exits, things leaving                        |
+| standard-decelerate   | `cubic-bezier(0, 0, 0, 1)`        | small entrances                              |
+| standard-accelerate   | `cubic-bezier(0.3, 0, 1, 1)`      | small exits                                  |
+| linear                | `linear`                          | progress, rotation loops, scrubbed timelines |
 
 `ease-in` on an entrance is almost always wrong: the element starts slowly where the eye is looking and arrives at full speed, which reads as a crash. `ease-in-out` on UI makes everything feel delayed because nothing happens in the first 20% of the duration.
+
+### Material duration and easing tokens (verified 2026-12-19)
+
+From the Material Web token set v0_192 (Apache-2.0), for non-spring transitions:
+
+| Tier       | Tokens                    | Use                                                   |
+| ---------- | ------------------------- | ----------------------------------------------------- |
+| short      | 50 / 100 / 150 / 200 ms   | hover, press, small state changes, icon swaps         |
+| medium     | 250 / 300 / 350 / 400 ms  | component expand and collapse, cards, sheets entering |
+| long       | 450 / 500 / 550 / 600 ms  | full-screen transitions, large surfaces               |
+| extra-long | 700 / 800 / 900 / 1000 ms | rare, choreographed moments only                      |
+
+Easing: standard and emphasized `cubic-bezier(0.2, 0, 0, 1)`, emphasized-decelerate `cubic-bezier(0.05, 0.7, 0.1, 1)` for elements entering, emphasized-accelerate `cubic-bezier(0.3, 0, 0.8, 0.15)` for elements leaving, and legacy `cubic-bezier(0.4, 0, 0.2, 1)`. Entering motion decelerates and leaving motion accelerates; leaving is usually shorter, around 70–80% of the entering duration.
 
 ## Implementation
 
@@ -94,17 +107,15 @@ When you need fixed durations (CSS transitions, timelines, video), use a small n
 // Sample a unit spring (0 → 1) into a CSS linear() easing.
 function springEasing({ zeta = 0.8, stiffness = 380, mass = 1 }, samples = 40) {
   const w0 = Math.sqrt(stiffness / mass);
-  const T = zeta < 1 ? 4 / (zeta * w0) : 5.8 / w0;       // settling time, s
+  const T = zeta < 1 ? 4 / (zeta * w0) : 5.8 / w0; // settling time, s
   const pos = (t) => {
     if (zeta < 1) {
       const wd = w0 * Math.sqrt(1 - zeta * zeta);
-      return 1 - Math.exp(-zeta * w0 * t) *
-        (Math.cos(wd * t) + (zeta * w0 / wd) * Math.sin(wd * t));
+      return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + ((zeta * w0) / wd) * Math.sin(wd * t));
     }
-    return 1 - (1 + w0 * t) * Math.exp(-w0 * t);          // critical
+    return 1 - (1 + w0 * t) * Math.exp(-w0 * t); // critical
   };
-  const stops = Array.from({ length: samples + 1 },
-    (_, i) => +pos((i / samples) * T).toFixed(4));
+  const stops = Array.from({ length: samples + 1 }, (_, i) => +pos((i / samples) * T).toFixed(4));
   stops[samples] = 1;
   return { easing: `linear(${stops.join(', ')})`, duration: Math.round(T * 1000) };
 }

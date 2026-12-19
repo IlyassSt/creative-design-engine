@@ -7,6 +7,10 @@ categories: [immersive-3d, marketing, ecommerce, portfolio, storytelling, event-
 intensity: [3, 5]
 keywords: [three.js, 3d, webgl, react three fiber, gltf, product configurator, 3d hero, r3f]
 cost: high
+role: scene
+material: []
+a11y_risk: medium
+conflicts: []
 related: [motion/camera-language, techniques/webgpu, techniques/shader-backgrounds, motion/scroll-choreography, motion/reduced-motion, styles/iridescent-3d, templates/prompts/interactive-3d-scene]
 ---
 

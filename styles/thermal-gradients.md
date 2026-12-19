@@ -8,6 +8,10 @@ avoid: [dashboard, corporate, desktop-app, ai-assistant, saas]
 intensity: [3, 5]
 keywords: [thermal, thermal camera, infrared, heat map, heat vision, false color, thermal gradient]
 cost: medium
+role: surface
+material: [atmospheric]
+a11y_risk: low
+conflicts: []
 related: [styles/grainy-gradients, styles/blurred-photography, styles/noise-textures, disciplines/color, techniques/shader-backgrounds, techniques/image-treatment, motion/reduced-motion]
 ---
 

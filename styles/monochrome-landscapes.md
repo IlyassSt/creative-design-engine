@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 3]
 keywords: [monochrome, black and white, landscape, mountains, fog, desert, minimal photography, mood, expedition, wilderness]
 cost: low
+role: image
+material: [photographic, natural]
+a11y_risk: low
+conflicts: []
 related: [styles/cloudy-skies, styles/duotone-imagery, styles/blurred-photography, styles/noise-textures, techniques/image-treatment, disciplines/composition-hierarchy]
 ---
 

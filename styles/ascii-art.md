@@ -8,6 +8,10 @@ avoid: [corporate, ecommerce]
 intensity: [2, 5]
 keywords: [ascii, ascii art, text art, terminal, monospace, character art, hacker, code art, cli aesthetic]
 cost: low
+role: image
+material: [digital-retro, technical]
+a11y_risk: medium
+conflicts: []
 related: [styles/dot-matrix, styles/pixel-mosaics, styles/scanline-crt, styles/dithered-imagery, techniques/canvas-2d, disciplines/typography, disciplines/accessibility]
 ---
 

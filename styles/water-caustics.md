@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, desktop-app, ai-assistant, mobile-app]
 intensity: [3, 5]
 keywords: [caustics, water caustics, pool light, underwater, light ripples, water reflection, refracted light]
 cost: high
+role: surface
+material: [optical-glass, natural]
+a11y_risk: medium
+conflicts: []
 related: [techniques/shader-backgrounds, techniques/three-d-scenes, styles/cloudy-skies, styles/lens-distortion, motion/reduced-motion, motion/deterministic-rendering]
 ---
 

@@ -8,6 +8,10 @@ avoid: [corporate]
 intensity: [1, 4]
 keywords: [dot matrix, led display, led board, departure board, dot grid, pixel dots, receipt printer, matrix font]
 cost: low
+role: texture
+material: [digital-retro, technical]
+a11y_risk: medium
+conflicts: []
 related: [styles/halftone, styles/pixel-mosaics, styles/ascii-art, styles/scanline-crt, styles/dithered-imagery, techniques/canvas-2d, disciplines/typography]
 ---
 

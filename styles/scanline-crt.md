@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, ecommerce, ai-assistant]
 intensity: [2, 5]
 keywords: [crt, scanlines, retro monitor, vhs, analog video, phosphor, terminal glow, vintage screen, broadcast]
 cost: medium
+role: texture
+material: [digital-retro]
+a11y_risk: high
+conflicts: [styles/impressionist-paintings, styles/paper-textures]
 related: [styles/ascii-art, styles/dot-matrix, styles/pixel-mosaics, styles/lens-distortion, styles/noise-textures, techniques/shader-backgrounds, motion/reduced-motion, disciplines/accessibility]
 ---
 

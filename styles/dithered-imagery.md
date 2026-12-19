@@ -8,6 +8,10 @@ avoid: [dashboard, corporate, ai-assistant]
 intensity: [2, 4]
 keywords: [dither, dithering, 1-bit, bayer, atkinson, floyd-steinberg, retro computer, low-fi, e-ink, pixel]
 cost: low
+role: image
+material: [digital-retro, print]
+a11y_risk: medium
+conflicts: []
 related: [styles/halftone, styles/pixel-mosaics, styles/ascii-art, styles/scanline-crt, techniques/image-treatment, techniques/canvas-2d]
 ---
 

@@ -18,26 +18,26 @@ This module applies to virtual cameras: three.js and WebGL scenes ([[techniques/
 
 ## Core principles
 
-**1. Every move has a motive.** Valid motives: *reveal* (show what was hidden), *follow* (keep a moving subject framed), *emphasise* (push in on what matters), *orient* (pull out to give context), *transition* (carry the viewer from one scene to the next). If you cannot name the motive, lock the camera.
+**1. Every move has a motive.** Valid motives: _reveal_ (show what was hidden), _follow_ (keep a moving subject framed), _emphasise_ (push in on what matters), _orient_ (pull out to give context), _transition_ (carry the viewer from one scene to the next). If you cannot name the motive, lock the camera.
 
 **2. Know the move vocabulary.**
 
-| Move | What it is | What it says |
-|---|---|---|
-| Push-in / dolly in | Camera travels toward subject | Focus, intimacy, importance rising |
-| Pull-out | Camera travels away | Context, isolation, ending |
-| Truck / track | Lateral travel | Survey, parallel journey; strong parallax |
-| Pedestal / crane | Vertical travel | Reveal scale, arrival |
-| Pan / tilt | Rotation in place | Scanning, following a gaze |
-| Orbit | Circle around subject | Inspection, object as hero (product shots) |
-| Zoom (FOV change) | Lens change, no travel | Flattens or deepens; feels artificial — use deliberately |
-| Dolly-zoom | Travel + opposite FOV change | Unease, revelation; use once, if ever |
+| Move               | What it is                    | What it says                                             |
+| ------------------ | ----------------------------- | -------------------------------------------------------- |
+| Push-in / dolly in | Camera travels toward subject | Focus, intimacy, importance rising                       |
+| Pull-out           | Camera travels away           | Context, isolation, ending                               |
+| Truck / track      | Lateral travel                | Survey, parallel journey; strong parallax                |
+| Pedestal / crane   | Vertical travel               | Reveal scale, arrival                                    |
+| Pan / tilt         | Rotation in place             | Scanning, following a gaze                               |
+| Orbit              | Circle around subject         | Inspection, object as hero (product shots)               |
+| Zoom (FOV change)  | Lens change, no travel        | Flattens or deepens; feels artificial — use deliberately |
+| Dolly-zoom         | Travel + opposite FOV change  | Unease, revelation; use once, if ever                    |
 
 Translation creates parallax (near objects move faster than far ones), which is what sells depth. Pans and zooms do not create parallax, which is why a zoom on a 3D scene looks like a 2D scale.
 
 **3. Shot size sets the relationship.** Wide shots establish place and scale; medium shots show the subject in context; close-ups isolate detail and texture. Sequences usually move wide → medium → close as understanding grows, then back out to resolve.
 
-**4. Focal length is a design choice.** In three.js, `PerspectiveCamera` takes a *vertical* field of view. Approximate full-frame equivalents: FOV 60° ≈ 21 mm (wide, distorted edges), 40° ≈ 33 mm (natural), 25° ≈ 54 mm (portrait-like), 15° ≈ 91 mm (compressed, product-shot flatness). Product hero shots look most premium at 20–30° with the camera pulled back; wide FOVs make products look cheap and bulbous.
+**4. Focal length is a design choice.** In three.js, `PerspectiveCamera` takes a _vertical_ field of view. Approximate full-frame equivalents: FOV 60° ≈ 21 mm (wide, distorted edges), 40° ≈ 33 mm (natural), 25° ≈ 54 mm (portrait-like), 15° ≈ 91 mm (compressed, product-shot flatness). Product hero shots look most premium at 20–30° with the camera pulled back; wide FOVs make products look cheap and bulbous.
 
 **5. Frame with composition rules.** Place the subject on thirds or dead centre with intent, leave lead room in the direction of motion, keep horizons level unless the tilt is the point (Dutch angle = unease). Composition rules from [[disciplines/composition-hierarchy]] apply to every frame of a move, not just the first and last.
 
@@ -45,19 +45,31 @@ Translation creates parallax (near objects move faster than far ones), which is 
 
 **7. Cut when the space changes; move when it continues.** A move implies continuous space and time. If the next idea is in a different place, cut (or use a match cut on shape or colour). Long chains of fly-throughs between unrelated scenes exhaust the viewer.
 
+## Reference values
+
+| Choice               | Value                                                                                            | Effect                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Wide lens            | 24–28 mm equivalent, about 65–75° vertical FOV in three.js                                       | Space, scale, slight distortion at edges; establishing shots |
+| Normal lens          | 40–50 mm, about 40–47° FOV                                                                       | Neutral, closest to the eye; product and interface scenes    |
+| Portrait / telephoto | 85–135 mm, about 15–25° FOV                                                                      | Compression, isolation of the subject, calm                  |
+| Shot length          | 2–4 s for cuts in a loop or reel; 6–10 s for a slow establishing move                            | Shorter feels urgent, longer contemplative                   |
+| Dolly speed          | Travel at most 10–20% of the frame per second for calm moves                                     | Faster reads as action and needs motion blur                 |
+| Easing for moves     | Ease in-out with long tails (e.g. cubic-bezier(0.65, 0, 0.35, 1)), or a critically damped spring | Cameras have mass; linear moves feel robotic                 |
+
+For converting lenses: vertical FOV = 2 · atan(sensor height / (2 · focal length)), with a 24 mm full-frame sensor height.
+
 ## Implementation
 
 **Path-based moves.** Define a camera path and a separate look-at target path, both as curves, and sample them by eased progress. Moving the target separately from the camera is what makes moves feel authored rather than orbited.
 
 ```js
 import * as THREE from 'three';
-const camPath = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 1.2, 8), new THREE.Vector3(2.5, 1.6, 5), new THREE.Vector3(1, 1.1, 2.6)]);
-const lookPath = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0.8, 0), new THREE.Vector3(0.3, 0.9, 0), new THREE.Vector3(0.4, 1, 0)]);
-const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;   // cubic in-out
+const camPath = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.2, 8), new THREE.Vector3(2.5, 1.6, 5), new THREE.Vector3(1, 1.1, 2.6)]);
+const lookPath = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.8, 0), new THREE.Vector3(0.3, 0.9, 0), new THREE.Vector3(0.4, 1, 0)]);
+const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2); // cubic in-out
 
-function placeCamera(camera, progress) {                // progress 0..1 from time or scroll
+function placeCamera(camera, progress) {
+  // progress 0..1 from time or scroll
   const p = ease(THREE.MathUtils.clamp(progress, 0, 1));
   camera.position.copy(camPath.getPointAt(p));
   camera.lookAt(lookPath.getPointAt(p));

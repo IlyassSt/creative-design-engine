@@ -8,6 +8,10 @@ avoid: [dashboard, desktop-app, ai-assistant]
 intensity: [2, 4]
 keywords: [halftone, halftone dots, zine, comic, newsprint, riso, screen print, ben-day]
 cost: low
+role: texture
+material: [print]
+a11y_risk: low
+conflicts: []
 related: [styles/risograph-print, styles/dithered-imagery, styles/duotone-imagery, styles/dot-matrix, techniques/image-treatment, techniques/svg-filters]
 ---
 

@@ -7,6 +7,10 @@ categories: [saas, ecommerce, portfolio, marketing, mobile-app, corporate, event
 intensity: [1, 4]
 keywords: [view transitions, page transition, shared element transition, startviewtransition, view-transition-name, mpa transition, route animation]
 cost: low
+role: motion
+material: []
+a11y_risk: low
+conflicts: []
 related: [motion/interface-motion, motion/shape-morphing, motion/reduced-motion, motion/easing-and-springs, techniques/scroll-driven-animations]
 ---
 

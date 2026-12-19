@@ -16,6 +16,7 @@ Every platform teaches its users a vocabulary: where the back action is, how a s
 ## Core principles
 
 **iOS and iPadOS (Apple Human Interface Guidelines).**
+
 - Navigation: tab bar at the bottom for 3–5 top-level destinations; navigation stacks with a back button at top leading; swipe from the left edge goes back and must not be overridden. Modal sheets for focused tasks, dismissible by swipe-down unless there is unsaved data.
 - Typography: San Francisco system font with Dynamic Type text styles (Body is 17pt at default size); layouts must adapt to the largest accessibility sizes.
 - Targets: at least 44×44pt.
@@ -24,25 +25,41 @@ Every platform teaches its users a vocabulary: where the back action is, how a s
 - Safe areas, the home indicator and the Dynamic Island must not be covered by interactive content.
 
 **Android (Material 3).**
+
 - Navigation: navigation bar (3–5 destinations) on compact widths, navigation rail on medium, navigation drawer or rail on expanded; system back and predictive back gesture must work correctly.
 - Targets: at least 48×48dp.
 - Color: dynamic color (Material You) derives tonal palettes from the user's wallpaper; apps can adopt it or use a brand scheme. Roles such as `primary`, `onPrimary`, `surfaceContainer` map neatly to semantic tokens.
 - Typography: type scale roles (display, headline, title, body, label) in sp units so user font scaling applies.
 - Components: top app bars, FABs for the single primary action, bottom sheets, snackbars for brief feedback with optional action.
 
-**Material 3 Expressive — when it fits.** M3 Expressive adds bolder shape morphing, emphasized type, more color contrast and spring-based motion. Its motion system splits springs into *spatial* (position, size; may overshoot) and *effects* (color, opacity; no overshoot). Reference values (damping ratio / stiffness): Expressive spatial fast 0.6/800, default 0.8/380, slow 0.8/200; Standard spatial 0.9/1400, 0.9/700, 0.9/300; effects 1.0 with 3800/1600/800. Expressive suits consumer, social, creative, media and playful utility apps where emotional engagement and moment-to-moment delight matter. Google's own research notes it is not right for every context: banking, healthcare, enterprise data tools and other trust- or precision-heavy products are better served by the Standard scheme or a restrained subset (e.g. expressive shape on a hero element only). Choose per product, not per trend.
+**Material 3 Expressive — when it fits.** M3 Expressive adds bolder shape morphing, emphasized type, more color contrast and spring-based motion. Its motion system splits springs into _spatial_ (position, size; may overshoot) and _effects_ (color, opacity; no overshoot). Reference values (damping ratio / stiffness): Expressive spatial fast 0.6/800, default 0.8/380, slow 0.8/200; Standard spatial 0.9/1400, 0.9/700, 0.9/300; effects 1.0 with 3800/1600/800. Expressive suits consumer, social, creative, media and playful utility apps where emotional engagement and moment-to-moment delight matter. Google's own research notes it is not right for every context: banking, healthcare, enterprise data tools and other trust- or precision-heavy products are better served by the Standard scheme or a restrained subset (e.g. expressive shape on a hero element only). Choose per product, not per trend.
 
 **Desktop (macOS and Windows).**
+
 - macOS: menu bar holds all commands with standard shortcuts (⌘C, ⌘, for Settings, ⌘W, ⌘Q); window controls top-left; toolbars and sidebars with source lists; sheets attached to windows; primary dialog button on the right.
 - Windows (Fluent): title bar controls top-right; commands in the app's command bar or menus; Ctrl-based shortcuts; primary dialog button on the left of the pair ("Save" then "Cancel"); Mica/Acrylic materials for app backgrounds rather than content.
 - Both: right-click context menus, keyboard-first operation, multi-selection with modifier keys, resizable windows with sensible minimum sizes, respect for system accent color, dark mode, high contrast and reduced motion. Cross-platform frameworks (Electron, Tauri) should adapt shortcuts (Cmd vs Ctrl) and button order per OS.
 
 **Web.**
+
 - Links navigate, buttons act. Links open in the same tab unless there is a strong reason; middle-click and Cmd/Ctrl+click must work (use real `<a href>`).
 - Logo top-left links home; primary navigation at top or left; footer for utility and legal links; search with a magnifier icon and `/` or Cmd/Ctrl+K shortcuts in apps.
 - Back button works with client-side routing (update history); scroll position is restored; URLs are shareable states.
 - Native form controls and browser features (autofill, password managers, spellcheck, find-in-page, text selection, zoom) are not disabled.
 - Underlined text is a link; blue underlined text is still the most recognisable link treatment.
+
+## Reference measurements
+
+| Measure                   | iOS / iPadOS                               | Android (Material 3)                                 | Web and desktop                                                         |
+| ------------------------- | ------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------- |
+| Minimum touch target      | 44 × 44 pt                                 | 48 × 48 dp                                           | 24 × 24 CSS px minimum (WCAG 2.2 SC 2.5.8); 44 px recommended for touch |
+| Default body text         | 17 pt (Dynamic Type "Body")                | 16 sp (Body Large) / 14 sp (Body Medium)             | 16–18 px; never below 14 px for reading text                            |
+| Top navigation            | 44 pt navigation bar (large titles taller) | 64 dp top app bar                                    | 56–72 px header on desktop web                                          |
+| Bottom navigation         | 49 pt tab bar (plus home-indicator inset)  | 80 dp navigation bar                                 | —                                                                       |
+| Spacing grid              | 8 pt rhythm, 16–20 pt side margins         | 4 dp base, 16 dp margins on phones, 24 dp on tablets | 4 or 8 px base; 16–24 px phone margins, 32–80 px desktop                |
+| Pointer targets (desktop) | —                                          | —                                                    | 24–32 px rows and controls; shortcuts for every frequent action         |
+
+Values support layout decisions; always respect the user's text-size setting (Dynamic Type, Android font scale, browser zoom to 200%) rather than locking sizes.
 
 ## Application by context
 

@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 4]
 keywords: [duotone, two tone, gradient map, color overlay, tinted photos, monotone, brand photography, image tint]
 cost: none
+role: image
+material: [photographic, print]
+a11y_risk: low
+conflicts: []
 related: [styles/risograph-print, styles/halftone, styles/monochrome-landscapes, styles/grainy-gradients, techniques/image-treatment, techniques/svg-filters, disciplines/color, disciplines/design-tokens]
 ---
 

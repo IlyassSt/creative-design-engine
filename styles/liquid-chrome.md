@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, desktop-app, ai-assistant, mobile-app]
 intensity: [3, 5]
 keywords: [liquid chrome, chrome, mercury, liquid metal, metallic, y2k, molten, mirror, reflective, chrome type]
 cost: high
+role: material
+material: [metal-chrome]
+a11y_risk: medium
+conflicts: []
 related: [styles/iridescent-3d, styles/lens-distortion, styles/thermal-gradients, techniques/three-d-scenes, techniques/shader-backgrounds, techniques/svg-filters, techniques/webgpu]
 ---
 

@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, desktop-app, ai-assistant]
 intensity: [3, 5]
 keywords: [lens distortion, fisheye, barrel distortion, chromatic aberration, refraction, magnifier, bulge, warp, rgb split]
 cost: medium
+role: image
+material: [optical-glass]
+a11y_risk: high
+conflicts: [techniques/image-filled-typography, motion/kinetic-typography]
 related: [styles/fluted-glass, styles/water-caustics, styles/blurred-photography, styles/scanline-crt, techniques/shader-backgrounds, techniques/svg-filters, techniques/three-d-scenes, motion/reduced-motion]
 ---
 

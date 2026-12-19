@@ -7,6 +7,10 @@ categories: [immersive-3d, motion-graphics, portfolio, marketing, dashboard, sto
 intensity: [3, 5]
 keywords: [webgpu, wgsl, compute shader, gpu particles, simulation, webgpurenderer, tsl, gpu compute]
 cost: high
+role: rendering
+material: []
+a11y_risk: medium
+conflicts: []
 related: [techniques/three-d-scenes, techniques/shader-backgrounds, techniques/canvas-2d, disciplines/data-visualization, motion/reduced-motion]
 ---
 

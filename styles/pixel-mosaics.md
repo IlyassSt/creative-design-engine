@@ -8,6 +8,10 @@ avoid: [corporate, dashboard]
 intensity: [2, 5]
 keywords: [pixel art, pixelated, mosaic, 8-bit, 16-bit, retro game, pixelate transition, blocky, tiles]
 cost: low
+role: image
+material: [digital-retro]
+a11y_risk: medium
+conflicts: []
 related: [styles/dot-matrix, styles/dithered-imagery, styles/ascii-art, styles/scanline-crt, styles/halftone, techniques/canvas-2d, techniques/image-treatment]
 ---
 

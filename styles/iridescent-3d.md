@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, desktop-app, ai-assistant]
 intensity: [3, 5]
 keywords: [iridescent, holographic, thin film, pearlescent, soap bubble, rainbow sheen, chromatic 3d, holo foil, opal]
 cost: high
+role: material
+material: [metal-chrome, optical-glass]
+a11y_risk: medium
+conflicts: []
 related: [styles/liquid-chrome, styles/thermal-gradients, styles/grainy-gradients, techniques/three-d-scenes, techniques/shader-backgrounds, techniques/webgpu, disciplines/color]
 ---
 

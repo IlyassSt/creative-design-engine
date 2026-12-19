@@ -8,6 +8,10 @@ avoid: [dashboard, desktop-app]
 intensity: [2, 4]
 keywords: [risograph, riso, zine, spot color, overprint, misregistration, screen print, indie print, two color print]
 cost: low
+role: texture
+material: [print, craft]
+a11y_risk: low
+conflicts: []
 related: [styles/halftone, styles/duotone-imagery, styles/grainy-gradients, styles/paper-textures, styles/noise-textures, techniques/image-treatment, techniques/svg-filters, disciplines/color]
 ---
 

@@ -8,6 +8,10 @@ avoid: [dashboard, corporate, saas, desktop-app, ai-assistant]
 intensity: [2, 4]
 keywords: [felt, fabric, wool, textile, fuzzy, stop motion, handmade, craft, tactile]
 cost: low
+role: surface
+material: [craft, natural]
+a11y_risk: low
+conflicts: []
 related: [styles/paper-textures, styles/noise-textures, styles/grass-textures, techniques/three-d-scenes, techniques/image-treatment, disciplines/color]
 ---
 

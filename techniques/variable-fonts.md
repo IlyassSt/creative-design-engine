@@ -7,6 +7,10 @@ categories: [all]
 intensity: [0, 5]
 keywords: [variable font, font axes, wght, opsz, font-variation-settings, responsive typography, font loading, variable type animation]
 cost: low
+role: type
+material: []
+a11y_risk: low
+conflicts: []
 related: [disciplines/typography, motion/kinetic-typography, disciplines/responsive-layout, disciplines/design-tokens, disciplines/accessibility]
 ---
 

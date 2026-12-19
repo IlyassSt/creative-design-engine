@@ -8,6 +8,10 @@ avoid: []
 intensity: [1, 3]
 keywords: [noise, noise texture, grain, film grain, texture overlay, banding, tactile]
 cost: low
+role: texture
+material: [atmospheric, print]
+a11y_risk: low
+conflicts: []
 related: [styles/grainy-gradients, styles/paper-textures, styles/dithered-imagery, techniques/svg-filters, techniques/image-treatment, disciplines/color]
 ---
 

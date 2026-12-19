@@ -8,6 +8,10 @@ avoid: [dashboard, desktop-app]
 intensity: [1, 3]
 keywords: [paper, paper texture, kraft, newsprint, recycled paper, stationery, print feel, deckled]
 cost: low
+role: surface
+material: [print, craft]
+a11y_risk: low
+conflicts: []
 related: [styles/noise-textures, styles/halftone, styles/risograph-print, styles/felt-textures, disciplines/typography, techniques/image-treatment]
 ---
 

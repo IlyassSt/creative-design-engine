@@ -7,6 +7,10 @@ categories: [marketing, portfolio, storytelling, event-platform, ecommerce, moti
 intensity: [1, 5]
 keywords: [svg filter, feturbulence, displacement map, duotone, grain, gooey effect, color matrix, distortion]
 cost: medium
+role: rendering
+material: []
+a11y_risk: low
+conflicts: []
 related: [techniques/image-treatment, techniques/shader-backgrounds, motion/shape-morphing, styles/duotone-imagery, styles/noise-textures, styles/halftone, styles/risograph-print]
 ---
 

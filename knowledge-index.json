@@ -409,6 +409,59 @@
       "tokens": 1818
     },
     {
+      "id": "disciplines/editorial-composition",
+      "type": "discipline",
+      "title": "Editorial composition",
+      "summary": "Magazine-grade page making on the web: typographic scale contrast, asymmetric grids, image-text relationships, pacing across a scroll, pull quotes, captions and folios, adapted to responsive layouts.",
+      "path": "disciplines/editorial-composition.md",
+      "categories": [
+        "storytelling",
+        "marketing",
+        "portfolio",
+        "corporate",
+        "event-platform",
+        "ecommerce"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "explore",
+        "specify",
+        "review",
+        "refine",
+        "recreate"
+      ],
+      "intensity": null,
+      "keywords": [
+        "editorial",
+        "editorial layout",
+        "magazine layout",
+        "editorial design",
+        "pull quote",
+        "drop cap",
+        "asymmetric grid",
+        "long-form layout",
+        "art-directed article",
+        "pacing",
+        "captions"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/typography",
+        "disciplines/grid-systems",
+        "disciplines/composition-hierarchy",
+        "disciplines/spacing-rhythm",
+        "methodologies/art-direction",
+        "templates/prompts/editorial-composition",
+        "techniques/image-filled-typography",
+        "techniques/photographic-collage"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1614
+    },
+    {
       "id": "disciplines/grid-systems",
       "type": "discipline",
       "title": "Grid systems",
@@ -625,7 +678,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2068
+      "tokens": 2529
     },
     {
       "id": "disciplines/responsive-layout",
@@ -894,7 +947,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1840
+      "tokens": 2458
     },
     {
       "id": "methodologies/procedural-motion-engineering",
@@ -980,6 +1033,91 @@
       "requires": [],
       "size": null,
       "tokens": 2162
+    },
+    {
+      "id": "methodologies/technique-combination",
+      "type": "methodology",
+      "title": "Technique combination and creative directions",
+      "summary": "How to judge whether styles and techniques belong together (role, material, intensity, complexity, accessibility and performance cost, conflicts) and how to build two or three directions that differ in idea, not just in colour.",
+      "path": "methodologies/technique-combination.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "refine",
+        "explore",
+        "review"
+      ],
+      "intensity": null,
+      "keywords": [
+        "combine techniques",
+        "technique combination",
+        "style combination",
+        "compatibility",
+        "coherent",
+        "creative directions",
+        "design directions",
+        "explore directions",
+        "mix styles",
+        "stack effects"
+      ],
+      "cost": null,
+      "related": [
+        "core/evaluation",
+        "core/intensity-model",
+        "workflows/explore-directions",
+        "methodologies/design-critique",
+        "techniques/image-filled-typography",
+        "techniques/photographic-collage",
+        "styles/paper-textures",
+        "styles/blueprint-grids"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1966
+    },
+    {
+      "id": "methodologies/visual-quality-assurance",
+      "type": "methodology",
+      "title": "Visual quality assurance",
+      "summary": "A repeatable pass before handover: screenshots at fixed viewports, automated layout, accessibility and motion checks, performance budgets, platform-pinned visual regression, and human review of what tools cannot judge.",
+      "path": "methodologies/visual-quality-assurance.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "review",
+        "audit",
+        "refine",
+        "design",
+        "redesign",
+        "motion-production"
+      ],
+      "intensity": null,
+      "keywords": [
+        "visual qa",
+        "quality assurance",
+        "visual regression",
+        "screenshot testing",
+        "playwright",
+        "baseline",
+        "contact sheet",
+        "lighthouse",
+        "axe",
+        "performance budget"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/design-critique",
+        "core/evaluation",
+        "workflows/review-screenshots",
+        "workflows/audit-project",
+        "disciplines/accessibility",
+        "motion/reduced-motion",
+        "motion/deterministic-rendering"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1739
     },
     {
       "id": "methodologies/visual-specification-engineering",
@@ -1077,7 +1215,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1511
+      "tokens": 1531
     },
     {
       "id": "styles/blueprint-grids",
@@ -1122,7 +1260,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1765
+      "tokens": 1782
     },
     {
       "id": "styles/blurred-photography",
@@ -1176,7 +1314,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1604
+      "tokens": 1623
     },
     {
       "id": "styles/cloudy-skies",
@@ -1225,7 +1363,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1573
+      "tokens": 1592
     },
     {
       "id": "styles/dithered-imagery",
@@ -1274,7 +1412,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1828
+      "tokens": 1847
     },
     {
       "id": "styles/dot-matrix",
@@ -1320,7 +1458,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1601
+      "tokens": 1622
     },
     {
       "id": "styles/duotone-imagery",
@@ -1370,7 +1508,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1645
+      "tokens": 1663
     },
     {
       "id": "styles/felt-textures",
@@ -1420,7 +1558,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1702
+      "tokens": 1719
     },
     {
       "id": "styles/fluted-glass",
@@ -1465,7 +1603,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1895
+      "tokens": 1913
     },
     {
       "id": "styles/grainy-gradients",
@@ -1511,7 +1649,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1890
+      "tokens": 1907
     },
     {
       "id": "styles/grass-textures",
@@ -1561,7 +1699,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1810
+      "tokens": 1825
     },
     {
       "id": "styles/halftone",
@@ -1608,7 +1746,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1839
+      "tokens": 1855
     },
     {
       "id": "styles/impressionist-paintings",
@@ -1654,7 +1792,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1741
+      "tokens": 1757
     },
     {
       "id": "styles/iridescent-3d",
@@ -1705,7 +1843,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1605
+      "tokens": 1627
     },
     {
       "id": "styles/lens-distortion",
@@ -1757,7 +1895,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1662
+      "tokens": 1694
     },
     {
       "id": "styles/liquid-chrome",
@@ -1810,7 +1948,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1671
+      "tokens": 1689
     },
     {
       "id": "styles/monochrome-landscapes",
@@ -1858,7 +1996,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1662
+      "tokens": 1681
     },
     {
       "id": "styles/noise-textures",
@@ -1902,7 +2040,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2040
+      "tokens": 2059
     },
     {
       "id": "styles/paper-textures",
@@ -1948,7 +2086,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1782
+      "tokens": 1799
     },
     {
       "id": "styles/pixel-mosaics",
@@ -1996,7 +2134,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1446
+      "tokens": 1463
     },
     {
       "id": "styles/risograph-print",
@@ -2045,7 +2183,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1619
+      "tokens": 1636
     },
     {
       "id": "styles/scanline-crt",
@@ -2097,7 +2235,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1593
+      "tokens": 1624
     },
     {
       "id": "styles/stippled-gradients",
@@ -2143,7 +2281,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1629
+      "tokens": 1644
     },
     {
       "id": "styles/thermal-gradients",
@@ -2192,7 +2330,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1855
+      "tokens": 1872
     },
     {
       "id": "styles/topographic-lines",
@@ -2239,7 +2377,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1700
+      "tokens": 1719
     },
     {
       "id": "styles/water-caustics",
@@ -2288,7 +2426,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1852
+      "tokens": 1873
     },
     {
       "id": "techniques/canvas-2d",
@@ -2332,7 +2470,54 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2003
+      "tokens": 2017
+    },
+    {
+      "id": "techniques/image-filled-typography",
+      "type": "technique",
+      "title": "Image-filled typography and animated masks",
+      "summary": "Filling letterforms with photography, video or texture, and revealing content through animated masks (CSS mask, clip-path, SVG masks, scroll-linked mask position), with contrast, selection and reduced-motion handling.",
+      "path": "techniques/image-filled-typography.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "ecommerce",
+        "event-platform",
+        "motion-graphics"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "image-filled typography",
+        "image in text",
+        "video in text",
+        "text mask",
+        "knockout type",
+        "background-clip text",
+        "mask-image",
+        "animated mask",
+        "clip-path reveal",
+        "masked reveal"
+      ],
+      "cost": "medium",
+      "related": [
+        "disciplines/typography",
+        "techniques/image-treatment",
+        "techniques/svg-filters",
+        "techniques/scroll-driven-animations",
+        "motion/kinetic-typography",
+        "motion/scroll-choreography",
+        "styles/monochrome-landscapes",
+        "core/evaluation"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2215
     },
     {
       "id": "techniques/image-treatment",
@@ -2378,7 +2563,55 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1913
+      "tokens": 1927
+    },
+    {
+      "id": "techniques/photographic-collage",
+      "type": "technique",
+      "title": "Photographic collage and spatial depth",
+      "summary": "Composing cut-out photographs, paper, type and texture into layered collages with believable depth: cut quality, shadows, grading to unify sources, parallax planes and CSS 3D, with accessible reading order and controlled motion.",
+      "path": "techniques/photographic-collage.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "ecommerce",
+        "motion-graphics"
+      ],
+      "avoid": [],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "collage",
+        "photo collage",
+        "cut-out",
+        "cutout",
+        "layered photography",
+        "spatial depth",
+        "parallax layers",
+        "paper cut",
+        "scrapbook",
+        "mixed media",
+        "depth planes"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/image-treatment",
+        "styles/paper-textures",
+        "styles/halftone",
+        "styles/risograph-print",
+        "motion/camera-language",
+        "motion/scroll-choreography",
+        "techniques/three-d-scenes",
+        "disciplines/composition-hierarchy"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1825
     },
     {
       "id": "techniques/scroll-driven-animations",
@@ -2421,7 +2654,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1963
+      "tokens": 1978
     },
     {
       "id": "techniques/shader-backgrounds",
@@ -2465,7 +2698,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2171
+      "tokens": 2187
     },
     {
       "id": "techniques/svg-filters",
@@ -2509,7 +2742,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2028
+      "tokens": 2042
     },
     {
       "id": "techniques/three-d-scenes",
@@ -2553,7 +2786,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2029
+      "tokens": 2044
     },
     {
       "id": "techniques/variable-fonts",
@@ -2590,7 +2823,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1818
+      "tokens": 1831
     },
     {
       "id": "techniques/view-transitions",
@@ -2633,7 +2866,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1881
+      "tokens": 1895
     },
     {
       "id": "techniques/webgpu",
@@ -2675,7 +2908,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2385
+      "tokens": 2400
     },
     {
       "id": "motion/audiovisual-sync",
@@ -2771,7 +3004,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1975
+      "tokens": 2501
     },
     {
       "id": "motion/deterministic-rendering",
@@ -2864,7 +3097,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2155
+      "tokens": 2575
     },
     {
       "id": "motion/interface-motion",
@@ -2964,7 +3197,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1843
+      "tokens": 1857
     },
     {
       "id": "motion/reduced-motion",
@@ -3059,7 +3292,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1851
+      "tokens": 1866
     },
     {
       "id": "motion/shape-morphing",
@@ -3107,7 +3340,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1780
+      "tokens": 1794
     },
     {
       "id": "workflows/audit-project",
@@ -3215,7 +3448,7 @@
       ],
       "requires": [],
       "size": "small",
-      "tokens": 814
+      "tokens": 944
     },
     {
       "id": "workflows/establish-design-system",
@@ -3270,7 +3503,7 @@
       ],
       "requires": [],
       "size": "major",
-      "tokens": 964
+      "tokens": 1080
     },
     {
       "id": "workflows/generate-specification",
@@ -3930,6 +4163,43 @@
       "requires": [],
       "size": null,
       "tokens": 961
+    },
+    {
+      "id": "templates/prompts/visual-layer",
+      "type": "prompt",
+      "title": "Parameterised visual layer",
+      "summary": "Prompt for one self-contained, stack-agnostic visual layer (background, hero effect, 3D scene, transition) with named parameters, a performance budget, static and reduced-motion states, progressive loading and stack translation notes.",
+      "path": "templates/prompts/visual-layer.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "ecommerce",
+        "event-platform",
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "explore",
+        "learn-technique",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "methodologies/visual-specification-engineering",
+        "techniques/shader-backgrounds",
+        "techniques/three-d-scenes",
+        "techniques/image-filled-typography",
+        "motion/reduced-motion",
+        "methodologies/visual-quality-assurance"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1121
     },
     {
       "id": "templates/prompts/visual-recreation",

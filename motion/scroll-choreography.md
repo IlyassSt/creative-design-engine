@@ -7,6 +7,10 @@ categories: [marketing, storytelling, portfolio, event-platform, ecommerce, imme
 intensity: [2, 5]
 keywords: [scroll animation, scrollytelling, parallax, pinned section, scrolltrigger, scroll reveal, smooth scroll, lenis]
 tasks: [design, motion, specify, redesign, refine, review]
+role: motion
+material: []
+a11y_risk: medium
+conflicts: []
 related: [techniques/scroll-driven-animations, motion/camera-language, motion/reduced-motion, motion/kinetic-typography, disciplines/accessibility, techniques/three-d-scenes]
 ---
 

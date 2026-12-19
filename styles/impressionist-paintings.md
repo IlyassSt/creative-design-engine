@@ -8,6 +8,10 @@ avoid: [dashboard, saas, desktop-app]
 intensity: [2, 4]
 keywords: [impressionist, painterly, brushstroke, oil painting, monet, watercolor, painted background]
 cost: medium
+role: image
+material: [painterly]
+a11y_risk: low
+conflicts: []
 related: [styles/paper-textures, styles/grainy-gradients, styles/cloudy-skies, styles/blurred-photography, techniques/image-treatment, techniques/shader-backgrounds, disciplines/color]
 ---
 

@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 3]
 keywords: [topographic, topography, contour lines, contours, terrain, elevation map, isolines, map pattern, expedition, hiking]
 cost: low
+role: structure
+material: [technical, natural]
+a11y_risk: low
+conflicts: []
 related: [styles/blueprint-grids, styles/monochrome-landscapes, techniques/svg-filters, techniques/canvas-2d, techniques/shader-backgrounds, disciplines/data-visualization]
 ---
 

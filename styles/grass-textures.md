@@ -8,6 +8,10 @@ avoid: [dashboard, saas, corporate, desktop-app, ai-assistant]
 intensity: [3, 5]
 keywords: [grass, meadow, field, lawn, wind, nature, blades, foliage, stylized grass]
 cost: high
+role: surface
+material: [natural]
+a11y_risk: low
+conflicts: []
 related: [techniques/three-d-scenes, techniques/shader-backgrounds, styles/cloudy-skies, styles/felt-textures, motion/reduced-motion, techniques/webgpu]
 ---
 

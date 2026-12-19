@@ -8,6 +8,10 @@ avoid: [dashboard]
 intensity: [1, 4]
 keywords: [stipple, stippling, pointillism, dotwork, engraving, scattered dots, sand texture, dot gradient]
 cost: low
+role: surface
+material: [print]
+a11y_risk: low
+conflicts: []
 related: [styles/halftone, styles/grainy-gradients, styles/noise-textures, styles/dithered-imagery, styles/paper-textures, techniques/svg-filters, techniques/canvas-2d]
 ---
 
