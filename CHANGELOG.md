@@ -10,7 +10,7 @@ First public release.
 
 - **Skill:** `SKILL.md` router using only Agent Skills spec fields. Works offline, with a manual routing table for agents without Node.
 - **Decision engine:** `creative route` classifies briefs into 13 project categories, 16 task kinds, 4 sizes and a 0–5 creative intensity. It explains every module it loads, flags ambiguity and intensity conflicts, recommends one resource per functional role and suggests technique candidates.
-- **Generic-AI detection:** `creative audit` reports a *template likelihood* from distinct generated-UI tells: purple gradients, gradient text, glow shadows, glass, radius inflation, emoji icons, default-only typefaces, reveal-on-every-scroll, template copy and placeholder content. Every full prompt bans these defaults and requires a distinctiveness test: three decisions that make the design belong to this product.
+- **Generic-AI detection:** `creative audit` reports a _template likelihood_ from distinct generated-UI tells: purple gradients, gradient text, glow shadows, glass, radius inflation, emoji icons, default-only typefaces, reveal-on-every-scroll, template copy and placeholder content. Every full prompt bans these defaults and requires a distinctiveness test: three decisions that make the design belong to this product.
 - **Knowledge base:** 99 validated modules.
   - 4 core and 3 intelligence modules
   - 13 disciplines, 6 methodologies (including Visual Specification Engineering and Procedural Motion Engineering), 9 motion modules and 9 techniques
