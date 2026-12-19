@@ -29,6 +29,20 @@ Any file in `benchmarks/holdout/` is treated as a holdout whatever its `holdout`
   - **Task ambiguity.** "Checkout flow for…" routed to the quick-fix task because a short brief with no task keyword looked micro.
 - **Phase 2 (2026-12-19).** All five Phase 1 holdouts became tuned scenarios, because their details had been seen. 17 new holdouts were written and committed before the Phase 2 router work. They cover unfamiliar briefs, several categories at once, intensity per surface, conflicting requirements and low-confidence fallback. The baseline on the new set before any Phase 2 router change was **75%**; tuned was 96% (31 scenarios).
 
+## Phase 2 router changes and result
+
+Changes, all domain-general:
+- **Surfaces** (`intelligence/surfaces.json`). Each surface has its own intensity envelope. Mood words count in the clause that names a surface; brand mood lifts only expressive surfaces; audience constraints apply everywhere.
+- **Multiple categories.** Alternates within half the top score, plus categories implied by named surfaces. Screen words are discounted when several screens are named.
+- **Nested keywords** ("app" inside "mobile app") no longer double-count.
+- **Term-similarity fallback** when no keyword matches, capped at confidence 0.35, plus clarifying questions when confidence is low.
+- **Broader audience and time-critical constraint lists:** assistive technology, older and younger audiences, high-stakes professional roles.
+- **Repository evidence:** route folders and `creative-direction.json` surfaces.
+
+Result, from the same 17 sealed holdouts with no details revealed: **75% → 86%**. Tuned: 96% → 99% (31 scenarios).
+
+**Author bias, stated plainly:** the person who wrote the new constraint lists had also written the holdout briefs, and some terms in those lists appear in holdout wording, such as words for older audiences, time-critical roles and assistive technology. The lists were written as general domain vocabulary, and holdout results stayed sealed throughout. Even so, treat 86% as optimistic. An independent holdout set written by someone else is the next step.
+
 ## Limits
 
 - The same author wrote the router and the holdouts. Sealing prevents tuning on results; it does not remove author bias in which briefs come to mind. Holdouts contributed by other people are the best fix: see [CONTRIBUTING.md](../CONTRIBUTING.md).

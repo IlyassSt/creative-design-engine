@@ -1,0 +1,150 @@
+{
+  "$comment": "Surfaces inside a project, each with its own creative-intensity envelope. A loud brand does not make its checkout loud: aesthetic mood words apply to the clause that names a surface, and brand-level mood only lifts expressive surfaces. Audience constraints (clinicians, children, assistive technology) apply to every surface. See core/intensity-model.",
+  "version": 1,
+  "surfaces": [
+    {
+      "id": "marketing",
+      "name": "Marketing or launch page",
+      "expressive": true,
+      "category": "marketing",
+      "intensity": {
+        "default": 3,
+        "min": 1,
+        "max": 5
+      },
+      "keywords": [
+        "landing page",
+        "launch page",
+        "homepage",
+        "home page",
+        "campaign page",
+        "campaign site",
+        "marketing site",
+        "marketing page",
+        "waitlist",
+        "pricing page",
+        "drop page",
+        "splash page",
+        "microsite",
+        "product page"
+      ],
+      "repo": ["(marketing)", "marketing", "landing", "home", "campaign", "pricing"]
+    },
+    {
+      "id": "announcement",
+      "name": "Announcement film or reveal",
+      "expressive": true,
+      "category": "motion-graphics",
+      "intensity": {
+        "default": 4,
+        "min": 3,
+        "max": 5
+      },
+      "keywords": [
+        "announcement film",
+        "launch film",
+        "launch video",
+        "teaser",
+        "trailer",
+        "keynote video",
+        "release video",
+        "product announcement",
+        "sizzle reel",
+        "reveal video"
+      ],
+      "repo": ["announcement", "keynote", "teaser"]
+    },
+    {
+      "id": "dashboard",
+      "name": "Operational dashboard",
+      "expressive": false,
+      "category": "dashboard",
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
+      "keywords": ["dashboard", "reporting", "admin panel", "admin console", "control room", "monitoring", "back office", "back-office", "analytics view", "ops console"],
+      "repo": ["dashboard", "admin", "reports", "analytics", "console"]
+    },
+    {
+      "id": "app",
+      "name": "Core product screens",
+      "expressive": false,
+      "category": null,
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 3
+      },
+      "keywords": ["in-app", "app screens", "main app", "core product", "editor view"],
+      "repo": ["(app)", "app", "workspace", "editor"],
+      "inherit": true
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding and first run",
+      "expressive": false,
+      "category": "saas",
+      "intensity": {
+        "default": 2,
+        "min": 1,
+        "max": 3
+      },
+      "keywords": ["onboarding", "first-run", "first run", "welcome flow", "setup wizard", "sign-up flow", "signup flow", "getting started"],
+      "repo": ["onboarding", "welcome", "setup", "get-started"]
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout and payment",
+      "expressive": false,
+      "category": "ecommerce",
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
+      "keywords": ["checkout", "cart", "basket", "payment", "order form", "billing page"],
+      "repo": ["checkout", "cart", "basket", "payment", "billing"]
+    },
+    {
+      "id": "settings",
+      "name": "Settings and account",
+      "expressive": false,
+      "category": "saas",
+      "intensity": {
+        "default": 0,
+        "min": 0,
+        "max": 1
+      },
+      "keywords": ["settings", "preferences", "account page", "profile settings", "permissions page"],
+      "repo": ["settings", "account", "preferences", "profile"]
+    },
+    {
+      "id": "forms",
+      "name": "Forms and applications",
+      "expressive": false,
+      "category": null,
+      "intensity": {
+        "default": 0,
+        "min": 0,
+        "max": 1
+      },
+      "keywords": ["form", "application form", "registration form", "claim form", "tax return", "questionnaire"],
+      "repo": ["forms", "apply", "register"]
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation and help",
+      "expressive": false,
+      "category": null,
+      "intensity": {
+        "default": 1,
+        "min": 0,
+        "max": 2
+      },
+      "keywords": ["documentation", "docs", "help center", "help centre", "knowledge base", "api reference"],
+      "repo": ["docs", "documentation", "help", "guides"]
+    }
+  ]
+}

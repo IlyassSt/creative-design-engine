@@ -76,3 +76,69 @@ test('benchmarks: tuned scenarios pass the gate', () => {
   const { summary } = runBenchmarks();
   assert.ok(summary.pass, JSON.stringify(summary));
 });
+
+test('surfaces: one project, different intensities per screen', () => {
+  const r = route('SaaS product: an expressive landing page, the operational dashboard, the onboarding experience and a cinematic product announcement film');
+  const level = Object.fromEntries(r.surfaces.map((s) => [s.surface, s.intensity]));
+  assert.deepEqual(level, { marketing: 4, dashboard: 1, onboarding: 2, announcement: 5 });
+  assert.ok(r.flags.includes('multi-surface'));
+  // A loud brand does not make its checkout loud.
+  const shop = route('Checkout flow for a sneaker store whose brand is loud and playful');
+  assert.ok(shop.intensity.value <= 2, `checkout at ${shop.intensity.value}`);
+  assert.ok(ids(shop).includes('disciplines/interaction-design'));
+});
+
+test('categories: a project can belong to several', () => {
+  const r = route('Conference website with ticket checkout and a speaker dashboard');
+  const cats = r.categories.map((c) => c.id);
+  assert.equal(cats[0], 'event-platform');
+  assert.ok(cats.includes('ecommerce') && cats.includes('dashboard'), cats.join(','));
+});
+
+test('unfamiliar briefs: low confidence and clarifying questions, not a confident guess', () => {
+  const r = route("Help with my uncle's thing");
+  assert.equal(r.category, null);
+  assert.ok(r.flags.includes('low-confidence'));
+  assert.ok(r.questions.length >= 2 && r.questions.length <= 3);
+  assert.ok(r.intensity.value === 2, 'conservative default intensity');
+});
+
+test('similarity fallback ranks by shared domain terms and explains itself', async () => {
+  const { similarCategories } = await import('../../lib/similarity.mjs');
+  const cats = [
+    { id: 'garden', name: 'Garden', description: 'plants soil seeds harvest allotment compost', signals: { keywords: [] } },
+    { id: 'harbour', name: 'Harbour', description: 'boats tides moorings ferry pier', signals: { keywords: [] } },
+  ];
+  const [best] = similarCategories('Booking moorings for boats when the tides allow', cats);
+  assert.equal(best.id, 'harbour');
+  assert.ok(best.shared.includes('mooring') || best.shared.includes('moorings'));
+});
+
+test('repository evidence: route folders become surfaces', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { routeSurfaces } = await import('../../lib/detect.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-surf-'));
+  for (const d of ['app/(marketing)', 'app/dashboard/reports', 'app/checkout']) fs.mkdirSync(path.join(dir, d), { recursive: true });
+  assert.deepEqual(
+    routeSurfaces(dir)
+      .map((s) => s.id)
+      .sort(),
+    ['checkout', 'dashboard', 'marketing'],
+  );
+  const r = route('Refresh the product', { profile: { route_surfaces: routeSurfaces(dir) } });
+  assert.equal(r.surfaces.find((s) => s.surface === 'dashboard').intensity, 1);
+});
+
+test('context size: module loading stays within budget for every scenario', async () => {
+  const fs = await import('node:fs');
+  const { loadScenarios } = await import('../../lib/benchmark.mjs');
+  // Ceilings sit ~15% above Phase 2 maxima; raising them needs a reason in the changelog.
+  const ceiling = { micro: 3200, small: 10500, standard: 21500, major: 31000 };
+  for (const s of loadScenarios()) {
+    const r = route(s.brief);
+    assert.ok(r.token_budget <= ceiling[r.size], `${s.id}: ${r.token_budget} tokens for ${r.size}`);
+  }
+  assert.ok(fs.readFileSync('SKILL.md', 'utf8').split('\n').length <= 120, 'SKILL.md stays a short router');
+});

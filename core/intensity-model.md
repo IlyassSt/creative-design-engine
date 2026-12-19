@@ -49,3 +49,7 @@ An explicit `--intensity` override is honored but flagged when it exceeds the ca
 - The chosen level and its reason are written in `CREATIVE.md`.
 - Each surface's actual effects match its level: no level-4 techniques on a level-1 surface.
 - At levels ≥ 3, a reduced-motion variant and a static fallback exist and have been screenshot-tested.
+
+## Surfaces inside one project
+
+Intensity applies per surface, not per brief. `creative route` identifies the surfaces a brief names, using `intelligence/surfaces.json`, and gives each its own envelope. A launch page runs at 3–5, an operational dashboard at 0–2, onboarding at 1–3, a checkout at 0–2, settings at 0–1. Mood words ("bold", "cinematic") lift only the surface they describe. Brand-level mood lifts expressive surfaces, never functional ones. Audience constraints, such as clinicians, children or users of assistive technology, lower every surface. Repositories declare surfaces through route folders, for example `app/(marketing)` or `app/dashboard`, or in `creative-direction.json`, and `creative audit` judges each path against its own surface.
