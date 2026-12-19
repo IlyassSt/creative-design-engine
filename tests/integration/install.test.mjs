@@ -129,3 +129,18 @@ test('update: an older engine install is upgraded in place; team config and othe
   uninstall({ target: dir });
   assert.deepEqual(snapshot(dir), before, 'uninstall after an upgrade still restores the exact original bytes');
 });
+
+test("init: idempotent in a project with no AGENTS.md (the file init creates is not the team's)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-bare-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'bare', dependencies: { next: '15' } }));
+    applyInstall(planInstall({ target: dir, agents: ['claude', 'agents'] }));
+    const second = planInstall({ target: dir, agents: ['claude', 'agents'] });
+    assert.deepEqual(
+      second.actions.filter((a) => a.status !== 'unchanged').map((a) => a.path),
+      [],
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

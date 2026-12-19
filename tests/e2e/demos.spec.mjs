@@ -136,13 +136,19 @@ async function measureOverflow(page) {
   return page.evaluate(() => {
     const root = document.documentElement;
     const limit = root.clientWidth;
+    // Content inside a scroll container cannot widen the page; skip it so the real culprit shows.
+    const scrolls = (el) => ['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(el).overflowX);
+    const contained = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (scrolls(p)) return true;
+      return false;
+    };
     const culprits = [...document.querySelectorAll('body *')]
       .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ r }) => r.right > limit + 0.5 && r.width > 0)
+      .filter(({ el, r }) => r.right > limit + 0.01 && r.width > 0 && !contained(el))
       .slice(0, 8)
       .map(
         ({ el, r }) =>
-          `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${r.right.toFixed(1)} w=${r.width.toFixed(1)} "${(el.textContent ?? '').trim().slice(0, 40)}"`,
+          `${el.tagName.toLowerCase()}#${el.id}.${[...el.classList].join('.')} right=${r.right.toFixed(2)} w=${r.width.toFixed(1)} "${(el.textContent ?? '').trim().slice(0, 40)}"`,
       );
     return { overflow: root.scrollWidth - limit, viewport: `${innerWidth}x${innerHeight}`, clientWidth: limit, culprits };
   });
