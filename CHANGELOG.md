@@ -2,6 +2,61 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-19
+
+From design rules to creative judgment. Release status: **candidate**. Linux and macOS CI and the cross-OS frame comparison have not been confirmed; see [docs/release-0.2.0.md](docs/release-0.2.0.md).
+
+### Added
+
+- **Contextual evaluation.** `creative audit` sorts findings into five tiers: objective, engineering, generic, maintainability and direction. Generic defaults are judged in combination, not one at a time.
+- **`creative-direction.json`.** Records decisions and exceptions, and the audit checks each one against the code.
+  - Rendered anchors are checked in the browser by e2e.
+  - An optional `ambition` block holds a target, a human assessment and the assessor's name.
+- **Positive intelligence.**
+  - The audit reports **verified strengths** from evidence present in the code. Avoiding a pattern earns nothing.
+  - It also reports an **ambition ceiling** from machine evidence. A machine never assigns art-directed or exceptional.
+- **`core/quality-levels.md`.** Five ambition levels, taught as a separate axis from intensity.
+- **Combination intelligence.**
+  - Styles and techniques declare role, material, accessibility risk and conflicts.
+  - New `creative directions` and `creative combine` commands score coherence, intensity overlap, cost, risk and conflicts.
+- **Routing.**
+  - Intensity can be set per surface, and a brief can belong to several categories.
+  - A term-similarity fallback asks clarifying questions when it is unsure.
+  - A context-size guard limits how much knowledge is loaded.
+  - 17 new sealed holdout scenarios were written before this work began.
+- **Knowledge.** 108 modules (was 99), including:
+  - image-filled typography, photographic collage and editorial composition
+  - visual QA, technique combination and conversational and voice interfaces
+  - a visual-layer prompt pattern
+  - reference values for motion, platform conventions and critique
+- **Comparisons.** Two briefs (a watch launch and an operations dashboard), each built at three levels with equivalent content and assets, plus capture sheets.
+- **Experiment.** `examples/experiments/meridian-type`: image-filled type with a masked reveal driven by scroll.
+- **Research reports.**
+  - `research/resource-intelligence.md` separates what was read, verified, inferred and not accessed.
+  - `docs/evaluation-report.md` keeps measured results apart from judged ones.
+- **Reliability.**
+  - Playwright and axe versions are pinned.
+  - Retries are off, and traces, screenshots and overflow culprits are kept when a test fails.
+  - A clean-clone tarball install smoke test.
+  - An offline test that blocks all network access.
+  - Update and per-agent install tests.
+  - A cross-OS frame-hash CI job and a manual Linux visual-baseline workflow.
+  - `docs/platform-support.md`.
+
+### Changed
+
+- The procedural-motion piece draws original glyph geometry, with no system fonts, so its frames are deterministic.
+- The audit verdict "distinct and verified" is now "decisions verified".
+- The README was rewritten around measured evidence and stated limitations.
+
+### Fixed
+
+- The watch's exploded view on desktop: its scroll-driven animation declaration had been lost.
+- On phones, the exploded watch is now pinned and the meridian hairline no longer crosses the hero copy.
+- An intermittent axe contrast failure in the congress app. It came from measuring during the entrance fade; checks now wait for time-based animations to settle.
+- Overflow at 320 px on the dashboard comparison pages.
+- Packaged `validate` no longer fails on links to repository documents.
+
 ## [0.1.0] — 2026-12-18
 
 First public release.

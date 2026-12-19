@@ -1,6 +1,6 @@
 {
   "name": "creative-design-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A modular creative design intelligence framework for coding agents: project discovery, contextual art direction, visual technique knowledge, motion engineering, prompt composition and evaluation.",
   "type": "module",
   "license": "MIT",
