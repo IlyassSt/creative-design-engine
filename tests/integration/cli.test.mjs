@@ -63,9 +63,13 @@ test('audit: flags contextual anti-patterns and stays quiet on clean code', () =
 
 test('audit: recognises a stack of generic-AI defaults as template work', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-slop-'));
-  fs.writeFileSync(path.join(dir, 's.css'), 'body{font-family:Inter,sans-serif}\n.h{background:linear-gradient(#667eea,#764ba2);background-clip:text}\n');
-  fs.writeFileSync(path.join(dir, 'i.html'), '<h1>Unlock your potential</h1><p>Supercharge your workflow. Lorem ipsum.</p>');
+  fs.writeFileSync(
+    path.join(dir, 's.css'),
+    'body{font-family:Inter,sans-serif;background:#f5efe4}\n.h{background:linear-gradient(#667eea,#764ba2);background-clip:text}\n.dot{animation:pulse 2s infinite}\n',
+  );
+  fs.writeFileSync(path.join(dir, 'i.html'), '<p class="eyebrow">New</p>\n<h1>Unlock your potential</h1><p>Supercharge your workflow. Lorem ipsum.</p>');
   const { summary } = auditProject(dir);
   assert.equal(summary.template_likelihood, 'high');
-  for (const rule of ['ai-purple-gradient', 'gradient-text', 'generic-copy', 'default-typeface']) assert.ok(summary.template_signals.includes(rule), rule);
+  for (const rule of ['ai-purple-gradient', 'gradient-text', 'generic-copy', 'default-typeface', 'cream-default-surface', 'hero-eyebrow', 'pulsing-indicator'])
+    assert.ok(summary.template_signals.includes(rule), rule);
 });
