@@ -5,7 +5,7 @@ title: Scroll Choreography
 summary: "Designing motion driven by scroll position: storyboarding scroll as a timeline, pinned scenes, scrub vs trigger, pacing in viewport heights, smooth-scroll trade-offs and reduced-motion fallbacks."
 categories: [marketing, storytelling, portfolio, event-platform, ecommerce, immersive-3d]
 intensity: [2, 5]
-keywords: [scroll animation, scrollytelling, parallax, pinned section, scrolltrigger, scroll reveal, smooth scroll, lenis]
+keywords: [scroll animation, scrollytelling, scroll storytelling, scroll choreography, parallax, pinned section, pinned scene, scrolltrigger, scroll reveal, smooth scroll, lenis]
 tasks: [design, motion, specify, redesign, refine, review]
 role: motion
 material: []

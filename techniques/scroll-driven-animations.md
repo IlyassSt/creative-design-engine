@@ -5,7 +5,7 @@ title: CSS Scroll-Driven Animations
 summary: "Native scroll-linked animation with animation-timeline scroll() and view(), named timelines and animation-range: compositor-run progress bars, reveals, parallax and pinned scenes without JavaScript, with safe defaults."
 categories: [marketing, storytelling, portfolio, ecommerce, event-platform, saas, corporate]
 intensity: [1, 5]
-keywords: [scroll-driven animation, animation-timeline, scroll timeline, view timeline, animation-range, scroll progress, reveal on scroll, parallax css]
+keywords: [scroll-driven animation, scroll-driven, scroll-linked, animation-timeline, scroll timeline, view timeline, animation-range, scroll progress, reveal on scroll, parallax css]
 cost: low
 role: motion
 material: []

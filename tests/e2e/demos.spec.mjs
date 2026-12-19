@@ -206,8 +206,8 @@ for (const query of ['', '?fallback=1'])
 
 // Comparison pages (conventional and polished-generic levels) must meet the same
 // functional floor as the demos, so that comparisons measure design, not broken basics.
-for (const page_ of ['watch-conventional', 'watch-polished', 'ops-conventional', 'ops-polished']) {
-  test(`comparison ${page_}: offline, no overflow, no console errors, no serious axe violations`, async ({ page }) => {
+for (const page_ of ['comparisons/watch-conventional', 'comparisons/watch-polished', 'comparisons/ops-conventional', 'comparisons/ops-polished', 'experiments/meridian-type']) {
+  test(`reference page ${page_}: offline, no overflow, no console errors, no serious axe violations`, async ({ page }) => {
     const errors = [];
     const external = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -215,7 +215,7 @@ for (const page_ of ['watch-conventional', 'watch-polished', 'ops-conventional',
     page.on('request', (r) => !r.url().startsWith('http://localhost') && !r.url().startsWith('data:') && external.push(r.url()));
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/comparisons/${page_}/?still=1`);
+      await page.goto(`/${page_}/?still=1`);
       await page.waitForLoadState('networkidle');
       await settle(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `overflow at ${width}`).toBeLessThanOrEqual(0);
@@ -226,3 +226,22 @@ for (const page_ of ['watch-conventional', 'watch-polished', 'ops-conventional',
     expect(errors).toEqual([]);
   });
 }
+
+test('experiment meridian-type: the masked reveal scrubs with scroll and is open under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/experiments/meridian-type/');
+  const clip = async (f) => {
+    await page.evaluate((f) => window.scrollTo(0, innerHeight * f), f);
+    await page.waitForTimeout(250);
+    return page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.aperture')).clipPath.match(/circle\(([\d.]+)%/)[1]));
+  };
+  expect(await clip(0.5)).toBeLessThan(10);
+  const mid = await clip(1.2);
+  expect(mid).toBeGreaterThan(10);
+  expect(mid).toBeLessThan(40);
+  expect(await clip(1.8)).toBeGreaterThan(44);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.aperture')).clipPath)).toContain('46%');
+});

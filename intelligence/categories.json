@@ -377,6 +377,7 @@
       "motion_profile": "expressive",
       "priorities": ["legible system state", "streaming content readability", "trust and attribution", "interruptibility", "input ergonomics"],
       "disciplines": [
+        "disciplines/conversational-interfaces",
         "disciplines/interaction-design",
         "disciplines/typography",
         "disciplines/accessibility",

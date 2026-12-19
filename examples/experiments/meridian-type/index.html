@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian — image-filled type and a masked reveal</title>
+    <meta
+      name="description"
+      content="Small executable reference for techniques/image-filled-typography: the product name filled with its own dial, and a scroll-driven circular mask reveal."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      /* Reference experiment for techniques/image-filled-typography.
+         The word is filled with the subject it names (the Meridian dial), never with a
+         decorative gradient. Real text stays selectable; motion is scroll-scrubbed and
+         removed under reduced motion; forced colours restore plain text. */
+      :root {
+        --paper: #efe9dc;
+        --ink: #14161c;
+        --night: #0a0e17;
+        --brass: #6b5020;
+        --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+        --display: 'Arial Black', 'Helvetica Neue', Helvetica, 'Liberation Sans', Arial, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--serif);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 3px;
+      }
+      .intro {
+        min-height: 100svh;
+        display: grid;
+        align-content: center;
+        gap: 1.5rem;
+        padding: 2rem clamp(1rem, 5vw, 4rem);
+      }
+      .kicker {
+        margin: 0;
+        font-size: 0.95rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--brass);
+      }
+      .word {
+        margin: 0;
+        font: 900 clamp(4.5rem, 19vw, 17rem) / 0.82 var(--display);
+        letter-spacing: -0.035em;
+        color: var(--night); /* fallback when clipping or the image is unavailable */
+        background:
+          url('../../comparisons/shared/meridian.webp') 50% 46% / 140% auto no-repeat,
+          var(--night);
+        overflow-wrap: anywhere;
+      }
+      @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .word {
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          /* worst-point contrast: gilt fragments fall below 3:1 on paper, so a 1px
+             night stroke keeps every letter edge legible */
+          -webkit-text-stroke: 1px var(--night);
+        }
+      }
+      /* narrow screens: two lines at nearly twice the size, so strokes stay broad enough
+         to carry the image (small image-filled type turns to noise) */
+      @media (max-width: 40rem) {
+        .word {
+          font-size: 37vw;
+        }
+        .word span {
+          display: block;
+        }
+      }
+      .lede {
+        max-width: 34rem;
+        margin: 0;
+        font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+        line-height: 1.5;
+      }
+      .reveal {
+        min-height: 160svh;
+        position: relative;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: grid;
+        place-items: center;
+        background: var(--night);
+        color: #efe9dc;
+        overflow: clip;
+      }
+      .aperture {
+        width: min(76vmin, 640px);
+        aspect-ratio: 1;
+        clip-path: circle(46% at 50% 50%);
+      }
+      .aperture img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .caption {
+        position: absolute;
+        left: clamp(1rem, 5vw, 4rem);
+        bottom: 2rem;
+        max-width: 26rem;
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .caption b {
+        color: #d8b66a;
+        font-weight: 400;
+        font-style: italic;
+      }
+      .notes {
+        padding: 4rem clamp(1rem, 5vw, 4rem);
+        max-width: 46rem;
+        line-height: 1.6;
+      }
+      .notes h2 {
+        font-weight: 400;
+        font-size: 1.6rem;
+        margin: 0 0 1rem;
+      }
+      .notes code {
+        font-size: 0.9em;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+          html:not(.still) .word {
+            animation: zoom linear both;
+            animation-timeline: view();
+            animation-range: exit 0% exit 90%;
+          }
+          html:not(.still) .aperture {
+            animation: open linear both;
+            animation-timeline: --reveal;
+            animation-range: contain 0% contain 70%;
+          }
+          html:not(.still) .reveal {
+            view-timeline: --reveal block;
+          }
+        }
+      }
+      @keyframes zoom {
+        to {
+          background-size: 420% auto;
+          background-position: 50% 52%;
+        }
+      }
+      @keyframes open {
+        from {
+          clip-path: circle(4% at 50% 50%);
+        }
+        to {
+          clip-path: circle(46% at 50% 50%);
+        }
+      }
+      @media (forced-colors: active) {
+        .word {
+          color: CanvasText;
+          background: none;
+          -webkit-background-clip: border-box;
+          background-clip: border-box;
+        }
+      }
+    </style>
+    <script>
+      if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
+    </script>
+  </head>
+  <body>
+    <main>
+      <section class="intro" aria-labelledby="word">
+        <p class="kicker">Corvane · reference experiment</p>
+        <h1 class="word" id="word" aria-label="Meridian"><span aria-hidden="true">Meri</span><span aria-hidden="true">dian</span></h1>
+        <p class="lede">
+          The name is filled with the dial it names: sunburst guilloché, gilt indices and lumed hands. Scroll and the letters close in on the dial until the word becomes the watch.
+        </p>
+      </section>
+      <section class="reveal" aria-label="The dial, revealed">
+        <div class="stage">
+          <div class="aperture">
+            <img src="../../comparisons/shared/meridian.webp" width="676" height="676" alt="Meridian dial: midnight sunburst, applied gilt indices, hands at ten past ten." />
+          </div>
+          <p class="caption">A circular aperture opens with the scroll, like a loupe lifted from the dial. <b>Under reduced motion it is simply open.</b></p>
+        </div>
+      </section>
+      <section class="notes" aria-labelledby="notes-h">
+        <h2 id="notes-h">How this is built</h2>
+        <p>
+          The heading is real text with <code>background-clip: text</code> over the product image, with a solid fallback colour, a forced-colours fallback, and the subject
+          positioned behind the heaviest strokes. The zoom scrubs <code>background-size</code> on a view timeline. The reveal animates <code>clip-path: circle()</code> on a named
+          timeline of the pinned section. Without scroll-driven animation support, or under reduced motion, both show their finished state.
+        </p>
+        <p>See <code>techniques/image-filled-typography.md</code> for when this technique is appropriate and how it fails.</p>
+      </section>
+    </main>
+  </body>
+</html>

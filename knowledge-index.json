@@ -336,6 +336,53 @@
       "tokens": 1703
     },
     {
+      "id": "disciplines/conversational-interfaces",
+      "type": "discipline",
+      "title": "Conversational and voice interfaces",
+      "summary": "Designing chat, voice and agent interfaces: turn-taking, the states between turns (listening, thinking, streaming, acting), interruption, confirmation, errors and recovery, transcripts, latency budgets and accessible speech.",
+      "path": "disciplines/conversational-interfaces.md",
+      "categories": [
+        "ai-assistant",
+        "mobile-app",
+        "saas"
+      ],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "redesign",
+        "refine",
+        "review",
+        "specify"
+      ],
+      "intensity": null,
+      "keywords": [
+        "voice interface",
+        "voice assistant",
+        "voice ui",
+        "conversational",
+        "chat interface",
+        "chatbot",
+        "assistant ui",
+        "agent ui",
+        "speech",
+        "turn-taking",
+        "streaming response",
+        "wake word"
+      ],
+      "cost": null,
+      "related": [
+        "disciplines/interaction-design",
+        "disciplines/information-architecture",
+        "disciplines/accessibility",
+        "motion/interface-motion",
+        "motion/reduced-motion",
+        "core/quality-levels"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1452
+    },
+    {
       "id": "disciplines/data-visualization",
       "type": "discipline",
       "title": "Data visualization",
@@ -2659,6 +2706,8 @@
       ],
       "keywords": [
         "scroll-driven animation",
+        "scroll-driven",
+        "scroll-linked",
         "animation-timeline",
         "scroll timeline",
         "view timeline",
@@ -2677,7 +2726,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1978
+      "tokens": 1985
     },
     {
       "id": "techniques/shader-backgrounds",
@@ -3297,8 +3346,11 @@
       "keywords": [
         "scroll animation",
         "scrollytelling",
+        "scroll storytelling",
+        "scroll choreography",
         "parallax",
         "pinned section",
+        "pinned scene",
         "scrolltrigger",
         "scroll reveal",
         "smooth scroll",
@@ -3315,7 +3367,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1866
+      "tokens": 1880
     },
     {
       "id": "motion/shape-morphing",
