@@ -48,8 +48,8 @@ The variant tokens (`data-dial`, `data-case` on `<html>`) recolour the hero, the
 
 Weighted, precise and reader-controlled (`motion/scroll-choreography`).
 
-- **Signature: the exploded view.** It is scrubbed, never triggered. On desktop a 100svh stage is pinned for 150svh of scroll, inside the pattern's 1.5-viewport cap. The stack first tilts to an isometric view (0–30%). Then the six layers separate in turn along their own normal in CSS 3D (`perspective`, `preserve-3d`, `translateZ`), crystal first and case back last. A numbered tag counter-rotates to face the camera on each layer. The meridian hairline fills top to bottom as visible progress, and each caption's rule fills as its layer lifts. Caption text is never faded, so it is legible at every scroll position (principle 3).
-- **Implementation:** one registered custom property, `@property --p`, drives everything. Inside `@supports (animation-timeline: view())`, `--p` is animated by the section's own view timeline (`contain 0% → contain 100%` when pinned, `cover 12% → cover 48%` unpinned on small screens). Browsers without support get a passive scroll listener that requests one rAF per scroll event and writes `--p`. There is no perpetual loop. `?fallback=1` forces this path for testing.
+- **Signature: the exploded view.** It is scrubbed, never triggered. On desktop a 100svh stage is pinned for 150svh of scroll, inside the pattern's 1.5-viewport cap. On phones only the diagram pins, under the masthead and sized to the remaining height, for about 75svh of scroll; the heading stays above it and the captions follow once it releases. The stack first tilts to an isometric view (0–30%). Then the six layers separate in turn along their own normal in CSS 3D (`perspective`, `preserve-3d`, `translateZ`), crystal first and case back last. A numbered tag counter-rotates to face the camera on each layer. The meridian hairline fills top to bottom as visible progress, and each caption's rule fills as its layer lifts. Caption text is never faded, so it is legible at every scroll position (principle 3).
+- **Implementation:** one registered custom property, `@property --p`, drives everything. Inside `@supports (animation-timeline: view())`, `--p` is animated by the section's own view timeline (`contain 0% → contain 100%` for the desktop stage; on phones a named `--x-track` timeline on the diagram's track, `contain 0% → contain 80%`, so the finished diagram holds before the pin releases). Browsers without support get a passive scroll listener that requests one rAF per scroll event and writes `--p`. There is no perpetual loop. `?fallback=1` forces this path for testing.
 - **Hero:** a single 1.2 s ease-out settle of the watch. There are no other entrance animations and no fade-up on sections.
 
 ## Reduced motion (`motion/reduced-motion`)
@@ -73,7 +73,7 @@ Purple or blue UI gradients, glass cards, three-icon feature grids, a centred he
 - The product imagery is illustration, not photography. The brief requires no binary assets, so the drawing has to carry the craft. At ×14 the macro crops read as precise technical illustration rather than macro photography.
 - The concentric azurage at the dial centre can show faint moiré at the smallest watch size.
 - Animating a registered custom property runs on the main thread, not the compositor. The DOM is six layers, so the cost is small, and a single source of progress keeps the CSS and JS paths identical.
-- On screens narrower than 60rem the exploded view is not pinned. That keeps the scene, captions included, within a phone viewport.
+- On screens narrower than 60rem only the diagram pins. An earlier version did not pin on phones, and the watch separated while half of it was off screen. An e2e test now requires all six layers to be visible at once, for both the CSS and the JavaScript paths.
 
 ## Acceptance criteria and verification
 

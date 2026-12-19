@@ -113,3 +113,46 @@ for (const demo of DEMOS) {
     });
   });
 }
+
+// Motion frames must not depend on installed fonts: text in the film is drawn as
+// geometry, so the same Chromium renders the same frame on every operating system.
+test('procedural motion: frames are deterministic and never use system text rendering', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__textCalls = 0;
+    for (const name of ['fillText', 'strokeText', 'measureText']) {
+      const original = CanvasRenderingContext2D.prototype[name];
+      CanvasRenderingContext2D.prototype[name] = function (...args) {
+        window.__textCalls++;
+        return original.apply(this, args);
+      };
+    }
+  });
+  await page.goto('/procedural-motion/?still=1');
+  await page.waitForFunction(() => window.ready === true);
+  const frames = await page.evaluate(() => {
+    const grab = (t) => (window.seek(t), document.getElementById('stage').toDataURL('image/png'));
+    return { a: grab(2.2), b: grab(1.1), c: grab(2.2), start: grab(0), end: grab(window.DURATION) };
+  });
+  expect(frames.a).toBe(frames.c);
+  expect(frames.start).toBe(frames.end);
+  expect(frames.a).not.toBe(frames.b);
+  expect(await page.evaluate(() => window.__textCalls)).toBe(0);
+});
+
+// On phones the exploded watch pins under the masthead: once fully separated,
+// every layer is on screen at the same time (it used to explode half off-screen).
+for (const query of ['', '?fallback=1'])
+  test(`product showcase: on a phone the exploded diagram is fully visible while it separates ${query || '(scroll-driven CSS)'}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(`/product-showcase/${query}`);
+    const top = await page.evaluate(() => document.querySelector('.x-track').getBoundingClientRect().top + scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y + innerHeight * 0.66), top);
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.x-scene')).getPropertyValue('--p')) > 0.95);
+    const boxes = await page.evaluate(() => [...document.querySelectorAll('.x-layer > :first-child')].map((el) => el.getBoundingClientRect().toJSON()));
+    const masthead = await page.evaluate(() => document.querySelector('.masthead').getBoundingClientRect().bottom);
+    for (const b of boxes) {
+      expect(b.top).toBeGreaterThanOrEqual(masthead - 1);
+      expect(b.bottom).toBeLessThanOrEqual(664 + 1);
+    }
+  });

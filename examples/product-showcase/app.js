@@ -53,17 +53,21 @@
   // Fallback for browsers without animation-timeline: drive --p from scroll, one rAF per scroll event.
   var scene,
     stage,
+    view,
+    track,
     ticking = false;
   function updateScene() {
     ticking = false;
     if (!scene) return;
-    var pinned = getComputedStyle(stage).position === 'sticky';
-    if (root.dataset.motion !== 'full' || still || !pinned) {
+    // Large screens pin the whole stage; phones pin only the diagram inside its track.
+    var pin = getComputedStyle(stage).position === 'sticky' ? scene : view && getComputedStyle(view).position === 'sticky' ? track : null;
+    if (root.dataset.motion !== 'full' || still || !pin) {
       scene.style.removeProperty('--p');
       return;
     }
-    var r = scene.getBoundingClientRect();
-    var range = r.height - window.innerHeight;
+    var r = pin.getBoundingClientRect();
+    // The phone track completes at 80% (as the CSS range does) so the finished diagram holds before release.
+    var range = (r.height - window.innerHeight) * (pin === track ? 0.8 : 1);
     var p = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 1;
     scene.style.setProperty('--p', p.toFixed(4));
   }
@@ -76,6 +80,8 @@
   function initExplodedFallback() {
     scene = document.querySelector('.x-scene');
     stage = document.querySelector('.x-stage');
+    view = document.querySelector('.x-view');
+    track = document.querySelector('.x-track');
     if (!scene || !stage || sda) return;
     window.addEventListener('scroll', requestScene, { passive: true });
     window.addEventListener('resize', requestScene, { passive: true });

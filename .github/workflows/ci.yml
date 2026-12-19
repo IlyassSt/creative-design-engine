@@ -36,6 +36,8 @@ jobs:
         run: node --test --test-reporter=dot "tests/unit/*.test.mjs" "tests/integration/*.test.mjs"
       - name: Routing benchmarks
         run: node bin/creative.mjs benchmark
+      - name: Clean install from a fresh clone (global prefix, init, update no-op, uninstall)
+        run: node scripts/smoke-install.mjs
       - name: Package and run from tarball
         shell: bash
         run: |

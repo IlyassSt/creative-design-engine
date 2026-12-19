@@ -1,0 +1,34 @@
+name: Visual baselines
+
+# Pixel baselines are platform-specific (font rasterisation differs by OS), so they
+# are generated in one pinned environment: this Linux runner with the Playwright
+# version locked in package-lock.json. Run manually, download the artifact, review
+# every image, then commit it under tests/e2e/demos.spec.mjs-snapshots/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Generate baselines (reduced motion, still state)
+        run: npx playwright test -g "visual regression" --update-snapshots --reporter=dot
+      - name: Render motion frames and verify determinism
+        run: node scripts/render-motion.mjs procedural-motion --out render-output
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines-linux
+          path: |
+            tests/e2e/demos.spec.mjs-snapshots/
+            render-output/

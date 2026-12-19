@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { planInstall, applyInstall, uninstall, uninstallGlobal } from '../../lib/install.mjs';
+import { planInstall, applyInstall, uninstall, uninstallGlobal, BUNDLE } from '../../lib/install.mjs';
 
 /** Snapshot every file (path → content) under a directory. */
 function snapshot(dir) {
@@ -102,4 +102,30 @@ test('global install targets home skill folders', () => {
   } finally {
     delete process.env.CREATIVE_HOME;
   }
+});
+
+test('update: an older engine install is upgraded in place; team config and other agents are untouched', () => {
+  // Simulate the previous release: a copy of the bundle with a different SKILL.md.
+  const old = fs.mkdtempSync(path.join(os.tmpdir(), 'cde-old-'));
+  for (const item of BUNDLE) fs.cpSync(path.resolve(item), path.join(old, item), { recursive: true });
+  fs.appendFileSync(path.join(old, 'SKILL.md'), '\nOlder release.\n');
+
+  const dir = project();
+  const before = snapshot(dir);
+  applyInstall(planInstall({ target: dir, agents: ['claude'], engineRoot: old }));
+  const skill = path.join(dir, '.claude/skills/creative-design-engine/SKILL.md');
+  assert.match(fs.readFileSync(skill, 'utf8'), /Older release/);
+  assert.ok(!fs.existsSync(path.join(dir, '.agents/skills')), 'only the requested agent is installed');
+  assert.ok(!fs.existsSync(path.join(dir, '.cursor/rules/creative-design-engine.mdc')));
+
+  const upgrade = planInstall({ target: dir, agents: ['claude', 'cursor'] });
+  assert.equal(upgrade.actions.find((a) => a.kind === 'skill' && a.path.startsWith('.claude')).status, 'update');
+  applyInstall(upgrade);
+  assert.doesNotMatch(fs.readFileSync(skill, 'utf8'), /Older release/);
+  assert.ok(fs.existsSync(path.join(dir, '.cursor/rules/creative-design-engine.mdc')), 'an agent added later is installed alongside');
+  assert.equal(fs.readFileSync(path.join(dir, '.cursor/rules/team.mdc'), 'utf8'), before['.cursor/rules/team.mdc']);
+  assert.match(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), /^# Team rules\n\nUse pnpm\./);
+
+  uninstall({ target: dir });
+  assert.deepEqual(snapshot(dir), before, 'uninstall after an upgrade still restores the exact original bytes');
 });

@@ -568,6 +568,10 @@ svg {
   color: var(--brass-hi);
   border-color: var(--brass);
 }
+/* The track only exists to give the phone pin its scroll distance; elsewhere it is transparent to the grid. */
+.x-track {
+  display: contents;
+}
 .x-view {
   grid-area: view;
   position: relative;
@@ -1004,12 +1008,29 @@ legend,
   :root[data-motion='full']:not(.still) .hero-watch {
     animation: settle 1.2s var(--ease-out) both;
   }
-  @supports (animation-timeline: view()) {
-    /* small screens: no pin; the watch comes apart while the section crosses the viewport */
-    :root[data-motion='full']:not(.still):not(.no-sda) .x-scene {
-      animation: explode linear both;
-      animation-timeline: view();
-      animation-range: cover 12% cover 48%;
+  @media (max-width: 59.99rem), (max-height: 43.74rem) {
+    /* small screens: only the diagram pins, under the masthead and sized to the space left,
+       so all six layers stay in view while they separate; captions follow once it releases */
+    :root[data-motion='full']:not(.still) .x-track {
+      display: block;
+      grid-area: view;
+      height: 175svh;
+      view-timeline: --x-track block;
+    }
+    :root[data-motion='full']:not(.still) .x-view {
+      position: sticky;
+      top: var(--masthead);
+      height: calc(100svh - var(--masthead));
+      min-height: 0;
+      --xw: min(52vw, 26svh);
+    }
+    @supports (animation-timeline: view()) {
+      :root[data-motion='full']:not(.still):not(.no-sda) .x-scene {
+        timeline-scope: --x-track;
+        animation: explode linear both;
+        animation-timeline: --x-track;
+        animation-range: contain 0% contain 80%;
+      }
     }
   }
   @media (min-width: 60rem) and (min-height: 43.75rem) {

@@ -10,8 +10,8 @@ Three words: **surveyed, tectonic, exact.**
 
 ## Typography
 
-- **Display (in the film):** the heaviest system grotesque, `"Arial Black", "Helvetica Neue", Helvetica, "Liberation Sans", Arial`. The type is never shown as type. It is drawn into an offscreen mask, blurred, and read only through its contours. Broad stems (about 75 px at 1080) leave room for four to six contours on each slope. Setting ISO over BAR, flush left, makes the letters large enough for the slopes to carry them.
-- **Page:** the same heavy face for the single `h1`. A neo-grotesque stack for reading text. A monospace stack (`ui-monospace`, SF Mono, Cascadia Mono, Consolas, Liberation Mono) for survey labels, specs and readouts: the cartographer's voice. The page has no eyebrow kicker above the headline. The tagline opens the concept sentence, and the sheet labels sit in the masthead and the canvas corners like a map legend. All fonts are system fonts; there are no web fonts.
+- **Display (in the film):** six original geometric letterforms (I, S, O, B, A, R) built from rounded rectangles minus counters, defined in `app.js`. They are not a font, so the mask is identical on every operating system. The type is never shown as type. It is drawn into an offscreen mask, blurred, and read only through its contours. Broad stems (about 75 px at 1080) leave room for four to six contours on each slope. Setting ISO over BAR, flush left, makes the letters large enough for the slopes to carry them.
+- **Page:** the heaviest system grotesque (`"Arial Black"`, then Helvetica and Liberation fallbacks) for the single `h1`, matching the film's weight. A neo-grotesque stack for reading text. A monospace stack (`ui-monospace`, SF Mono, Cascadia Mono, Consolas, Liberation Mono) for specs and readouts on the page: the cartographer's voice. Inside the film, the sheet labels use a single-stroke plotter alphabet drawn as polylines, like a survey lettering guide. The page has no eyebrow kicker above the headline. The tagline opens the concept sentence, and the sheet labels sit in the masthead and the canvas corners like a map legend. All fonts are system fonts; there are no web fonts.
 
 ## Colour roles
 
@@ -72,7 +72,7 @@ Glows, particles, bouncy or elastic easing, crossfades, decorative gradients, dr
 ## Trade-offs
 
 - 6 px cells keep a frame at about 5 ms (average of 60 seeks in headless Chromium). The cost is slightly faceted curves under close inspection. Segments are drawn individually with round caps rather than joined into polylines.
-- A system display face means the letter mask differs by operating system: Arial Black on Windows and macOS, a Liberation fallback on Linux. Each machine is deterministic, but frames are not identical across platforms, so render on one machine.
+- Frames contain no system text: letterforms and labels are geometry, so a given Chromium version renders the same frame on Windows, macOS and Linux (an e2e test hooks `fillText`, `strokeText` and `measureText` and requires zero calls). Pin the Playwright version to keep the rasteriser fixed. Different GPU back-ends can still differ in antialiasing by a few pixel values, so final masters should be rendered on one machine.
 - The canvas corner labels are decorative at mobile sizes. The same information is available as DOM text.
 
 ## Acceptance criteria and verification

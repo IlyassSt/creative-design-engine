@@ -112,7 +112,86 @@
 
   // ---------------------------------------------------------------- text mask
   const MASK = new Float32Array(P * P);
-  const DISPLAY_FONT = '"Arial Black", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif';
+
+  // Letterforms are original geometry, not a system font, so the mask (and every
+  // frame) is identical on every operating system. Units: cap height = 1, stroke S.
+  // Each glyph is solid shapes minus counters; the heavy blur later softens corners.
+  const S = 0.27;
+  const GLYPHS = {
+    I: { w: 0.34, solid: [[0, 0, 0.34, 1, 0.04]], holes: [] },
+    S: {
+      w: 0.78,
+      solid: [[0, 0, 0.78, 1, 0.3]],
+      holes: [
+        [S, S, 0.78 - S, 0.5 - S * 1.5, 0],
+        [0, 0.5 + S / 2, 0.78 - S, 0.5 - S * 1.5, 0],
+      ],
+    },
+    O: { w: 0.84, solid: [[0, 0, 0.84, 1, 0.36]], holes: [[S, S, 0.84 - 2 * S, 1 - 2 * S, 0.08]] },
+    B: {
+      w: 0.8,
+      solid: [[0, 0, 0.8, 1, [0.04, 0.3, 0.3, 0.04]]],
+      holes: [
+        [S, S * 0.85, 0.8 - 2 * S, 0.5 - S * 1.2, 0.06],
+        [S, 0.5 + S / 2, 0.8 - 2 * S, 0.5 - S * 1.2, 0.06],
+      ],
+    },
+    A: {
+      w: 0.84,
+      solid: [[0, 0, 0.84, 1, [0.38, 0.38, 0, 0]]],
+      holes: [
+        [S, S, 0.84 - 2 * S, 0.5 - S * 1.2, [0.12, 0.12, 0, 0]],
+        [S, 0.5 + S * 0.5, 0.84 - 2 * S, 0.5, 0],
+      ],
+    },
+    R: {
+      w: 0.82,
+      solid: [[0, 0, 0.82, 1, [0.04, 0.3, 0, 0]]],
+      holes: [[S, S * 0.85, 0.82 - 2 * S, 0.5 - S * 1.2, 0.06]],
+      cuts: [
+        [
+          [S, 0.5 + S / 2],
+          [0.4, 0.5 + S / 2],
+          [0.82 - S * 1.05, 1.001],
+          [S, 1.001],
+        ],
+        [
+          [0.4 + S * 1.1, 0.5 + S / 2],
+          [0.83, 0.5 + S / 2],
+          [0.83, 0.9],
+        ],
+      ],
+    },
+  };
+  const TRACK = 0.12;
+  const wordWidth = (word) => [...word].reduce((n, ch) => n + GLYPHS[ch].w, 0) + TRACK * (word.length - 1);
+
+  function drawWord(g, word, x, baseline, cap) {
+    for (const ch of word) {
+      const gl = GLYPHS[ch];
+      const top = baseline - cap;
+      const rr = (r) => (Array.isArray(r) ? r.map((v) => v * cap) : r * cap);
+      g.fillStyle = '#fff';
+      for (const [rx, ry, rw, rh, r] of gl.solid) {
+        g.beginPath();
+        g.roundRect(x + rx * cap, top + ry * cap, rw * cap, rh * cap, rr(r));
+        g.fill();
+      }
+      g.fillStyle = '#000';
+      for (const [rx, ry, rw, rh, r] of gl.holes) {
+        g.beginPath();
+        g.roundRect(x + rx * cap, top + ry * cap, rw * cap, rh * cap, rr(r));
+        g.fill();
+      }
+      for (const poly of gl.cuts ?? []) {
+        g.beginPath();
+        poly.forEach(([px, py], i) => (i ? g.lineTo : g.moveTo).call(g, x + px * cap, top + py * cap));
+        g.closePath();
+        g.fill();
+      }
+      x += (gl.w + TRACK) * cap;
+    }
+  }
 
   function buildMask() {
     const c = document.createElement('canvas');
@@ -121,23 +200,15 @@
     const g = c.getContext('2d', { willReadFrequently: true });
     g.fillStyle = '#000';
     g.fillRect(0, 0, SIZE, SIZE);
-    g.fillStyle = '#fff';
-    g.textBaseline = 'alphabetic';
     const lines = ['ISO', 'BAR'];
     const left = 128;
     const maxW = SIZE - left - 112;
-    let size = 400;
-    g.font = `900 ${size}px ${DISPLAY_FONT}`;
-    const widest = Math.max(...lines.map((l) => g.measureText(l).width));
-    size = Math.floor((size * maxW) / widest);
-    g.font = `900 ${size}px ${DISPLAY_FONT}`;
-    const m = g.measureText('BAR');
-    const cap = m.actualBoundingBoxAscent || size * 0.72;
-    const gap = size * 0.16;
+    const cap = Math.floor(maxW / Math.max(...lines.map(wordWidth)));
+    const gap = Math.round(cap * 0.22);
     const block = cap * 2 + gap;
-    const top = (SIZE - block) / 2 + 8;
-    g.fillText(lines[0], left, top + cap);
-    g.fillText(lines[1], left, top + cap * 2 + gap);
+    const top = Math.round((SIZE - block) / 2) + 8;
+    drawWord(g, lines[0], left, top + cap, cap);
+    drawWord(g, lines[1], left, top + cap * 2 + gap, cap);
 
     // Area-average 6×6 blocks onto the sample grid.
     const px = g.getImageData(0, 0, SIZE, SIZE).data;
@@ -343,7 +414,364 @@
   const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
   canvas.width = Math.round(SIZE * dpr);
   canvas.height = Math.round(SIZE * dpr);
-  const MONO = '500 15px ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace';
+
+  // Sheet labels use a single-stroke plotter alphabet drawn as polylines (grid 4 × 6,
+  // y down), like the lettering guides used on survey sheets. No system font is involved.
+  const O_ = [
+    [1, 0],
+    [3, 0],
+    [4, 1],
+    [4, 5],
+    [3, 6],
+    [1, 6],
+    [0, 5],
+    [0, 1],
+    [1, 0],
+  ];
+  const P_ = [
+    [0, 6],
+    [0, 0],
+    [3, 0],
+    [4, 1],
+    [4, 2],
+    [3, 3],
+    [0, 3],
+  ];
+  const STROKE_FONT = {
+    A: [
+      [
+        [0, 6],
+        [0, 2],
+        [2, 0],
+        [4, 2],
+        [4, 6],
+      ],
+      [
+        [0, 4],
+        [4, 4],
+      ],
+    ],
+    B: [
+      [
+        [0, 6],
+        [0, 0],
+        [3, 0],
+        [4, 1],
+        [4, 2],
+        [3, 3],
+        [0, 3],
+      ],
+      [
+        [3, 3],
+        [4, 4],
+        [4, 5],
+        [3, 6],
+        [0, 6],
+      ],
+    ],
+    C: [
+      [
+        [4, 1],
+        [3, 0],
+        [1, 0],
+        [0, 1],
+        [0, 5],
+        [1, 6],
+        [3, 6],
+        [4, 5],
+      ],
+    ],
+    E: [
+      [
+        [4, 0],
+        [0, 0],
+        [0, 6],
+        [4, 6],
+      ],
+      [
+        [0, 3],
+        [3, 3],
+      ],
+    ],
+    H: [
+      [
+        [0, 0],
+        [0, 6],
+      ],
+      [
+        [4, 0],
+        [4, 6],
+      ],
+      [
+        [0, 3],
+        [4, 3],
+      ],
+    ],
+    I: [
+      [
+        [1, 0],
+        [3, 0],
+      ],
+      [
+        [2, 0],
+        [2, 6],
+      ],
+      [
+        [1, 6],
+        [3, 6],
+      ],
+    ],
+    M: [
+      [
+        [0, 6],
+        [0, 0],
+        [2, 3],
+        [4, 0],
+        [4, 6],
+      ],
+    ],
+    N: [
+      [
+        [0, 6],
+        [0, 0],
+        [4, 6],
+        [4, 0],
+      ],
+    ],
+    O: [O_],
+    P: [P_],
+    R: [
+      P_,
+      [
+        [2, 3],
+        [4, 6],
+      ],
+    ],
+    S: [
+      [
+        [4, 1],
+        [3, 0],
+        [1, 0],
+        [0, 1],
+        [0, 2],
+        [1, 3],
+        [3, 3],
+        [4, 4],
+        [4, 5],
+        [3, 6],
+        [1, 6],
+        [0, 5],
+      ],
+    ],
+    T: [
+      [
+        [0, 0],
+        [4, 0],
+      ],
+      [
+        [2, 0],
+        [2, 6],
+      ],
+    ],
+    U: [
+      [
+        [0, 0],
+        [0, 5],
+        [1, 6],
+        [3, 6],
+        [4, 5],
+        [4, 0],
+      ],
+    ],
+    Y: [
+      [
+        [0, 0],
+        [2, 3],
+        [4, 0],
+      ],
+      [
+        [2, 3],
+        [2, 6],
+      ],
+    ],
+    0: [
+      O_,
+      [
+        [4, 1],
+        [0, 5],
+      ],
+    ],
+    1: [
+      [
+        [1, 1],
+        [2, 0],
+        [2, 6],
+      ],
+      [
+        [1, 6],
+        [3, 6],
+      ],
+    ],
+    2: [
+      [
+        [0, 1],
+        [1, 0],
+        [3, 0],
+        [4, 1],
+        [4, 2],
+        [0, 6],
+        [4, 6],
+      ],
+    ],
+    3: [
+      [
+        [0, 1],
+        [1, 0],
+        [3, 0],
+        [4, 1],
+        [4, 2],
+        [3, 3],
+        [4, 4],
+        [4, 5],
+        [3, 6],
+        [1, 6],
+        [0, 5],
+      ],
+      [
+        [1, 3],
+        [3, 3],
+      ],
+    ],
+    4: [
+      [
+        [3, 6],
+        [3, 0],
+        [0, 4],
+        [4, 4],
+      ],
+    ],
+    5: [
+      [
+        [4, 0],
+        [0, 0],
+        [0, 3],
+        [3, 3],
+        [4, 4],
+        [4, 5],
+        [3, 6],
+        [1, 6],
+        [0, 5],
+      ],
+    ],
+    6: [
+      [
+        [3, 0],
+        [1, 0],
+        [0, 1],
+        [0, 5],
+        [1, 6],
+        [3, 6],
+        [4, 5],
+        [4, 4],
+        [3, 3],
+        [0, 3],
+      ],
+    ],
+    7: [
+      [
+        [0, 0],
+        [4, 0],
+        [1, 6],
+      ],
+    ],
+    8: [
+      [
+        [1, 3],
+        [0, 2],
+        [0, 1],
+        [1, 0],
+        [3, 0],
+        [4, 1],
+        [4, 2],
+        [3, 3],
+        [1, 3],
+        [0, 4],
+        [0, 5],
+        [1, 6],
+        [3, 6],
+        [4, 5],
+        [4, 4],
+        [3, 3],
+      ],
+    ],
+    9: [
+      [
+        [4, 3],
+        [1, 3],
+        [0, 2],
+        [0, 1],
+        [1, 0],
+        [3, 0],
+        [4, 1],
+        [4, 5],
+        [3, 6],
+        [1, 6],
+      ],
+    ],
+    '.': [
+      [
+        [2, 5.5],
+        [2, 6],
+      ],
+    ],
+    '+': [
+      [
+        [2, 1.5],
+        [2, 4.5],
+      ],
+      [
+        [0.5, 3],
+        [3.5, 3],
+      ],
+    ],
+    '/': [
+      [
+        [0, 6],
+        [4, 0],
+      ],
+    ],
+    '\u2014': [
+      [
+        [-0.5, 3],
+        [4.5, 3],
+      ],
+    ],
+    '\u00B7': [
+      [
+        [1.8, 3],
+        [2.2, 3],
+      ],
+    ],
+    ' ': [],
+  };
+  const LABEL_UNIT = 13 / 6; // 13 px cap height
+  const ADVANCE = 6; // 4 units of glyph + 2 of spacing
+  const measureLabel = (text) => (text.length * ADVANCE - 2) * LABEL_UNIT;
+
+  function strokeLabel(text, x, yMiddle) {
+    const u = LABEL_UNIT;
+    const top = yMiddle - 3 * u;
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    [...text].forEach((ch, i) => {
+      for (const line of STROKE_FONT[ch] ?? []) {
+        line.forEach(([px, py], j) => (j ? ctx.lineTo : ctx.moveTo).call(ctx, x + (i * ADVANCE + px) * u, top + py * u));
+      }
+    });
+    ctx.stroke();
+  }
 
   function sheetFrame(t, beat) {
     // Survey-sheet furniture: inset frame, ticks every 60 px, four corner labels.
@@ -365,16 +793,13 @@
     }
     ctx.stroke();
     // label plates keep text off the contours
-    ctx.font = MONO;
-    ctx.textBaseline = 'middle';
     const label = (text, x, y, align) => {
-      const w = ctx.measureText(text).width;
-      const bx = align === 'right' ? x - w - 10 : x - 10;
+      const w = measureLabel(text);
+      const left = align === 'right' ? x - w : x;
       ctx.fillStyle = PAPER;
-      ctx.fillRect(bx, y - 12, w + 20, 24);
-      ctx.fillStyle = INK;
-      ctx.textAlign = align;
-      ctx.fillText(text, x, y + 1);
+      ctx.fillRect(left - 10, y - 12, w + 20, 24);
+      ctx.strokeStyle = INK;
+      strokeLabel(text, left, y);
     };
     label('ISOBAR TYPE', m + 22, m, 'left');
     label('CONTOUR \u2014 SHEET 01', SIZE - m - 22, m, 'right');
