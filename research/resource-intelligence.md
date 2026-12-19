@@ -41,7 +41,7 @@ The method and access rules are in [coverage-report.md](coverage-report.md), and
 
 - **Inspected:** the `Motionsites-AI/claude-skill` repository through the GitHub API: tree, README, and SKILL.md headings (2026-12-19).
 - **Verified:** repository metadata. The license is undeclared (`NOASSERTION`).
-- **Learned:** *one reference, made yours*. Decide rather than interrogate, pick a single reference, transform it, look once and fix. This shaped step 3b of `workflows/explore-directions.md` (anchor each direction on one idea) and `methodologies/technique-combination.md`.
+- **Learned:** *one reference, made yours*. Decide rather than interrogate, pick a single reference, transform it, look once and fix. This shaped step 3b of `workflows/explore-directions.md`, which anchors each direction on one idea.
 - **Inferred:** averaging several references produces the generic middle. This is our reading of why the workflow converges.
 - **Not accessed:** the paid design library. No skill text was adapted, given the missing license.
 

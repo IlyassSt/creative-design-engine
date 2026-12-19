@@ -15,21 +15,21 @@ Each demo is checked at 320, 375 and 1440 px wide. Each one must have no horizon
 
 ### Performance, measured 2026-12-19
 
-Page weight is the sum of all response bodies. LCP and long-task time are Chromium figures from one cold load at 1440×900 on a local server. Read them as relative sizes, not field data.
+Page weight is the decoded size of the document plus every resource, from Resource Timing, after scrolling to the bottom so that lazy content loads. Local serving applies no compression. LCP and long-task time are Chromium figures from one cold load at 1440×900 on a local server. Read them as relative sizes, not field data.
 
 | Page | Weight | LCP | CLS | Long tasks |
 |---|---:|---:|---:|---:|
-| product-showcase | 39 KB | 128 ms | 0.000 | 0 ms |
-| operations-dashboard | 36 KB | 76 ms | 0.178 (see note) | 0 ms |
-| congress-app | 37 KB | 80 ms | 0.000 | 50 ms |
-| procedural-motion | 30 KB | 44 ms | 0.000 | 0 ms |
-| watch, conventional | 15 KB* | 60 ms | 0.000 | 0 ms |
-| watch, polished-generic | 21 KB* | 80 ms | 0.018 | 0 ms |
+| product-showcase | 62 KB | 128 ms | 0.000 | 0 ms |
+| operations-dashboard | 54 KB | 76 ms | 0.178 (see note) | 0 ms |
+| congress-app | 66 KB | 80 ms | 0.000 | 50 ms |
+| procedural-motion | 38 KB | 44 ms | 0.000 | 0 ms |
+| watch, conventional | 119 KB | 60 ms | 0.000 | 0 ms |
+| watch, polished-generic | 125 KB | 80 ms | 0.018 | 0 ms |
 | ops, conventional | 15 KB | 32 ms | 0.037 | 0 ms |
 | ops, polished-generic | 17 KB | 36 ms | 0.031 | 0 ms |
-| experiments/meridian-type | 104 KB | 40 ms | 0.000 | 0 ms |
+| experiments/meridian-type | 111 KB | 40 ms | 0.000 | 0 ms |
 
-\* Weight for the watch comparison pages is page code only. The 106 KB watch image is lazy-loaded below the fold or cached.
+The watch baselines and the experiment each carry a 104 KB raster of the watch. The engine's watch page draws its watch in SVG and weighs less overall. LCP, CLS and long-task figures come from an earlier pass; an earlier weight column that missed image bytes was replaced.
 
 **Note on the dashboard's CLS.** The one reading of 0.178 did not come back in six traced reloads, which logged every layout-shift source and found none. It is unconfirmed, not fixed. The page renders its rows from JavaScript, so a shift on a slow first paint is possible. Reserving space for the alarm list and the table would remove the risk.
 
@@ -39,10 +39,10 @@ The audit's ceiling is the highest level the code evidence allows, not a quality
 
 | Demo | Verdict | Verified strengths | Machine ceiling | Author's judgment |
 |---|---|---|---|---|
-| product-showcase | decisions verified | verified-decisions, brand-palette, token-system, type-system, motion-craft and others | 4 art-directed | 4 |
-| operations-dashboard | decisions verified | verified-decisions, rendered anchors, state coverage and others | 4 art-directed | 3 |
-| congress-app | decisions verified | verified-decisions, state coverage and others | 4 art-directed | **2** |
-| procedural-motion | decisions verified, with one justified exception | verified-decisions | **1 functional** | 4 |
+| product-showcase | decisions verified | 3 decisions verified, concept, brand palette, token system, type system (8 steps), motion craft, interaction states, authored assets (12 SVG) | 4 art-directed | 4 |
+| operations-dashboard | decisions verified | 3 decisions verified, concept, brand palette, 3 rendered anchors, token system, type system (4 steps), interaction states | 4 art-directed | 3 |
+| congress-app | decisions verified | 3 decisions verified, concept, brand palette, 1 rendered anchor, token system, motion craft, interaction states, authored assets (20 SVG) | 4 art-directed | **2** |
+| procedural-motion | decisions verified, with one justified exception | 3 decisions verified, concept, brand palette, 2 rendered anchors | **1 functional** | 4 |
 
 The machine ceiling and the human judgment disagree in both directions:
 

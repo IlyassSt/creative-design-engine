@@ -122,8 +122,11 @@ Combination at intensity 3: 0.6 (workable)
 
 ```console
 $ creative audit examples/comparisons/watch-polished
-  ! 4 unexplained generic defaults together
-      gradient-text · reveal-on-scroll-everywhere · hero-eyebrow · default-typeface
+  ! 4 unexplained generic defaults together (4)
+      gradient-text
+      reveal-on-scroll-everywhere
+      hero-eyebrow
+  …
 Ambition ceiling from machine evidence: 1 functional
 Verdict: generic combination · template likelihood high
 ```
@@ -132,10 +135,11 @@ Verdict: generic combination · template likelihood high
 
 ```console
 $ creative audit examples/product-showcase
+  …
   + Typographic system: 8 scale steps, 3 detail features
   + Motion with custom easing and a reduced-motion path
   + Interaction states designed: focus-visible plus 3 other states
-  + Authored assets: 12 SVG drawing(s)
+  + Authored assets: 12 SVG drawing(s), 0 sized or responsive image(s)
 Ambition ceiling from machine evidence: 4 art-directed · target 4 · human assessment 4 by demo author (self-assessment, not independent)
 Verdict: decisions verified · template likelihood low
 ```
