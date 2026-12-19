@@ -7,7 +7,7 @@ related: [disciplines/editorial-composition, motion/kinetic-typography, discipli
 categories: [portfolio, storytelling, marketing, corporate, event-platform]
 avoid: [dashboard, saas, desktop-app, ai-assistant]
 intensity: [2, 4]
-keywords: [editorial layout, kinetic type, scroll text reveal, manifesto scroll, word by word reveal, scroll velocity marquee, running headline, magazine layout, typographic storytelling, statement section]
+keywords: [editorial layout, kinetic editorial, kinetic type, scroll text reveal, manifesto scroll, word by word reveal, scroll velocity marquee, running headline, magazine layout, typographic storytelling, statement section]
 cost: low
 material: [print]
 composition: editorial-grid

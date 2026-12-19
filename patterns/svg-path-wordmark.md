@@ -7,7 +7,7 @@ related: [motion/shape-morphing, motion/kinetic-typography, disciplines/typograp
 categories: [corporate, portfolio, event-platform, marketing, motion-graphics, storytelling]
 avoid: [dashboard, ai-assistant]
 intensity: [2, 4]
-keywords: [svg wordmark, line drawing animation, stroke dashoffset, constructed letters, geometric lettering, logo animation, path typography, self drawing text, monoline type, wordmark assembly]
+keywords: [wordmark, svg wordmark, line drawing animation, stroke dashoffset, constructed letters, geometric lettering, logo animation, path typography, self drawing text, monoline type, wordmark assembly]
 cost: low
 material: [technical]
 composition: monumental-type

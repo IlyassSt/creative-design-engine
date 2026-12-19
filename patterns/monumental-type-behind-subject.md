@@ -7,7 +7,7 @@ related: [techniques/photographic-collage, techniques/image-treatment, disciplin
 categories: [marketing, ecommerce, portfolio, storytelling, event-platform]
 avoid: [dashboard, saas, desktop-app, ai-assistant]
 intensity: [3, 5]
-keywords: [ghost word, giant word behind, monumental type, word behind product, mega type, type behind subject, cut-out over type, wordmark backdrop, depth sandwich]
+keywords: [ghost word, product hero, giant word behind, monumental type, word behind product, mega type, type behind subject, cut-out over type, wordmark backdrop, depth sandwich]
 cost: low
 material: [photographic]
 composition: monumental-type

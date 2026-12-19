@@ -7,7 +7,7 @@ related: [techniques/variable-fonts, motion/kinetic-typography, disciplines/typo
 categories: [portfolio, marketing, event-platform, motion-graphics, storytelling]
 avoid: [dashboard, saas, desktop-app, ai-assistant, ecommerce]
 intensity: [3, 5]
-keywords: [variable font, font variation, text pressure, proximity type, responsive weight, axis animation, wght axis, wdth axis, type reacts to cursor, typographic interaction]
+keywords: [variable font, type foundry, type designer, font variation, text pressure, proximity type, responsive weight, axis animation, wght axis, wdth axis, type reacts to cursor, typographic interaction]
 cost: low
 material: []
 composition: monumental-type

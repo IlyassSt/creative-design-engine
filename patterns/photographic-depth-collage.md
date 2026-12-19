@@ -7,7 +7,7 @@ related: [techniques/photographic-collage, techniques/image-treatment, disciplin
 categories: [marketing, portfolio, storytelling, event-platform, ecommerce]
 avoid: [dashboard, saas, desktop-app, ai-assistant]
 intensity: [3, 5]
-keywords: [collage, cut-out photos, parallax layers, depth planes, paper collage, scattered gallery, pointer parallax, layered photography, scrapbook, editorial collage]
+keywords: [collage, handmade, craft studio, cut-out photos, parallax layers, depth planes, paper collage, scattered gallery, pointer parallax, layered photography, scrapbook, editorial collage]
 cost: medium
 material: [photographic, craft]
 composition: layered-depth

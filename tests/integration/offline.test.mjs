@@ -26,6 +26,9 @@ test('offline: routing, prompts, directions, audit, validation and the catalog n
     ['audit', 'examples/congress-app'],
     ['validate', '--quiet'],
     ['resources', 'search', 'scroll'],
+    ['patterns', 'search', 'collage'],
+    ['patterns', 'show', 'schematic-sheet-system'],
+    ['learn', 'list'],
     ['benchmark'],
   ]) {
     const r = run(...args);

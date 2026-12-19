@@ -3671,6 +3671,7 @@
       ],
       "keywords": [
         "editorial layout",
+        "kinetic editorial",
         "kinetic type",
         "scroll text reveal",
         "manifesto scroll",
@@ -3691,7 +3692,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2009,
+      "tokens": 2014,
       "material": [
         "print"
       ],
@@ -3821,6 +3822,7 @@
       ],
       "keywords": [
         "ghost word",
+        "product hero",
         "giant word behind",
         "monumental type",
         "word behind product",
@@ -3840,7 +3842,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2390,
+      "tokens": 2394,
       "material": [
         "photographic"
       ],
@@ -3972,6 +3974,8 @@
       ],
       "keywords": [
         "collage",
+        "handmade",
+        "craft studio",
         "cut-out photos",
         "parallax layers",
         "depth planes",
@@ -3992,7 +3996,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1820,
+      "tokens": 1826,
       "material": [
         "photographic",
         "craft"
@@ -4577,6 +4581,7 @@
         4
       ],
       "keywords": [
+        "wordmark",
         "svg wordmark",
         "line drawing animation",
         "stroke dashoffset",
@@ -4598,7 +4603,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1719,
+      "tokens": 1722,
       "material": [
         "technical"
       ],
@@ -4654,6 +4659,8 @@
       ],
       "keywords": [
         "variable font",
+        "type foundry",
+        "type designer",
         "font variation",
         "text pressure",
         "proximity type",
@@ -4673,7 +4680,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 2051,
+      "tokens": 2058,
       "material": [],
       "composition": "monumental-type",
       "motion_language": "pointer-reactive",
