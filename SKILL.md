@@ -38,12 +38,11 @@ Read the listed module files, nothing more. Size governs process:
 
 - Read [core/principles.md](core/principles.md) for any standard or major task.
 - Stay inside the category's intensity envelope ([core/intensity-model.md](core/intensity-model.md)). If the route flags `intensity-conflict`, explain the trade-off to the user. Confine expression to non-critical surfaces.
-- Combine styles and techniques as one idea, not a sampler: one per role, one or two material worlds. `creative directions "<brief>"` proposes art directions from the pattern atlas (`creative patterns search <idea>`) that differ in idea; `creative combine <a> <b> ...` scores a stack and exits 2 when it is incoherent ([methodologies/technique-combination.md](methodologies/technique-combination.md)).
+- Combine styles and techniques as one idea: one per role, one or two material worlds. `creative directions "<brief>"` proposes art directions from the pattern atlas (`creative patterns search <idea>`) that differ in idea; `creative combine <a> <b> ...` scores a stack and exits 2 when it is incoherent ([methodologies/technique-combination.md](methodologies/technique-combination.md)).
 - Every animation gets a `prefers-reduced-motion` path. Every interactive element is keyboard-operable with visible focus. Text meets WCAG 2.2 AA contrast.
 - Treat [core/anti-patterns.md](core/anti-patterns.md) as context, not dogma. A technique is fine when you can state its purpose and have paid its accessibility and performance costs.
 - Before handing over UI work, run `creative audit`. Accessibility and broken behaviour are objective failures. Aesthetic patterns are judged in context and in combination: one default can be a choice, several unexplained ones read as a template. Record three product-specific decisions, and any deliberate exception, in `creative-direction.json` with evidence the audit can verify ([core/evaluation.md](core/evaluation.md)).
 - Reuse the installed stack. Add a dependency only for a stated job, and recommend one library per role.
-- Study an external source with `creative learn <source>`: it stages facts for human review and never copies the source into knowledge.
 - Check licenses before copying any third-party component code. Several popular collections forbid redistribution: `creative resources show <id>`.
 
 ## 5. Compose prompts and specifications
@@ -53,7 +52,7 @@ node <skill-dir>/bin/creative.mjs prompt <pattern> "<brief>"   # sized to the ta
 node <skill-dir>/bin/creative.mjs prompt --list
 ```
 
-Patterns live in [templates/prompts/](templates/prompts/). Prompt length scales with task size: short for small tasks, full specifications for major ones.
+Prompt patterns live in [templates/prompts/](templates/prompts/); length scales with task size.
 
 ## 6. Verify by looking
 

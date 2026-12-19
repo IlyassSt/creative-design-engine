@@ -8,6 +8,10 @@ Date: 2026-12-19. Status: **release candidate. The CI evidence is in and green.*
 |---|---|---|
 | `d8b040b` (baselines and fixes) | [50494571219](https://github.com/IlyassSt/creative-design-engine/actions/runs/50494571219) | All jobs succeeded |
 | `54ccbd5` (pattern atlas) | [50496258323](https://github.com/IlyassSt/creative-design-engine/actions/runs/50496258323) | All jobs succeeded |
+| `3e18791` (pattern-led directions, `creative learn`) | [50497035075](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497035075) | All jobs succeeded |
+| `85d6f88` (scene template, reports) | [50497606569](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497606569) | All jobs succeeded |
+
+Later commits are listed in the repository's Actions tab.
 
 Each run includes:
 
@@ -44,6 +48,20 @@ Single-OS runs had all passed. Each failure below only appeared on another OS, w
 | E2E | 35 passed, 8 skipped (4 opt-in captures, 4 Linux-only baselines), 0 failed, retries 0 |
 | Routing benchmarks | Tuned 31 scenarios at 99%; holdout 17 at 86% (reported, not gated) |
 | Knowledge validation | 128 modules (19 patterns), 37 resources, 0 errors |
+
+## Manual live check (not part of CI)
+
+`creative learn github:ibelick/motion-primitives/components/core/spotlight.tsx@120f64f` was run once against the live services on 2026-12-19:
+
+- raw.githubusercontent.com has no robots.txt (404, meaning no restrictions).
+- The license lookup through the GitHub API returned MIT.
+- Re-learning a file the atlas already cites, at a different revision, reported `already-cited`.
+
+CI covers `learn` only with fixtures and a mocked fetch.
+
+## Skill context size
+
+SKILL.md was 5,142 bytes before this phase and is 5,131 bytes after it. The atlas is reached through commands, not loaded into the skill.
 
 ## Known non-blocking issues
 

@@ -133,7 +133,7 @@ The directions differ pairwise on at least two of material, composition and moti
 
 ```console
 $ creative learn tests/fixtures/learn/cursor-lens.js
-+ tests-fixtures-learn-cursor-lens-js-48c4c593  (source, license MIT)
++ learn-cursor-lens-js-48c4c593  (source, license MIT)
   signals       css mask / mask-image, spring physics, pointer tracking
   dependencies  motion, react
   motion        pointer-reactive · family cursor and pointer
@@ -145,7 +145,7 @@ $ creative learn draft <id>      # skeleton outside the knowledge folders, prove
 $ creative learn promote <id>    # refuses until reviewed, original (no 12-word runs) and valid
 ```
 
-Source text never enters staging or knowledge. Sources whose robots.txt excludes Claude's agents are recorded as inaccessible, not bypassed.
+`learn` writes into the engine repository, so run it from a clone. Source text never enters staging or knowledge. Sources whose robots.txt excludes Claude's agents are recorded as inaccessible, not bypassed.
 
 **Checking whether techniques combine:**
 
@@ -280,7 +280,7 @@ Results from 2026-12-19, Windows 11, Node 24, Chromium 161:
 | E2E (Playwright) | Linux CI: 39 passed, 4 skipped (opt-in captures), with retries off; visual regression runs against committed Linux baselines. Windows: 35 passed, 8 skipped (no Windows baselines) |
 | Routing benchmarks | Tuned 99% (gate 90%); holdout 86%. The holdout figure is optimistic, because one author wrote both the router and the scenarios |
 | Validation | 128 modules (including 19 patterns) and 37 resources, 0 errors |
-| CI on Linux, Windows and macOS (Node 22 and 24), clean install, tarball, cross-OS frame hashes | **Green.** Runs 50494571219 and 50496258323; details in [docs/release-0.2.0.md](docs/release-0.2.0.md) |
+| CI on Linux, Windows and macOS (Node 22 and 24), clean install, tarball, cross-OS frame hashes | **Green.** Runs 50494571219, 50496258323, 50497035075 and 50497606569; details in [docs/release-0.2.0.md](docs/release-0.2.0.md) |
 
 ## Agent support
 

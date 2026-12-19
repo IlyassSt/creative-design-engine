@@ -59,8 +59,12 @@ test('directions: led by patterns that fit, pairwise different in idea, silent w
   for (const d of rich.directions) {
     assert.ok(d.cost <= d.budget && d.rationale.length > 40 && d.technologies.length > 0);
     const ids = d.patterns.map((p) => p.id);
-    for (const p of loadPatterns().filter((x) => ids.includes(x.id))) assert.ok(!p.conflicts.some((c) => ids.includes(c)), `conflict inside ${d.lead}`);
+    const members = loadPatterns().filter((x) => ids.includes(x.id));
+    for (const p of members) assert.ok(!p.conflicts.some((c) => ids.includes(c)), `conflict inside ${d.lead}`);
+    assert.equal(new Set(members.map((p) => p.composition)).size, members.length, `two compositions compete in ${d.lead}`);
   }
+  // Nothing the brief did not ask for that costs more than a little: no flavour configurator for headphones.
+  assert.ok(!rich.directions.some((d) => d.patterns.some((p) => p.id === 'patterns/configurator-world-shift')));
 
   // Restrained contexts get restrained patterns, never spectacle.
   const ops = proposeArtDirections('operations dashboard for a water utility');

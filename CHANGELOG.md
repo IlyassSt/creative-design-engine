@@ -20,7 +20,7 @@ From design rules to creative judgment. Release status: **candidate**. CI is gre
   - Leads differ pairwise on at least two of material, composition and motion.
   - Supports share the lead's world, never compete with it in motion, and stay within the intensity's cost budget.
   - A brief that names nothing a pattern is for gets none.
-- **`creative learn <source>`.** Studies a URL, a `github:owner/repo/path`, a file or stdin.
+- **`creative learn <source>`** (run from a clone of the engine). Studies a URL, a `github:owner/repo/path`, a file or stdin.
   - It stages facts for human review in `research/staging/learn/`: technique signals, dependencies, license, nearest modules, duplicate status, motion classification, compatibility notes and injection flags. Source text is never staged.
   - `learn draft` writes a skeleton outside the knowledge folders.
   - `learn promote` refuses unless a person removed the review marker and every TODO, the draft shares no 12-word run with the cached source (never skipped), and the module validates.
