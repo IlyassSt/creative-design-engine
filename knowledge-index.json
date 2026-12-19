@@ -3418,6 +3418,1434 @@
       "tokens": 1794
     },
     {
+      "id": "patterns/configurator-world-shift",
+      "type": "pattern",
+      "title": "Configurator with a world that shifts",
+      "summary": "Choosing a variant (flavour, colour, material) changes not just the product but its whole world: background, light, type colour and supporting imagery move together, so each option feels like a place.",
+      "path": "patterns/configurator-world-shift.md",
+      "categories": [
+        "ecommerce",
+        "marketing",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant",
+        "corporate"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "product configurator",
+        "variant picker",
+        "colour switcher",
+        "flavour selector",
+        "world colour change",
+        "theme per product",
+        "product carousel colour",
+        "material picker",
+        "customise product",
+        "swatch"
+      ],
+      "cost": "medium",
+      "related": [
+        "disciplines/interaction-design",
+        "disciplines/color",
+        "motion/interface-motion",
+        "techniques/three-d-scenes",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1836,
+      "material": [
+        "photographic"
+      ],
+      "composition": "object-centred",
+      "motion_language": "state-transition",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "disciplines/color",
+        "motion/interface-motion",
+        "techniques/three-d-scenes",
+        "techniques/photographic-collage"
+      ],
+      "stack": [
+        "css custom properties per variant",
+        "radio group",
+        "view transitions or crossfade",
+        "three.js or image sets"
+      ],
+      "typography": "One type system throughout; only colour tokens change per variant, and every variant palette is contrast-checked in advance.",
+      "assets": "The product in each variant from one locked viewpoint (renders or photography), plus per-variant supporting elements (fruit, fabric, light).",
+      "tradeoff": "Turns a dull option list into the most memorable part of a product page; every variant multiplies asset production and contrast checking.",
+      "verification": "observed",
+      "sources": [
+        "docs|getlayers.ai/layer/soda (public concept and preview: picking a flavour shifts the whole world colour)|proprietary|2026-12-19",
+        "docs|getlayers.ai/layer/kova (public concept: each flavour floods the studio in its own colour)|proprietary|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (depth carousel with role slots and colour crossfade)|no-license-study-only|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/contour-generated-typography",
+      "type": "pattern",
+      "title": "Typography generated from contours",
+      "summary": "Letterforms are not set but computed as iso-lines of a field (terrain, heat, pressure) in which the word is a raised region, so the type emerges from and dissolves back into a map. Data and lettering become one drawing.",
+      "path": "patterns/contour-generated-typography.md",
+      "categories": [
+        "motion-graphics",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "marketing"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant",
+        "ecommerce"
+      ],
+      "tasks": [],
+      "intensity": [
+        4,
+        5
+      ],
+      "keywords": [
+        "contour type",
+        "marching squares",
+        "iso lines",
+        "topographic lettering",
+        "generative type",
+        "field typography",
+        "terrain letters",
+        "procedural lettering",
+        "isobar",
+        "heat map type"
+      ],
+      "cost": "medium",
+      "related": [
+        "styles/topographic-lines",
+        "methodologies/procedural-motion-engineering",
+        "motion/deterministic-rendering",
+        "techniques/canvas-2d",
+        "motion/audiovisual-sync"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1914,
+      "material": [
+        "technical",
+        "print"
+      ],
+      "composition": "spatial-canvas",
+      "motion_language": "time-sequenced",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "styles/topographic-lines",
+        "methodologies/procedural-motion-engineering",
+        "motion/deterministic-rendering",
+        "techniques/canvas-2d"
+      ],
+      "stack": [
+        "canvas 2d",
+        "marching squares",
+        "value noise",
+        "deterministic seek(t) renderer"
+      ],
+      "typography": "The word is a field, so letter design means shaping a blurred mask; labels use a plotter-style stroke font or monospace, never system text inside the canvas.",
+      "assets": "An original glyph mask (drawn geometry, not a font) and a seeded noise function; nothing photographic.",
+      "tradeoff": "Unmistakably original and data-native; demanding to make readable, and meaningless without a concept that links the word to the field.",
+      "verification": "synthesized",
+      "sources": [
+        "own|examples/procedural-motion (ISOBAR: marching squares over value noise plus a blurred glyph mask, 120 BPM deterministic loop, cross-OS identical frames)|MIT|2026-12-19",
+        "own|methodologies/procedural-motion-engineering|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/image-filled-type-displacement",
+      "type": "pattern",
+      "title": "Image-filled type with scroll-linked displacement",
+      "summary": "A word is filled with the photograph or footage it names, and scrolling slowly moves or scales the image inside the letters, so the type becomes a window travelling over its subject.",
+      "path": "patterns/image-filled-type-displacement.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "portfolio",
+        "event-platform",
+        "ecommerce",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "image in text",
+        "video in text",
+        "text mask",
+        "knockout type",
+        "background-clip text",
+        "scroll parallax inside text",
+        "masked type",
+        "window type",
+        "place name filled with place"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/image-filled-typography",
+        "techniques/scroll-driven-animations",
+        "motion/scroll-choreography",
+        "disciplines/typography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2045,
+      "material": [
+        "photographic"
+      ],
+      "composition": "monumental-type",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/variable-font-proximity"
+      ],
+      "uses": [
+        "techniques/image-filled-typography",
+        "techniques/scroll-driven-animations",
+        "techniques/image-treatment"
+      ],
+      "stack": [
+        "css background-clip text",
+        "css mask-image",
+        "svg text mask",
+        "scroll-driven animations"
+      ],
+      "typography": "One to three heavy or wide words at 15vw or more, stroke widths of at least 10 px rendered; a thin outline keeps edges defined over pale areas.",
+      "assets": "A photograph or loop of the thing the word names, with texture that survives being seen only through letterforms.",
+      "tradeoff": "Ties name and subject into one image with almost no runtime cost; fails immediately if the fill could be any stock photo.",
+      "verification": "studied",
+      "sources": [
+        "source|magicuidesign/magicui@1675105:apps/www/registry/magicui/video-text.tsx (SVG text as a data-URL mask over video, sr-only fallback)|MIT|2026-12-19",
+        "own|examples/experiments/meridian-type (background-clip text with scroll zoom and a masked aperture reveal)|MIT|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (gradient-clipped and video-filled type entries)|no-license-study-only|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/kinetic-editorial-layout",
+      "type": "pattern",
+      "title": "Kinetic editorial layout",
+      "summary": "Magazine-grade composition where typography is the main event and moves with reading: statements read word by word at scroll pace, oversized running lines drift with scroll velocity, and the grid stays strict.",
+      "path": "patterns/kinetic-editorial-layout.md",
+      "categories": [
+        "portfolio",
+        "storytelling",
+        "marketing",
+        "corporate",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "editorial layout",
+        "kinetic type",
+        "scroll text reveal",
+        "manifesto scroll",
+        "word by word reveal",
+        "scroll velocity marquee",
+        "running headline",
+        "magazine layout",
+        "typographic storytelling",
+        "statement section"
+      ],
+      "cost": "low",
+      "related": [
+        "disciplines/editorial-composition",
+        "motion/kinetic-typography",
+        "disciplines/grid-systems",
+        "disciplines/typography",
+        "motion/scroll-choreography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2009,
+      "material": [
+        "print"
+      ],
+      "composition": "editorial-grid",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/pinned-cinematic-stage"
+      ],
+      "uses": [
+        "disciplines/editorial-composition",
+        "motion/kinetic-typography",
+        "disciplines/grid-systems"
+      ],
+      "stack": [
+        "css grid",
+        "css scroll-driven animations",
+        "intersection observer",
+        "motion library (optional)"
+      ],
+      "typography": "Two families at most: a display face with real character set very large and tight, and a reading face at comfortable measure; strict baseline and column alignment.",
+      "assets": "Mostly words. A few photographs cropped to the grid, captioned like a magazine; no decorative imagery.",
+      "tradeoff": "Expressive with almost no media cost; depends entirely on the writing and the type, and scroll-paced reading must never block reading.",
+      "verification": "studied",
+      "sources": [
+        "source|magicuidesign/magicui@1675105:apps/www/registry/magicui/text-reveal.tsx (sticky 200vh section, per-word opacity mapped to scroll ranges)|MIT|2026-12-19",
+        "source|magicuidesign/magicui@1675105:apps/www/registry/magicui/scroll-based-velocity.tsx (marquee speed and direction from scroll velocity)|MIT|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/spec-template.md (editorial mega type add-on: vw display, 0.75-0.9 leading, mono micro labels)|no-license-study-only|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/layered-panel-wipe",
+      "type": "pattern",
+      "title": "Layered panel wipes between scenes",
+      "summary": "Scenes change by sliding solid panels over one another, like set flats in a theatre, instead of fading. A panel rises over the hero, carries the next content, and fixed UI stays legible through blend modes.",
+      "path": "patterns/layered-panel-wipe.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "ecommerce",
+        "storytelling",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "panel wipe",
+        "slide over",
+        "panel transition",
+        "scene change",
+        "curtain transition",
+        "section takeover",
+        "clip-path wipe",
+        "layered panels",
+        "blend mode ui",
+        "exclusion blend"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/view-transitions",
+        "motion/camera-language",
+        "motion/scroll-choreography",
+        "motion/interface-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1965,
+      "material": [],
+      "composition": "layered-depth",
+      "motion_language": "state-transition",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "techniques/view-transitions",
+        "motion/camera-language",
+        "techniques/scroll-driven-animations"
+      ],
+      "stack": [
+        "css clip-path",
+        "css transforms",
+        "view transitions api",
+        "scroll-driven animations",
+        "mix-blend-mode"
+      ],
+      "typography": "Fixed UI (wordmark, nav, price) in one weight and size that survives every background via exclusion or difference blending.",
+      "assets": "Each scene needs a full-bleed background (video, image or flat colour); panels are solid colour, never decorative.",
+      "tradeoff": "Gives a page the rhythm of edited film for very little cost; overused, it becomes a slideshow and hides where content is.",
+      "verification": "studied",
+      "sources": [
+        "prompt|motionsites-web-builder@1.0.0:examples/prompt-hero.md (black panel slides up over a video hero, fixed UI in exclusion blend, gallery inside the panel)|no-license-study-only|2026-12-19",
+        "source|DavidHDev/react-bits@14b5503:src/content/Components/FlowingMenu/FlowingMenu.jsx (band revealed by clip-path inset from the entry edge)|MIT+Commons-Clause (study only)|2026-12-19",
+        "source|ibelick/motion-primitives@120f64f:components/core/transition-panel.tsx (keyed panels with enter/exit variants)|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/monumental-type-behind-subject",
+      "type": "pattern",
+      "title": "Monumental type behind the subject",
+      "summary": "A display word set at architectural scale sits behind a cut-out subject and in front of the backdrop, so the name and the object occupy one space. Depth comes from z-order, not effects.",
+      "path": "patterns/monumental-type-behind-subject.md",
+      "categories": [
+        "marketing",
+        "ecommerce",
+        "portfolio",
+        "storytelling",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "ghost word",
+        "giant word behind",
+        "monumental type",
+        "word behind product",
+        "mega type",
+        "type behind subject",
+        "cut-out over type",
+        "wordmark backdrop",
+        "depth sandwich"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/photographic-collage",
+        "techniques/image-treatment",
+        "disciplines/typography",
+        "disciplines/composition-hierarchy",
+        "motion/scroll-choreography"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2390,
+      "material": [
+        "photographic"
+      ],
+      "composition": "monumental-type",
+      "motion_language": "static",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "techniques/photographic-collage",
+        "techniques/image-treatment",
+        "disciplines/typography"
+      ],
+      "stack": [
+        "css",
+        "html",
+        "svg"
+      ],
+      "typography": "One word at 18-40vw, tight tracking, line-height under 0.85; the word is real text, partly hidden behind the subject on purpose.",
+      "assets": "A subject cut-out with a clean alpha edge plus a backdrop whose edge colour becomes the page background.",
+      "tradeoff": "Strong first impression for one product or name; the word is occluded, so its legibility depends on which letters stay visible.",
+      "verification": "studied",
+      "sources": [
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (giant display type as image; cut-out showcase add-on)|no-license-study-only|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/scroll.md#2 (title layered between backdrop and subject)|no-license-study-only|2026-12-19",
+        "docs|getlayers.ai/layer/soda (public concept and preview: cut-out can over script display type)|proprietary|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/optical-refraction-surface",
+      "type": "pattern",
+      "title": "Interactive optical refraction surface",
+      "summary": "A pane of virtual glass, water or lens bends the image behind it, and the bend responds to the pointer or scroll, so depth and material come from displacement of real content rather than from blur and glow.",
+      "path": "patterns/optical-refraction-surface.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "immersive-3d",
+        "motion-graphics",
+        "ecommerce"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "mobile-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "refraction",
+        "displacement",
+        "distorted glass",
+        "lens distortion",
+        "water ripple",
+        "grid distortion",
+        "fluted glass interactive",
+        "feDisplacementMap",
+        "warp image",
+        "pointer distortion"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/svg-filters",
+        "techniques/shader-backgrounds",
+        "styles/fluted-glass",
+        "styles/water-caustics",
+        "styles/lens-distortion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2008,
+      "material": [
+        "optical-glass"
+      ],
+      "composition": "full-bleed-media",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/procedural-material-surface"
+      ],
+      "uses": [
+        "techniques/svg-filters",
+        "techniques/shader-backgrounds",
+        "styles/fluted-glass",
+        "styles/lens-distortion"
+      ],
+      "stack": [
+        "svg feTurbulence and feDisplacementMap",
+        "webgl fragment shader with displacement texture",
+        "canvas"
+      ],
+      "typography": "Type stays outside the distortion or above it, crisp and undistorted; the refracting pane distorts imagery, never text people must read.",
+      "assets": "A detailed image or video behind the glass (refraction needs structure to bend) and, for WebGL, a displacement field texture.",
+      "tradeoff": "Convincing material presence from real content; expensive on large areas, and distorting text is an accessibility failure.",
+      "verification": "studied",
+      "sources": [
+        "source|nolly-studio/cult-ui@d71b142:apps/www/registry/default/ui/distorted-glass.tsx (fractal-noise turbulence feeding a displacement map over a radial pattern)|MIT|2026-12-19",
+        "source|DavidHDev/react-bits@14b5503:src/content/Backgrounds/GridDistortion/GridDistortion.jsx (pointer writes a decaying displacement field sampled by a fragment shader)|MIT+Commons-Clause (study only)|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (animated shader backdrop including fluted glass; cost heavy)|no-license-study-only|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/photographic-depth-collage",
+      "type": "pattern",
+      "title": "Photographic collage with spatial depth",
+      "summary": "Cut-out photographs are arranged on separate depth planes and drift at different rates with pointer or scroll, building a physical, paper-like space from flat images. Collage as architecture.",
+      "path": "patterns/photographic-depth-collage.md",
+      "categories": [
+        "marketing",
+        "portfolio",
+        "storytelling",
+        "event-platform",
+        "ecommerce"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "collage",
+        "cut-out photos",
+        "parallax layers",
+        "depth planes",
+        "paper collage",
+        "scattered gallery",
+        "pointer parallax",
+        "layered photography",
+        "scrapbook",
+        "editorial collage"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/photographic-collage",
+        "techniques/image-treatment",
+        "disciplines/composition-hierarchy",
+        "motion/camera-language",
+        "styles/paper-textures"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1820,
+      "material": [
+        "photographic",
+        "craft"
+      ],
+      "composition": "layered-depth",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "techniques/photographic-collage",
+        "techniques/image-treatment",
+        "styles/paper-textures",
+        "motion/camera-language"
+      ],
+      "stack": [
+        "css transforms",
+        "pointer events",
+        "scroll-driven animations",
+        "layered images"
+      ],
+      "typography": "A strong display face placed on one of the planes, often partly overlapped, with captions set like labels on the collage.",
+      "assets": "Six to twelve cut-out photographs with clean edges and consistent treatment (grade, grain, paper edge), plus a ground texture.",
+      "tradeoff": "Rich, handmade depth without 3D; demands careful cut-outs and art direction, and turns chaotic quickly.",
+      "verification": "studied",
+      "sources": [
+        "source|motionsites-web-builder@1.0.0:references/techniques/depth-and-interaction.md (pointer parallax depth layers, magnetic hover)|no-license-study-only|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/scroll.md#3 (viewport-scaled scattered gallery inside a sliding panel)|no-license-study-only|2026-12-19",
+        "source|DavidHDev/react-bits@14b5503:src/content/Components/CircularGallery/CircularGallery.jsx (frame-rate-independent smoothing, bend and focus per slot)|MIT+Commons-Clause (study only)|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/pinned-cinematic-stage",
+      "type": "pattern",
+      "title": "Pinned cinematic stage with scroll windows",
+      "summary": "One viewport is pinned while a long scroll runway drives several layers through overlapping time windows, so a story unfolds as one continuous shot without cuts. Choreography is written as a table first.",
+      "path": "patterns/pinned-cinematic-stage.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "portfolio",
+        "ecommerce",
+        "immersive-3d",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "mobile-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        4,
+        5
+      ],
+      "keywords": [
+        "pinned scene",
+        "sticky stage",
+        "scroll runway",
+        "scroll windows",
+        "continuous shot",
+        "scrollytelling",
+        "scene without cuts",
+        "cinematic scroll",
+        "scroll story",
+        "parallax layers"
+      ],
+      "cost": "high",
+      "related": [
+        "motion/scroll-choreography",
+        "techniques/scroll-driven-animations",
+        "motion/camera-language",
+        "techniques/photographic-collage",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2583,
+      "material": [
+        "photographic",
+        "atmospheric"
+      ],
+      "composition": "pinned-stage",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "high",
+      "conflicts": [
+        "patterns/kinetic-editorial-layout"
+      ],
+      "uses": [
+        "motion/scroll-choreography",
+        "techniques/scroll-driven-animations",
+        "motion/camera-language",
+        "techniques/photographic-collage",
+        "motion/easing-and-springs"
+      ],
+      "stack": [
+        "css scroll-driven animations",
+        "css custom properties",
+        "vanilla js",
+        "gsap scrolltrigger (optional)"
+      ],
+      "typography": "One title that recedes as the story starts, then short chapter captions (one line each) that enter and leave inside their own windows.",
+      "assets": "Three to six transparent layers cut from one scene (sky, midground, subject, foreground halves), registered to the same canvas.",
+      "tradeoff": "The most memorable scroll experience available, at the price of a long runway, heavy assets and a mandatory static alternative.",
+      "verification": "studied",
+      "sources": [
+        "source|motionsites-web-builder@1.0.0:references/techniques/scroll.md#2 (sticky cinematic stage, segment helper, pixel windows)|no-license-study-only|2026-12-19",
+        "prompt|motionsites-web-builder@1.0.0:examples/mostar-guide.md (cinematic scroll page specified as scroll ranges)|no-license-study-only|2026-12-19",
+        "source|textura-agency/ai-design-vault@f0cdc2b:.claude/skills/motion-system/SKILL.md (scroll progress grammar, one shared loop)|Unlicense|2026-12-19",
+        "docs|ui.aceternity.com/components/container-scroll-animation (3D rotate-in on scroll)|proprietary|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/procedural-material-surface",
+      "type": "pattern",
+      "title": "Procedural material surface",
+      "summary": "A living background generated by code (liquid metal, ink, silk, grain, dither) that stands in for photography as the brand's material, tuned per breakpoint and frozen into a still when motion is not wanted.",
+      "path": "patterns/procedural-material-surface.md",
+      "categories": [
+        "marketing",
+        "saas",
+        "portfolio",
+        "ai-assistant",
+        "immersive-3d",
+        "motion-graphics"
+      ],
+      "avoid": [
+        "dashboard",
+        "desktop-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        5
+      ],
+      "keywords": [
+        "procedural background",
+        "shader background",
+        "liquid metal",
+        "generative surface",
+        "animated gradient",
+        "noise field",
+        "dither background",
+        "material shader",
+        "living background",
+        "paper shaders"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/shader-backgrounds",
+        "styles/liquid-chrome",
+        "styles/grainy-gradients",
+        "styles/dithered-imagery",
+        "techniques/canvas-2d"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1981,
+      "material": [
+        "metal-chrome",
+        "atmospheric"
+      ],
+      "composition": "full-bleed-media",
+      "motion_language": "ambient-loop",
+      "a11y_risk": "low",
+      "conflicts": [
+        "patterns/optical-refraction-surface"
+      ],
+      "uses": [
+        "techniques/shader-backgrounds",
+        "styles/liquid-chrome",
+        "styles/grainy-gradients",
+        "styles/dithered-imagery"
+      ],
+      "stack": [
+        "webgl fragment shader",
+        "paper shaders or similar library",
+        "css gradients and svg noise as fallback"
+      ],
+      "typography": "Solid, high-contrast type on a calm region of the material, or on a solid band; the surface never sits behind body text.",
+      "assets": "No photographs: a small palette, a noise or flow function and tuned parameters per breakpoint; a captured still for fallback and reduced motion.",
+      "tradeoff": "A distinctive, resolution-independent material with no media licensing; GPU cost and the risk of looking like a generic gradient demo.",
+      "verification": "studied",
+      "sources": [
+        "source|nolly-studio/cult-ui@d71b142:apps/www/registry/default/ui/hero-liquid-metal.tsx (liquid-metal shader with separate desktop and mobile parameters)|MIT|2026-12-19",
+        "source|nolly-studio/cult-ui@d71b142:apps/www/registry/default/ui/dither-image.tsx (CSS-only Bayer dither via a pseudo-element matrix)|MIT|2026-12-19",
+        "docs|getlayers.ai backgrounds and gradients listing (public names and previews of procedural surfaces)|proprietary|2026-12-19",
+        "source|textura-agency/ai-design-vault@f0cdc2b:.claude/skills/optimize-3d-scene/references/patterns.md (device tiers, DPR caps, prewarm, visibility-gated loop)|Unlicense|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/schematic-sheet-system",
+      "type": "pattern",
+      "title": "Schematic sheet system for dense interfaces",
+      "summary": "An operational interface organised like an engineering drawing set: coded sheets, plotted rules, status encoded by shape and line pattern, and colour reserved for state. Identity through information design, not decoration.",
+      "path": "patterns/schematic-sheet-system.md",
+      "categories": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "corporate"
+      ],
+      "avoid": [
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "tasks": [],
+      "intensity": [
+        0,
+        2
+      ],
+      "keywords": [
+        "operations dashboard",
+        "control room",
+        "schematic",
+        "sheet codes",
+        "status shapes",
+        "hatching",
+        "dense interface",
+        "monitoring",
+        "scada",
+        "engineering drawing"
+      ],
+      "cost": "none",
+      "related": [
+        "disciplines/data-visualization",
+        "disciplines/information-architecture",
+        "disciplines/grid-systems",
+        "styles/blueprint-grids",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1780,
+      "material": [
+        "technical"
+      ],
+      "composition": "dense-data",
+      "motion_language": "static",
+      "a11y_risk": "low",
+      "conflicts": [],
+      "uses": [
+        "disciplines/data-visualization",
+        "disciplines/grid-systems",
+        "styles/blueprint-grids",
+        "disciplines/information-architecture"
+      ],
+      "stack": [
+        "css grid",
+        "svg charts",
+        "html tables",
+        "system or neutral grotesque plus monospace"
+      ],
+      "typography": "A neutral sans for reading and a monospace for codes, readings and timestamps; tabular figures everywhere numbers align.",
+      "assets": "None: identity comes from codes, rules, shapes, hatching and a strict grid; icons only where they encode status.",
+      "tradeoff": "Calm, fast and unmistakably professional at zero runtime cost; it looks plain in a screenshot and depends on excellent information architecture.",
+      "verification": "synthesized",
+      "sources": [
+        "own|examples/operations-dashboard (sheet codes A1-B2, hatched critical, solid warning, dashed advisory, banded chart with text summary)|MIT|2026-12-19",
+        "own|examples/comparisons/ops-conventional and ops-polished (same data at three levels)|MIT|2026-12-19",
+        "own|disciplines/data-visualization|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/scroll-exploded-product",
+      "type": "pattern",
+      "title": "Scroll-driven exploded product view",
+      "summary": "A product separates into its layers as the visitor scrolls, each part labelled as it moves apart, then reassembles. Shows how something is made, which is a claim no photograph makes.",
+      "path": "patterns/scroll-exploded-product.md",
+      "categories": [
+        "marketing",
+        "ecommerce",
+        "storytelling",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "ai-assistant",
+        "mobile-app"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "exploded view",
+        "product layers",
+        "teardown",
+        "assembly animation",
+        "parts separating",
+        "scroll product",
+        "product anatomy",
+        "watch movement",
+        "device layers",
+        "how it is made"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/scroll-driven-animations",
+        "motion/scroll-choreography",
+        "techniques/three-d-scenes",
+        "disciplines/information-architecture"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1961,
+      "material": [
+        "technical",
+        "metal-chrome"
+      ],
+      "composition": "object-centred",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "techniques/scroll-driven-animations",
+        "motion/scroll-choreography",
+        "techniques/three-d-scenes",
+        "techniques/canvas-2d"
+      ],
+      "stack": [
+        "svg or layered images",
+        "css scroll-driven animations",
+        "js fallback",
+        "three.js for real 3d"
+      ],
+      "typography": "Technical labels with leader lines, set in a mono or small-caps face; one line of copy per layer, numbered in order of assembly.",
+      "assets": "The product drawn or rendered as separate, registered layers (or a 3D model with named parts), lit consistently.",
+      "tradeoff": "Communicates craft and engineering better than any copy; requires real layered assets and a careful phone version.",
+      "verification": "synthesized",
+      "sources": [
+        "own|examples/product-showcase (six-layer exploded watch movement, CSS view timeline with JS fallback, phone pin)|MIT|2026-12-19",
+        "docs|ui.aceternity.com/components/macbook-scroll (image emerging from a laptop screen on scroll, credited to fey.com)|proprietary|2026-12-19",
+        "source|textura-agency/ai-design-vault@f0cdc2b:.claude/skills/optimize-3d-scene/references/patterns.md (scroll writes one uniform, GPU interpolates per part)|Unlicense|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/scroll-scrubbed-sequence",
+      "type": "pattern",
+      "title": "Scroll-scrubbed image sequence",
+      "summary": "A pre-rendered sequence of frames (a product turning, a liquid pouring, a building assembling) is drawn to a canvas frame by frame as the visitor scrolls, giving film-quality motion under the visitor's control.",
+      "path": "patterns/scroll-scrubbed-sequence.md",
+      "categories": [
+        "marketing",
+        "ecommerce",
+        "storytelling",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        4,
+        5
+      ],
+      "keywords": [
+        "image sequence",
+        "scroll video",
+        "frame scrubbing",
+        "scroll scrub",
+        "canvas frames",
+        "product turntable",
+        "apple style scroll",
+        "sequence animation",
+        "scrollytelling video",
+        "frame cache"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/canvas-2d",
+        "techniques/scroll-driven-animations",
+        "motion/scroll-choreography",
+        "techniques/image-treatment",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1939,
+      "material": [
+        "photographic"
+      ],
+      "composition": "object-centred",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/pinned-cinematic-stage"
+      ],
+      "uses": [
+        "techniques/canvas-2d",
+        "techniques/scroll-driven-animations",
+        "techniques/image-treatment"
+      ],
+      "stack": [
+        "canvas 2d",
+        "image decode api",
+        "intersection observer",
+        "video with currentTime (alternative)"
+      ],
+      "typography": "Sparse captions placed in the frame's empty zone, entering at specific frame ranges; one headline at the start, one call to action at the end.",
+      "assets": "60-150 frames rendered or filmed with a locked camera and consistent light, exported at two sizes (desktop and phone) as compressed WebP or AVIF.",
+      "tradeoff": "The most cinematic product motion achievable on the web; heavy downloads, a long production pipeline and a mandatory still alternative.",
+      "verification": "studied",
+      "sources": [
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (scroll-scrubbed video with canvas frame cache, cost heavy; boomerang loop)|no-license-study-only|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/video-and-media.md (frame cache, framing and focal point guidance)|no-license-study-only|2026-12-19",
+        "source|textura-agency/ai-design-vault@f0cdc2b:.claude/skills/optimize-3d-scene/references/patterns.md (prewarm before handoff; chunk long decodes; iOS URL-bar resize)|Unlicense|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/spatial-morph-navigation",
+      "type": "pattern",
+      "title": "Spatial morph navigation",
+      "summary": "Moving from a list to a detail view morphs the tapped element into the new screen (card to page, thumbnail to hero), so navigation feels like going closer rather than jumping somewhere else.",
+      "path": "patterns/spatial-morph-navigation.md",
+      "categories": [
+        "ecommerce",
+        "mobile-app",
+        "portfolio",
+        "saas",
+        "event-platform",
+        "corporate"
+      ],
+      "avoid": [
+        "motion-graphics"
+      ],
+      "tasks": [],
+      "intensity": [
+        1,
+        4
+      ],
+      "keywords": [
+        "shared element transition",
+        "morph navigation",
+        "card to detail",
+        "view transitions",
+        "layout animation",
+        "container transform",
+        "hero transition",
+        "expanding card",
+        "spatial navigation",
+        "continuity"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/view-transitions",
+        "motion/shape-morphing",
+        "motion/interface-motion",
+        "disciplines/information-architecture",
+        "disciplines/platform-conventions"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1787,
+      "material": [],
+      "composition": "spatial-canvas",
+      "motion_language": "state-transition",
+      "a11y_risk": "low",
+      "conflicts": [],
+      "uses": [
+        "techniques/view-transitions",
+        "motion/shape-morphing",
+        "motion/interface-motion",
+        "motion/easing-and-springs"
+      ],
+      "stack": [
+        "view transitions api",
+        "motion layout animations",
+        "flip technique",
+        "native shared element transitions"
+      ],
+      "typography": "Titles keep their identity across the morph (same element, scaled and moved), so the reader's eye never loses its place.",
+      "assets": "Thumbnails and detail images must be the same picture at different crops; nothing extra.",
+      "tradeoff": "Makes navigation legible and calm at almost no cost; done wrong (slow, bouncy, everywhere) it delays every task.",
+      "verification": "studied",
+      "sources": [
+        "source|ibelick/motion-primitives@120f64f:components/core/morphing-dialog.tsx (shared layout ids between trigger and dialog, focus handling, Escape)|MIT|2026-12-19",
+        "source|ibelick/motion-primitives@120f64f:components/core/transition-panel.tsx (keyed content swap with variants)|MIT|2026-12-19",
+        "own|techniques/view-transitions|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/spotlight-layer-reveal",
+      "type": "pattern",
+      "title": "Spotlight reveal of a hidden layer",
+      "summary": "Two registered images share one frame; a soft aperture that follows the pointer (or a finger, or a slider) uncovers the second. Works when the hidden image is the point: x-ray, night, strata, before and after.",
+      "path": "patterns/spotlight-layer-reveal.md",
+      "categories": [
+        "marketing",
+        "storytelling",
+        "portfolio",
+        "ecommerce",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "spotlight reveal",
+        "cursor reveal",
+        "mask follows cursor",
+        "x-ray reveal",
+        "before and after",
+        "lens",
+        "reveal layer",
+        "peel back",
+        "hidden image",
+        "aperture"
+      ],
+      "cost": "medium",
+      "related": [
+        "techniques/image-filled-typography",
+        "techniques/image-treatment",
+        "disciplines/interaction-design",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2080,
+      "material": [
+        "photographic"
+      ],
+      "composition": "full-bleed-media",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "techniques/image-filled-typography",
+        "techniques/image-treatment"
+      ],
+      "stack": [
+        "css mask-image",
+        "radial-gradient",
+        "pointer events",
+        "requestAnimationFrame"
+      ],
+      "typography": "Large, calm display type placed where the aperture rarely goes (top band or a corner); body copy stays outside the reveal area.",
+      "assets": "Two images with identical framing and registration: the surface and what lies beneath (strata, night, interior, render).",
+      "tradeoff": "Rewards curiosity on desktop; on touch and for keyboard users it needs a real alternative, or half the audience never sees the second image.",
+      "verification": "studied",
+      "sources": [
+        "prompt|motionsites-web-builder@1.0.0:examples/interactive-discovery.md (geology brand, cursor spotlight reveals a second image)|no-license-study-only|2026-12-19",
+        "source|magicuidesign/magicui@1675105:apps/www/registry/magicui/lens.tsx (radial-gradient mask following the pointer)|MIT|2026-12-19",
+        "source|ibelick/motion-primitives@120f64f:components/core/image-comparison.tsx (spring-driven divider between two images)|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/svg-path-wordmark",
+      "type": "pattern",
+      "title": "Constructed SVG path wordmark",
+      "summary": "A name built from geometric strokes and shapes that assemble on screen (lines draw, arcs close, counters appear), so the identity is shown being constructed. Works from a header mark to a full-screen title.",
+      "path": "patterns/svg-path-wordmark.md",
+      "categories": [
+        "corporate",
+        "portfolio",
+        "event-platform",
+        "marketing",
+        "motion-graphics",
+        "storytelling"
+      ],
+      "avoid": [
+        "dashboard",
+        "ai-assistant"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "svg wordmark",
+        "line drawing animation",
+        "stroke dashoffset",
+        "constructed letters",
+        "geometric lettering",
+        "logo animation",
+        "path typography",
+        "self drawing text",
+        "monoline type",
+        "wordmark assembly"
+      ],
+      "cost": "low",
+      "related": [
+        "motion/shape-morphing",
+        "motion/kinetic-typography",
+        "disciplines/typography",
+        "techniques/svg-filters",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1719,
+      "material": [
+        "technical"
+      ],
+      "composition": "monumental-type",
+      "motion_language": "time-sequenced",
+      "a11y_risk": "low",
+      "conflicts": [],
+      "uses": [
+        "motion/shape-morphing",
+        "motion/kinetic-typography",
+        "disciplines/typography"
+      ],
+      "stack": [
+        "svg paths",
+        "stroke-dasharray and stroke-dashoffset",
+        "css animations",
+        "web animations api"
+      ],
+      "typography": "Letters designed as a small kit of strokes (lines, arcs, circles) on a shared grid, with consistent stroke width and terminals; the name also exists as live text.",
+      "assets": "Hand-built SVG letter paths, drawn in a vector editor or generated from geometry; no font file needed.",
+      "tradeoff": "Ownable and light, and it explains the brand's construction or precision; designing the letters well takes real type skill.",
+      "verification": "studied",
+      "sources": [
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (geometric SVG wordmark assembly for institutions and studios)|no-license-study-only|2026-12-19",
+        "prompt|motionsites-web-builder@1.0.0:examples/prompt-hero.md (wordmark and mark specified as SVG paths with viewBox and stroke widths)|no-license-study-only|2026-12-19",
+        "own|examples/procedural-motion (original stroke-built glyphs and a plotter label font)|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/variable-font-proximity",
+      "type": "pattern",
+      "title": "Variable-font proximity type",
+      "summary": "Letters respond to the pointer by moving along variable-font axes (weight, width, slant), so a headline swells and leans where the visitor's attention is. Typography itself becomes the interface.",
+      "path": "patterns/variable-font-proximity.md",
+      "categories": [
+        "portfolio",
+        "marketing",
+        "event-platform",
+        "motion-graphics",
+        "storytelling"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "ai-assistant",
+        "ecommerce"
+      ],
+      "tasks": [],
+      "intensity": [
+        3,
+        5
+      ],
+      "keywords": [
+        "variable font",
+        "font variation",
+        "text pressure",
+        "proximity type",
+        "responsive weight",
+        "axis animation",
+        "wght axis",
+        "wdth axis",
+        "type reacts to cursor",
+        "typographic interaction"
+      ],
+      "cost": "low",
+      "related": [
+        "techniques/variable-fonts",
+        "motion/kinetic-typography",
+        "disciplines/typography",
+        "motion/reduced-motion"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2051,
+      "material": [],
+      "composition": "monumental-type",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/image-filled-type-displacement"
+      ],
+      "uses": [
+        "techniques/variable-fonts",
+        "motion/kinetic-typography"
+      ],
+      "stack": [
+        "variable font (wght",
+        "wdth",
+        "slnt or ital axes)",
+        "css font-variation-settings",
+        "requestAnimationFrame"
+      ],
+      "typography": "A variable family with wide axis ranges; one line of display type where each letter is its own span, plus a plain-text copy for assistive technology.",
+      "assets": "A licensed variable font file with the needed axes, subset to the letters used, served locally.",
+      "tradeoff": "Cheap and expressive, entirely in type; the font license and axis range decide what is possible, and the effect means nothing on touch screens.",
+      "verification": "studied",
+      "sources": [
+        "source|DavidHDev/react-bits@14b5503:src/content/TextAnimations/TextPressure/TextPressure.jsx (per-letter distance mapped to wght, wdth, ital; idle stop; reduced motion)|MIT+Commons-Clause (study only)|2026-12-19",
+        "source|DavidHDev/react-bits@14b5503:src/content/TextAnimations/VariableProximity/VariableProximity.jsx (radius falloff between two variation settings)|MIT+Commons-Clause (study only)|2026-12-19",
+        "source|motionsites-web-builder@1.0.0:references/techniques/INDEX.md (editorial mega type add-on)|no-license-study-only|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/voice-reactive-surface",
+      "type": "pattern",
+      "title": "Voice-reactive interface surface",
+      "summary": "A visual surface (a form, a ring, a line, a type axis) that responds to live audio level and spectrum, so a voice assistant visibly listens, thinks and speaks. State, not decoration.",
+      "path": "patterns/voice-reactive-surface.md",
+      "categories": [
+        "ai-assistant",
+        "mobile-app",
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "avoid": [
+        "dashboard",
+        "ecommerce",
+        "corporate"
+      ],
+      "tasks": [],
+      "intensity": [
+        2,
+        4
+      ],
+      "keywords": [
+        "voice interface",
+        "audio reactive",
+        "listening state",
+        "voice assistant",
+        "waveform",
+        "microphone visualisation",
+        "speaking indicator",
+        "analysernode",
+        "audio level",
+        "conversational ui"
+      ],
+      "cost": "medium",
+      "related": [
+        "disciplines/conversational-interfaces",
+        "motion/audiovisual-sync",
+        "techniques/canvas-2d",
+        "motion/reduced-motion",
+        "disciplines/accessibility"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 2001,
+      "material": [],
+      "composition": "conversational",
+      "motion_language": "audio-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [],
+      "uses": [
+        "disciplines/conversational-interfaces",
+        "motion/audiovisual-sync",
+        "techniques/canvas-2d",
+        "techniques/variable-fonts"
+      ],
+      "stack": [
+        "web audio api analysernode",
+        "getusermedia",
+        "canvas 2d or svg",
+        "css custom properties"
+      ],
+      "typography": "Live transcript in a calm reading face beneath the surface; state labels (Listening, Thinking, Speaking) always present as text.",
+      "assets": "None beyond the drawn form; the visual is generated from audio data and a small set of state colours.",
+      "tradeoff": "Makes an invisible exchange legible and trustworthy; needs microphone permission, honest states and a text path for people who cannot or will not speak.",
+      "verification": "synthesized",
+      "sources": [
+        "own|disciplines/conversational-interfaces (turn states, transcript, interruption)|MIT|2026-12-19",
+        "source|DavidHDev/react-bits@14b5503:src/content/TextAnimations/TextPressure/TextPressure.jsx (axis values driven by a continuous input, idle stop)|MIT+Commons-Clause (study only)|2026-12-19",
+        "docs|developer.mozilla.org Web Audio API AnalyserNode (getByteFrequencyData, smoothingTimeConstant)|CC-BY-SA|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/wayfinding-legibility",
+      "type": "pattern",
+      "title": "Wayfinding legibility system",
+      "summary": "An interface designed like good signage: content readable at arm's length and in motion, time and place always explicit, categories distinguished by shape as well as colour, and one live signal colour.",
+      "path": "patterns/wayfinding-legibility.md",
+      "categories": [
+        "event-platform",
+        "mobile-app",
+        "corporate",
+        "saas"
+      ],
+      "avoid": [
+        "motion-graphics",
+        "immersive-3d"
+      ],
+      "tasks": [],
+      "intensity": [
+        0,
+        2
+      ],
+      "keywords": [
+        "wayfinding",
+        "signage",
+        "legibility",
+        "schedule app",
+        "event app",
+        "arm-length reading",
+        "time zone",
+        "venue map",
+        "transit style",
+        "senior users"
+      ],
+      "cost": "none",
+      "related": [
+        "disciplines/typography",
+        "disciplines/information-architecture",
+        "disciplines/platform-conventions",
+        "disciplines/accessibility",
+        "disciplines/color"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1576,
+      "material": [],
+      "composition": "editorial-grid",
+      "motion_language": "static",
+      "a11y_risk": "low",
+      "conflicts": [],
+      "uses": [
+        "disciplines/typography",
+        "disciplines/information-architecture",
+        "disciplines/platform-conventions",
+        "disciplines/color"
+      ],
+      "stack": [
+        "system fonts",
+        "css grid",
+        "native platform components",
+        "svg maps"
+      ],
+      "typography": "Platform system type at large sizes with generous line height; times and rooms in heavier weights; nothing below 15 px on phones.",
+      "assets": "A simple venue map in SVG and a small set of category shapes; no imagery is required.",
+      "tradeoff": "Fast, inclusive and trustworthy for people on the move; visually modest, so identity must come from precise content and one signature colour.",
+      "verification": "synthesized",
+      "sources": [
+        "own|examples/congress-app (venue time zone on every view, live coral, shape-coded tracks, walking time to rooms)|MIT|2026-12-19",
+        "own|disciplines/platform-conventions|MIT|2026-12-19",
+        "own|disciplines/typography|MIT|2026-12-19"
+      ]
+    },
+    {
       "id": "workflows/audit-project",
       "type": "workflow",
       "title": "Audit a project",
