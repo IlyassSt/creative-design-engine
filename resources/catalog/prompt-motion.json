@@ -27,13 +27,14 @@
     "notes": "Video output: watch for flashing above 3 per second."
   },
   "verified_facts": [
-    "Its published method: one governing concept, an explicit banned list, beat-based timing, a single HTML file computing each frame from time, headless capture with motion blur, and one review frame per beat before the full render."
+    "Its published method: one governing concept, an explicit banned list, beat-based timing, a single HTML file computing each frame from time, headless capture with motion blur, and one review frame per beat before the full render.",
+    "robots.txt (2026-12-19) allows generic agents, disallows AI crawlers by name (including ClaudeBot and anthropic-ai), and sends Content-Signal search=yes, ai-train=no, use=reference."
   ],
   "recommendations": ["The research pipeline treats it as manual-only (no automated fetching) to honor its AI-crawler signals."],
   "provenance": {
     "retrieval_method": "html",
     "sources": ["https://prompt-motion.com", "https://prompt-motion.com/robots.txt"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "medium",
     "status": "partial",
     "limitations": "Only a few user-initiated reference fetches were made, in line with its robots signals."

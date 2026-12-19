@@ -29,12 +29,16 @@
     "reduced_motion": "manual",
     "notes": "Verify per component."
   },
-  "verified_facts": ["Registry listed 307 items on 2026-12-18."],
+  "verified_facts": [
+    "Registry listed 307 items on 2026-12-18.",
+    "Registry index (2026-12-19) lists 307 items; most frequent declared dependencies: motion (65), lucide-react, @base-ui/react, @paper-design/shaders-react (10).",
+    "In a sample of component sources read on 2026-12-19, 0 of 5 included prefers-reduced-motion handling (small sample; check each component)."
+  ],
   "recommendations": ["Useful when a product identity is tactile and playful; restyle to avoid recognizable defaults."],
   "provenance": {
     "retrieval_method": "registry",
     "sources": ["https://www.cult-ui.com/r/registry.json"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

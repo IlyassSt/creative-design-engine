@@ -29,12 +29,17 @@
     "reduced_motion": "manual",
     "notes": "Built on accessible primitives; verify reduced-motion behavior per component."
   },
-  "verified_facts": ["Registry listed 789 items on 2026-12-18.", "npm package @animate-ui/react 2.5.1 declares \"SEE LICENSE IN LICENSE.md\"."],
+  "verified_facts": [
+    "Registry listed 789 items on 2026-12-18.",
+    "npm package @animate-ui/react 2.5.1 declares \"SEE LICENSE IN LICENSE.md\".",
+    "Registry index (2026-12-19) lists 789 items; most frequent declared dependencies: none declared at index level.",
+    "In a sample of component sources read on 2026-12-19, 0 of 6 included prefers-reduced-motion handling (small sample; check each component)."
+  ],
   "recommendations": ["A measured way to add functional motion to an existing shadcn app without inventing a motion system."],
   "provenance": {
     "retrieval_method": "registry",
     "sources": ["https://animate-ui.com/r/registry.json", "https://www.npmjs.com/package/@animate-ui/react"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

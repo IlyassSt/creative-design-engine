@@ -34,7 +34,9 @@
   },
   "verified_facts": [
     "Registry index at https://magicui.design/r/registry.json listed 258 items on 2026-12-18.",
-    "Official MCP server published on npm as @magicuidesign/mcp (MIT)."
+    "Official MCP server published on npm as @magicuidesign/mcp (MIT).",
+    "Registry index (2026-12-19) lists 258 items; most frequent declared dependencies: motion (31 items), next-themes, @radix-ui/react-icons.",
+    "In a sample of component sources read on 2026-12-19, 3 of 6 included prefers-reduced-motion handling (small sample; check each component)."
   ],
   "recommendations": [
     "Pick one or two effects that express the identity; a page assembled from many effect components reads as a template.",
@@ -43,7 +45,7 @@
   "provenance": {
     "retrieval_method": "registry",
     "sources": ["https://magicui.design/r/registry.json", "https://www.npmjs.com/package/@magicuidesign/mcp"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

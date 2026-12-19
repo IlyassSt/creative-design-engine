@@ -144,19 +144,21 @@
     },
     {
       "resource": "twenty-first-dev",
-      "adapter": "html-meta",
-      "target": "https://21st.dev/"
+      "adapter": "manual",
+      "target": "https://21st.dev/",
+      "note": "Terms (2026-12-19) prohibit automated collection from the marketplace; verify manually."
     },
     {
       "resource": "libraries-dev",
-      "adapter": "html-meta",
-      "target": "https://libraries.dev/"
+      "adapter": "manual",
+      "target": "https://libraries.dev/",
+      "note": "robots.txt (2026-12-19) disallows AI crawlers by name, Content-Signal use=reference; verify manually."
     },
     {
       "resource": "prompt-motion",
       "adapter": "manual",
       "target": "https://prompt-motion.com/",
-      "note": "robots.txt declares ai-train=no and blocks AI crawlers; verify manually only."
+      "note": "robots.txt (2026-12-19) disallows AI crawlers by name (ClaudeBot, anthropic-ai); Content-Signal ai-train=no, use=reference. Manual only."
     },
     {
       "resource": "aceternity-ui",

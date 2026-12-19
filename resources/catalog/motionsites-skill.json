@@ -27,13 +27,14 @@
     "notes": "Its workflow mentions reduced-motion support; verify generated output."
   },
   "verified_facts": [
-    "Workflow: three mood words, pick one reference, adapt to brand, build, then one desktop+mobile screenshot pass fixing blockers plus the two weakest checklist items."
+    "Workflow: three mood words, pick one reference, adapt to brand, build, then one desktop+mobile screenshot pass fixing blockers plus the two weakest checklist items.",
+    "SKILL.md headings (2026-12-19): read the brief and decide rather than interrogate, pick one reference design, make it theirs, build, look once and fix what matters, deliver."
   ],
   "recommendations": ["Its start-from-a-reference-template approach conflicts with identity-first design if used verbatim; borrow the screenshot review loop instead."],
   "provenance": {
     "retrieval_method": "github",
     "sources": ["https://github.com/Motionsites-AI/claude-skill"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

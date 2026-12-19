@@ -30,15 +30,24 @@
   },
   "verified_facts": [
     "robots.txt allows all paths except /api/ and /auth/.",
-    "Prompt bodies sampled were behind the paid Premium tier; plans were free plus lifetime tiers ($139/$199/$249) on 2026-12-18."
+    "Prompt bodies sampled were behind the paid Premium tier; plans were free plus lifetime tiers ($139/$199/$249) on 2026-12-18.",
+    "Terms of use (2026-12-19): a subscription does not grant the right to duplicate, archive or extract the library, or a substantial part of it, in bulk, manually or through automation; prompt templates may not be redistributed or sold as standalone products; automated monitoring detects abnormal copying.",
+    "Docs (2026-12-19): each prompt is one self-contained HTML file (no build step or dependencies) meant to be translated into the target stack; template source is a Next.js project that server-renders content and loads 3D, shader and motion code after the page is usable.",
+    "Docs (2026-12-19) report a median mobile PageSpeed Performance of 98 for templates, measured by GetLayers (not independently verified)."
   ],
   "recommendations": [
     "Structural lesson (inferred from its docs): separate craft parameters (motion, depth) from content and write tuned values into the prompt; this engine's templates follow the same split."
   ],
   "provenance": {
     "retrieval_method": "html",
-    "sources": ["https://www.getlayers.ai", "https://www.getlayers.ai/robots.txt", "https://studio.getlayers.ai"],
-    "verified": "2026-12-18",
+    "sources": [
+      "https://www.getlayers.ai",
+      "https://www.getlayers.ai/robots.txt",
+      "https://studio.getlayers.ai",
+      "https://www.getlayers.ai/terms-of-use",
+      "https://www.getlayers.ai/docs"
+    ],
+    "verified": "2026-12-19",
     "confidence": "medium",
     "status": "partial",
     "limitations": "Premium prompt bodies not accessed (paywalled); prompt structure is inferred from public docs and descriptions."

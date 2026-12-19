@@ -28,12 +28,17 @@
   "integration": {
     "example": "npx impeccable detect --json"
   },
-  "verified_facts": ["Apache-2.0 repository with 24 commands and a detector of 63 deterministic rules (JSON/SARIF output).", "Uses PRODUCT.md and DESIGN.md context files."],
+  "verified_facts": [
+    "Apache-2.0 repository with 24 commands and a detector of 63 deterministic rules (JSON/SARIF output).",
+    "Uses PRODUCT.md and DESIGN.md context files.",
+    "README (2026-12-19): 24 commands grouped as steer (bolder, quieter, distill, colorize, typeset, layout…), review (critique, audit), finish (polish, harden, clarify, adapt, optimize…), iterate live, and plan (shape, init → PRODUCT.md, document → DESIGN.md, extract).",
+    "README (2026-12-19): its detector runs as an agent hook, a CLI (directory or rendered URL) and in CI with GitHub annotations, SARIF and GitLab reports; shared, tracked project files include design.json, surfaces/*.md and audit/ignore.md."
+  ],
   "recommendations": ["Complementary, not competing: run its detector in CI next to `creative audit`, and keep CREATIVE.md compatible with an existing DESIGN.md."],
   "provenance": {
     "retrieval_method": "github",
     "sources": ["https://github.com/pbakaus/impeccable", "https://impeccable.style"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

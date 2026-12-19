@@ -29,12 +29,17 @@
     "reduced_motion": "manual",
     "notes": "Add reduced-motion fallbacks; split-text effects must keep the full string available to screen readers."
   },
-  "verified_facts": ["Registry listed 1362 items (including 4 variants per component) on 2026-12-18.", "LICENSE file is MIT + Commons Clause v1.0; GitHub reports NOASSERTION."],
+  "verified_facts": [
+    "Registry listed 1362 items (including 4 variants per component) on 2026-12-18.",
+    "LICENSE file is MIT + Commons Clause v1.0; GitHub reports NOASSERTION.",
+    "Registry index (2026-12-19) lists 1366 items; most frequent declared dependencies: motion (160), gsap (72), ogl (40), three (24), matter-js.",
+    "In a sample of component sources read on 2026-12-19, 5 of 6 included prefers-reduced-motion handling (small sample; check each component)."
+  ],
   "recommendations": ["Good for learning how an effect is built; reimplement the idea in your own code when you need to redistribute."],
   "provenance": {
     "retrieval_method": "registry",
     "sources": ["https://reactbits.dev/r/registry.json", "https://github.com/DavidHDev/react-bits"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

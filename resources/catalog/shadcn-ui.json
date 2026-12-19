@@ -35,7 +35,8 @@
   "verified_facts": [
     "Index of first-party items at https://ui.shadcn.com/r/index.json; open directory of 673 third-party registry namespaces at https://ui.shadcn.com/r/registries.json.",
     "Supports Radix, Base UI or React Aria as the primitive base.",
-    "Official MCP server installable with `npx shadcn@latest mcp init`; Codex must be configured manually."
+    "Official MCP server installable with `npx shadcn@latest mcp init`; Codex must be configured manually.",
+    "Registry index (2026-12-19) lists 65 items; most frequent declared dependencies: @base-ui/react, cmdk, sonner, recharts, embla-carousel-react."
   ],
   "recommendations": [
     "Default foundation for React SaaS, dashboards and internal tools: restyle tokens first so the result does not look like every other shadcn app.",
@@ -44,7 +45,7 @@
   "provenance": {
     "retrieval_method": "registry",
     "sources": ["https://ui.shadcn.com/r/index.json", "https://ui.shadcn.com/docs/mcp", "https://github.com/shadcn-ui/ui"],
-    "verified": "2026-12-18",
+    "verified": "2026-12-19",
     "confidence": "high",
     "status": "verified"
   },

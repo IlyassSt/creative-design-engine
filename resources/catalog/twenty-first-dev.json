@@ -33,13 +33,15 @@
   },
   "verified_facts": [
     "The former Magic MCP was replaced by the 21st MCP at https://21st.dev/api/mcp (OAuth or x-api-key); old Magic API keys were reset.",
-    "No public /r/registry.json (404)."
+    "No public /r/registry.json (404).",
+    "robots.txt (2026-12-19) sends Content-Signal ai-train=no, search=yes, ai-input=yes.",
+    "Terms (2026-12-19) prohibit automated collection from the marketplace (scraping, bots, crawlers) and republishing its metadata or media without permission; the engine therefore treats 21st.dev as manual-only."
   ],
   "recommendations": ["Use for browsing ideas; check each component's license and accessibility individually before adopting it."],
   "provenance": {
     "retrieval_method": "html",
-    "sources": ["https://21st.dev", "https://github.com/21st-dev/magic-mcp"],
-    "verified": "2026-12-18",
+    "sources": ["https://21st.dev", "https://github.com/21st-dev/magic-mcp", "https://21st.dev/robots.txt", "https://21st.dev/terms"],
+    "verified": "2026-12-19",
     "confidence": "medium",
     "status": "partial"
   },
