@@ -185,13 +185,13 @@ Treat the comparisons as illustrations of what the engine changes, not as proof 
 | Test | Count | Class | Reason |
 |---|---:|---|---|
 | Screenshot capture | 4 | Optional by design | Runs only with `CAPTURE_SHOTS=1`; it produces docs images, not assertions |
-| Visual regression | 4 on Windows and macOS, 0 on Linux | Platform-dependent | **Linux baselines are now committed** (from `visual-baselines.yml` run 50493812846, reviewed by eye) and the checks pass in CI. Other operating systems have no baselines, so the checks skip there |
+| Visual regression | 4 on Windows and macOS, 0 on Linux | Platform-dependent | **Linux baselines are now committed** (from `visual-baselines.yml`, reviewed by eye) and the checks pass in CI. Other operating systems have no baselines, so the checks skip there |
 | Claimed-decision checks for the dashboard and motion demos | 0 (was 2) | Missing coverage | **Resolved this phase**: rendered anchors were added and the tests now run |
 
 ### Cross-platform reproducibility
 
 - **Local result.** Procedural-motion frame hashes at five times are identical from run to run on Windows.
-- **CI.** The `frames` job renders the same frames on Linux, Windows and macOS, and `frames-compare` diffs them. **Verified in Actions** (runs 50492399812, 50494571219, 50496258323): hashes were identical on all three at all five sample times, under Chromium 161 with software raster. That does not prove GPU raster or other browsers.
+- **CI.** The `frames` job renders the same frames on Linux, Windows and macOS, and `frames-compare` diffs them. **Verified in Actions**: hashes were identical on all three at all five sample times, under Chromium 161 with software raster. That does not prove GPU raster or other browsers.
 - **Install.** The packed-tarball install smoke test (`scripts/smoke-install.mjs`) passes in CI on Linux, Windows and macOS, Node 22 and 24.
 
 ## 5. What this evaluation cannot tell you

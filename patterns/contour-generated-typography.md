@@ -85,4 +85,4 @@ On phones, increase the cell size (fewer nodes), reduce the number of levels, an
 
 ## Provenance
 
-Synthesized from this repository's own reference implementation, `examples/procedural-motion`, whose frames are covered by determinism tests and were rendered pixel-identical on Linux, Windows and macOS in CI (run 50494571219, Chromium 161, software rasterisation), and from the procedural-motion-engineering methodology. No external implementation of contour typography was studied in this pass, so the pattern is marked synthesized. The readability failure mode and the phone rules come from reviewing the demo's own screenshots.
+Synthesized from this repository's own reference implementation, `examples/procedural-motion`, whose frames are covered by determinism tests and were rendered pixel-identical on Linux, Windows and macOS in CI (Chromium 161, software rasterisation), and from the procedural-motion-engineering methodology. No external implementation of contour typography was studied in this pass, so the pattern is marked synthesized. The readability failure mode and the phone rules come from reviewing the demo's own screenshots.

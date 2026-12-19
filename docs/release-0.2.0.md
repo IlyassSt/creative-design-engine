@@ -4,23 +4,16 @@ Date: 2026-12-19. Status: **stable, v0.2.0.** Tagged `v0.2.0` after the CI evide
 
 ## CI evidence (GitHub Actions)
 
-| Commit | Run | Result |
-|---|---|---|
-| `d8b040b` (baselines and fixes) | [50494571219](https://github.com/IlyassSt/creative-design-engine/actions/runs/50494571219) | All jobs succeeded |
-| `54ccbd5` (pattern atlas) | [50496258323](https://github.com/IlyassSt/creative-design-engine/actions/runs/50496258323) | All jobs succeeded |
-| `3e18791` (pattern-led directions, `creative learn`) | [50497035075](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497035075) | All jobs succeeded |
-| `85d6f88` (scene template, reports) | [50497606569](https://github.com/IlyassSt/creative-design-engine/actions/runs/50497606569) | All jobs succeeded |
+Earlier runs failed on Linux and macOS; the failures and fixes are listed below. The last runs of the release work passed every job, and so did a fresh run on the tagged release commit. The run for the tagged commit is linked from the GitHub release notes.
 
-| `b06d1c8` (direction and learn fixes) | [50498539750](https://github.com/IlyassSt/creative-design-engine/actions/runs/50498539750) | All jobs succeeded |
-
-The tagged release commit's own run is linked from the GitHub release notes.
+**History rewrite before going public.** Before the repository was made public, its history was rewritten to replace a personal email address in commit metadata with a GitHub no-reply address. The code did not change: the rewritten tree is byte-identical to the original. The CI runs from the pre-rewrite commits were deleted with that history, so the commit hashes and run IDs cited in earlier drafts of this report no longer exist. The tagged commit was re-verified by a fresh run.
 
 Each run includes:
 
 - **Check, a 3 × 2 matrix** (ubuntu, windows and macos × Node 22 and 24). It runs format, lint, validate, index, unit and integration tests, and benchmarks. It then does a clean install (`scripts/smoke-install.mjs`: clone, pack, global install, init, a second init that must change nothing, uninstall that restores the original bytes) and runs the packaged tarball.
 - **Demo checks** (Playwright, Linux): 39 passed, 4 skipped. The skips are the opt-in screenshot captures (`CAPTURE_SHOTS=1`). The visual-regression checks ran against the committed Linux baselines and passed.
-- **Motion frames** on ubuntu, macos and windows, and **"Motion frames identical across operating systems"**. Run 50492399812 logged identical hashes on linux, win32 and darwin at all five sample times.
-- The manual **visual baselines** workflow (run 50493812846) produced the committed Linux screenshots, which were reviewed by eye before committing.
+- **Motion frames** on ubuntu, macos and windows, and **"Motion frames identical across operating systems"**. CI logged identical hashes on linux, win32 and darwin at all five sample times.
+- The manual **visual baselines** workflow produced the committed Linux screenshots, which were reviewed by eye before committing.
 
 ## Failures found by CI and fixed in this release
 
