@@ -26,6 +26,15 @@ const TYPES = {
 http
   .createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/') {
+      // Demo index, so the root URL is useful (and answers Playwright's readiness check).
+      const demos = fs.readdirSync(root).filter((d) => fs.existsSync(path.join(root, d, 'index.html')));
+      const items = demos.map((d) => `<li><a href="/${d}/">${d}</a></li>`).join('');
+      res.writeHead(200, { 'content-type': TYPES['.html'] });
+      return res.end(
+        `<!doctype html><html lang="en"><meta charset="utf-8"><title>Creative Design Engine demos</title><body style="font:16px/1.5 system-ui;margin:3rem"><h1>Demos</h1><ul>${items}</ul></body></html>`,
+      );
+    }
     let file = path.join(root, decodeURIComponent(url.pathname));
     if (!file.startsWith(root)) return res.writeHead(403).end();
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');

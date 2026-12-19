@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contour — a 4-second loop for Isobar Type</title>
+    <meta
+      name="description"
+      content="Letterforms are landforms: the word ISOBAR rises out of topographic contour lines and erodes back into the ground, locked to a 120 BPM grid."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#player">Skip to the player</a>
+    <header class="masthead">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"></span>Isobar Type</p>
+      <p class="sheet">Motion study 01 <span aria-hidden="true">/</span> Specimen loop</p>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">Contour</h1>
+        <p class="concept">
+          <strong>Letterforms are landforms.</strong> The word ISOBAR rises out of a survey of moving ground, holds for one beat as six mesas, then erodes back into terrain. Four
+          seconds, one seamless loop.
+        </p>
+      </section>
+
+      <section id="player" class="viewer" aria-label="Contour loop player" tabindex="-1">
+        <figure class="plate">
+          <canvas
+            id="stage"
+            width="1080"
+            height="1080"
+            role="img"
+            aria-label="Topographic contour lines in black ink on paper. At the midpoint of the loop the lines pile up into the letters ISO above BAR, outlined in vermilion, then erode back into open terrain."
+          ></canvas>
+        </figure>
+
+        <div class="transport">
+          <div class="keys">
+            <button id="play" class="play" type="button" aria-pressed="false" aria-controls="stage">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="play-label">Play</span>
+            </button>
+            <button id="prev" class="step" type="button" aria-label="Previous beat" aria-controls="stage"><span aria-hidden="true">&larr;</span></button>
+            <button id="next" class="step" type="button" aria-label="Next beat" aria-controls="stage"><span aria-hidden="true">&rarr;</span></button>
+          </div>
+
+          <div class="scrubber">
+            <label for="scrub">Time</label>
+            <input id="scrub" type="range" min="0" max="4" step="0.0333333" value="2" />
+            <output id="time" for="scrub">2.00 s</output>
+          </div>
+
+          <div class="beat">
+            <ol class="beats" aria-hidden="true">
+              <li class="accent">1</li>
+              <li>2</li>
+              <li>3</li>
+              <li>4</li>
+              <li class="accent">5</li>
+              <li>6</li>
+              <li>7</li>
+              <li>8</li>
+            </ol>
+            <p id="beat-text" class="beat-text">Beat 5 of 8</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes" aria-label="Specification and beat sheet">
+        <dl class="spec">
+          <div>
+            <dt>Duration</dt>
+            <dd>4.00 s loop</dd>
+          </div>
+          <div>
+            <dt>Frame rate</dt>
+            <dd>30 fps · 120 frames</dd>
+          </div>
+          <div>
+            <dt>Tempo</dt>
+            <dd>120 BPM · 15 frames a beat</dd>
+          </div>
+          <div>
+            <dt>Field</dt>
+            <dd>Value-noise terrain + blurred type mask</dd>
+          </div>
+          <div>
+            <dt>Lines</dt>
+            <dd>Marching squares, 6 px cells, 13 levels</dd>
+          </div>
+        </dl>
+
+        <ol class="score" aria-label="Beat sheet">
+          <li><b>1–2</b> Open ground. The datum line strikes vermilion on the downbeat.</li>
+          <li><b>3–4</b> Uplift. Six letters rise on a critically damped spring.</li>
+          <li><b>5</b> ISOBAR resolved. Its rim contour lands in vermilion.</li>
+          <li><b>6–8</b> Erosion. Low ground eats the letters back into terrain.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>Every frame is <code>seek(t)</code>: a pure function of time, rendered offline to MP4 frame by frame.</p>
+      <p>Paper #EEE7D8 · Ink #161512 · Vermilion #C23A17, on beats only.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" data-dial="nocturne" data-case="steel">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian — a hand-assembled chronometer by Atelier Corvane</title>
+    <meta name="description" content="Meridian: 204 parts, assembled by one watchmaker in one sitting, regulated to within two seconds a day. Pre-order from €7,850." />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Shared drawing: every watch on the page is assembled from these symbols. -->
+    <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <linearGradient id="g-gilt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f4dea6" />
+          <stop offset=".45" stop-color="#c9a35c" />
+          <stop offset="1" stop-color="#7d5c26" />
+        </linearGradient>
+        <linearGradient id="g-facet-l" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f7e4b2" />
+          <stop offset="1" stop-color="#d8b672" />
+        </linearGradient>
+        <linearGradient id="g-facet-r" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9c7533" />
+          <stop offset="1" stop-color="#6e5020" />
+        </linearGradient>
+        <radialGradient id="g-plate" cx=".35" cy=".3" r=".85">
+          <stop offset="0" stop-color="#e2c98d" />
+          <stop offset=".6" stop-color="#b8924c" />
+          <stop offset="1" stop-color="#7a5a26" />
+        </radialGradient>
+        <linearGradient id="g-cotes-band" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a98140" />
+          <stop offset=".5" stop-color="#f3dea6" />
+          <stop offset="1" stop-color="#a98140" />
+        </linearGradient>
+        <pattern id="p-cotes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+          <rect width="9" height="9" fill="url(#g-cotes-band)" />
+        </pattern>
+        <radialGradient id="g-perle" cx=".4" cy=".4" r=".6">
+          <stop offset="0" stop-color="#f6e5b8" stop-opacity=".55" />
+          <stop offset="1" stop-color="#6e5020" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="p-perlage" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="3.5" cy="3.5" r="3.4" fill="url(#g-perle)" />
+        </pattern>
+        <radialGradient id="g-blue" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#8fb0f0" />
+          <stop offset=".5" stop-color="#2f56b0" />
+          <stop offset="1" stop-color="#13245a" />
+        </radialGradient>
+        <radialGradient id="g-ruby" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#f08aa0" />
+          <stop offset=".55" stop-color="#9c1f3c" />
+          <stop offset="1" stop-color="#4c0a1b" />
+        </radialGradient>
+        <radialGradient id="g-window" cx=".4" cy=".35" r=".8">
+          <stop offset="0" stop-color="#2a3446" />
+          <stop offset="1" stop-color="#06080d" />
+        </radialGradient>
+
+        <g id="screw">
+          <circle r="3.1" fill="url(#g-blue)" stroke="#0c1530" stroke-width=".4" />
+          <path d="M-2.4 -.9 L2.4 .9" stroke="#0b1226" stroke-width=".9" />
+        </g>
+        <g id="jewel">
+          <circle r="4.2" fill="url(#g-gilt)" stroke="#6e5020" stroke-width=".35" />
+          <circle r="2.1" fill="url(#g-ruby)" />
+          <circle cx="-.7" cy="-.8" r=".55" fill="#ffd7df" opacity=".8" />
+        </g>
+        <path id="baton" d="M98.3 17 h3.4 v19 h-3.4 z" />
+      </defs>
+
+      <!-- Dial furniture: minute track, applied batons, signature. Colours follow --dial-ink. -->
+      <symbol id="w-marks" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96.5" fill="none" style="stroke: var(--dial-ink)" stroke-width=".35" opacity=".55" />
+        <circle cx="100" cy="100" r="89" fill="none" style="stroke: var(--dial-ink)" stroke-width=".35" opacity=".55" />
+        <circle cx="100" cy="100" r="92.6" fill="none" style="stroke: var(--dial-ink)" stroke-width="6.5" stroke-dasharray=".55 9.146" stroke-dashoffset=".275" opacity=".8" />
+        <circle cx="100" cy="100" r="92.6" fill="none" style="stroke: var(--dial-ink)" stroke-width="7.4" stroke-dasharray="1.3 47.18" stroke-dashoffset=".65" />
+        <g fill="url(#g-gilt)" stroke="#5c4319" stroke-width=".3">
+          <use href="#baton" transform="rotate(30 100 100)" />
+          <use href="#baton" transform="rotate(60 100 100)" />
+          <use href="#baton" transform="rotate(90 100 100)" />
+          <use href="#baton" transform="rotate(120 100 100)" />
+          <use href="#baton" transform="rotate(150 100 100)" />
+          <use href="#baton" transform="rotate(180 100 100)" />
+          <use href="#baton" transform="rotate(210 100 100)" />
+          <use href="#baton" transform="rotate(240 100 100)" />
+          <use href="#baton" transform="rotate(270 100 100)" />
+          <use href="#baton" transform="rotate(300 100 100)" />
+          <use href="#baton" transform="rotate(330 100 100)" />
+          <path d="M94.6 17 h3.4 v21 h-3.4 z M102 17 h3.4 v21 h-3.4 z" />
+        </g>
+        <circle cx="100" cy="100" r="61.5" fill="none" style="stroke: var(--dial-ink)" stroke-width=".3" opacity=".45" />
+        <text
+          x="100"
+          y="62"
+          text-anchor="middle"
+          font-size="8.6"
+          letter-spacing="2.6"
+          font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif"
+          style="fill: var(--dial-ink)"
+        >
+          CORVANE
+        </text>
+        <text
+          x="100"
+          y="69.5"
+          text-anchor="middle"
+          font-size="3.6"
+          letter-spacing="1.6"
+          font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif"
+          style="fill: var(--dial-ink)"
+          opacity=".75"
+        >
+          VAL DE LUNE
+        </text>
+        <text
+          x="100"
+          y="138"
+          text-anchor="middle"
+          font-size="5"
+          letter-spacing="2.2"
+          font-style="italic"
+          font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif"
+          fill="#c9a35c"
+        >
+          Meridian
+        </text>
+        <text
+          x="100"
+          y="145"
+          text-anchor="middle"
+          font-size="3.2"
+          letter-spacing="1.4"
+          font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif"
+          style="fill: var(--dial-ink)"
+          opacity=".75"
+        >
+          CHRONOMÈTRE · No 037/120
+        </text>
+      </symbol>
+
+      <!-- Hands at 10:10:35. Hour 305°, minute 60°, seconds 210°. Lume is the page's only green. -->
+      <symbol id="w-hands" viewBox="0 0 200 200">
+        <g transform="rotate(305 100 100)">
+          <path d="M100 46 L100 108 L95.2 92 Z" fill="url(#g-facet-l)" />
+          <path d="M100 46 L104.8 92 L100 108 Z" fill="url(#g-facet-r)" />
+          <path d="M100 55 L101.7 85 L98.3 85 Z" fill="#8ff0c0" />
+        </g>
+        <g transform="rotate(60 100 100)">
+          <path d="M100 15 L100 108 L96.4 92 Z" fill="url(#g-facet-l)" />
+          <path d="M100 15 L103.6 92 L100 108 Z" fill="url(#g-facet-r)" />
+          <path d="M100 24 L101.3 86 L98.7 86 Z" fill="#8ff0c0" />
+        </g>
+        <g transform="rotate(210 100 100)">
+          <path d="M99.55 12 h.9 v110 h-.9 z" fill="#d9b672" />
+          <circle cx="100" cy="122" r="3.6" fill="none" stroke="#d9b672" stroke-width="1.3" />
+        </g>
+        <circle cx="100" cy="100" r="4.2" fill="url(#g-gilt)" stroke="#5c4319" stroke-width=".3" />
+        <circle cx="100" cy="100" r="1.3" fill="#2a1f0c" />
+      </symbol>
+
+      <!-- Calibre C-21, seen through the case back: gilt bridges, Côtes de Genève, perlage, jewels, blued screws. -->
+      <symbol id="w-movement" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="99" fill="url(#g-plate)" />
+        <circle cx="100" cy="100" r="99" fill="url(#p-perlage)" />
+        <circle cx="100" cy="100" r="98.5" fill="none" stroke="#5c4319" stroke-width="1" />
+        <!-- going train peeking out -->
+        <g fill="none" stroke="url(#g-gilt)">
+          <circle cx="104" cy="142" r="15" stroke-width="2.4" stroke-dasharray=".8 .8" />
+          <circle cx="104" cy="142" r="12.5" stroke-width="1.6" />
+          <circle cx="98" cy="170" r="9" stroke-width="2" stroke-dasharray="1.4 1.4" />
+        </g>
+        <g stroke="#a98140" stroke-width="1.4">
+          <path d="M104 129.5 V154.5 M91.5 142 H116.5" />
+          <path d="M98 162 V178 M90 170 H106" />
+        </g>
+        <!-- balance wheel with hairspring -->
+        <g fill="none">
+          <circle cx="60" cy="135" r="25" stroke="url(#g-gilt)" stroke-width="3.2" />
+          <circle cx="60" cy="135" r="27" stroke="#7d5c26" stroke-width=".6" stroke-dasharray="1 4.3" />
+          <path d="M60 135 L60 110 M60 135 L81.7 147.5 M60 135 L38.3 147.5" stroke="#b8924c" stroke-width="1.6" />
+          <path
+            id="hairspring"
+            d="M63.0 135.0 L63.0 135.3 L63.0 135.7 L62.9 136.0 L62.8 136.4 L62.7 136.7 L62.5 137.0 L62.3 137.3 L62.0 137.5 L61.7 137.8 L61.4 138.0 L61.1 138.1 L60.7 138.3 L60.4 138.4 L60.0 138.4 L59.6 138.4 L59.2 138.4 L58.8 138.3 L58.5 138.2 L58.1 138.0 L57.8 137.8 L57.4 137.6 L57.1 137.3 L56.9 137.0 L56.6 136.6 L56.5 136.2 L56.3 135.8 L56.2 135.4 L56.2 135.0 L56.1 134.6 L56.2 134.1 L56.3 133.7 L56.4 133.3 L56.6 132.9 L56.8 132.5 L57.1 132.1 L57.4 131.8 L57.8 131.5 L58.2 131.3 L58.6 131.1 L59.1 130.9 L59.5 130.8 L60.0 130.7 L60.5 130.7 L61.0 130.8 L61.4 130.9 L61.9 131.0 L62.4 131.3 L62.8 131.5 L63.2 131.8 L63.5 132.2 L63.8 132.6 L64.1 133.0 L64.3 133.5 L64.5 134.0 L64.6 134.5 L64.7 135.0 L64.7 135.5 L64.6 136.1 L64.5 136.6 L64.3 137.1 L64.1 137.6 L63.8 138.0 L63.5 138.5 L63.1 138.9 L62.6 139.2 L62.2 139.5 L61.7 139.7 L61.1 139.9 L60.6 140.1 L60.0 140.1 L59.4 140.1 L58.8 140.1 L58.3 139.9 L57.7 139.7 L57.2 139.5 L56.7 139.1 L56.2 138.8 L55.8 138.3 L55.4 137.9 L55.1 137.4 L54.9 136.8 L54.7 136.2 L54.5 135.6 L54.5 135.0 L54.5 134.4 L54.5 133.8 L54.7 133.1 L54.9 132.5 L55.2 132.0 L55.5 131.4 L55.9 130.9 L56.4 130.5 L56.9 130.1 L57.5 129.7 L58.1 129.5 L58.7 129.2 L59.3 129.1 L60.0 129.0 L60.7 129.0 L61.3 129.1 L62.0 129.3 L62.6 129.5 L63.3 129.8 L63.8 130.2 L64.4 130.6 L64.9 131.1 L65.3 131.7 L65.7 132.3 L65.9 132.9 L66.2 133.6 L66.3 134.3 L66.4 135.0 L66.4 135.7 L66.3 136.4 L66.1 137.1 L65.9 137.8 L65.5 138.5 L65.1 139.1 L64.7 139.7 L64.1 140.2 L63.5 140.6 L62.9 141.0 L62.2 141.3 L61.5 141.6 L60.8 141.7 L60.0 141.8 L59.2 141.8 L58.5 141.7 L57.7 141.5 L57.0 141.3 L56.3 140.9 L55.6 140.5 L55.0 140.0 L54.5 139.4 L54.0 138.8 L53.6 138.1 L53.3 137.4 L53.0 136.6 L52.8 135.8 L52.8 135.0 L52.8 134.2 L52.9 133.4 L53.1 132.6 L53.4 131.8 L53.7 131.1 L54.2 130.4 L54.7 129.7 L55.3 129.1 L56.0 128.6 L56.7 128.2 L57.5 127.9 L58.3 127.6 L59.1 127.4 L60.0 127.3 L60.9 127.4 L61.7 127.5 L62.6 127.7 L63.4 128.0 L64.2 128.4 L64.9 128.9 L65.6 129.4 L66.2 130.1 L66.7 130.8 L67.2 131.5 L67.5 132.4 L67.8 133.2 L68.0 134.1 L68.1 135.0 L68.1 135.9 L67.9 136.8 L67.7 137.7 L67.4 138.6 L67.0 139.4 L66.5 140.2 L65.9 140.9 L65.2 141.5 L64.4 142.1 L63.6 142.6 L62.8 142.9 L61.9 143.2 L60.9 143.4 L60.0 143.5 L59.0 143.5 L58.1 143.4 L57.2 143.1 L56.3 142.8 L55.4 142.3 L54.6 141.8 L53.8 141.2 L53.2 140.5 L52.6 139.7 L52.1 138.8 L51.6 137.9 L51.3 137.0 L51.1 136.0 L51.1 135.0 L51.1 134.0 L51.2 133.0 L51.5 132.0 L51.8 131.1 L52.3 130.2 L52.9 129.3 L53.5 128.5 L54.3 127.8 L55.1 127.2 L56.0 126.7 L56.9 126.2 L57.9 125.9 L59.0 125.7 L60.0 125.6 L61.1 125.7 L62.1 125.8 L63.1 126.1 L64.1 126.5 L65.1 126.9 L66.0 127.5 L66.8 128.2 L67.5 129.0 L68.2 129.9 L68.7 130.8 L69.2 131.8 L69.5 132.8 L69.7 133.9 L69.8 135.0 L69.8 136.1 L69.6 137.2 L69.3 138.3 L68.9 139.3 L68.4 140.3 L67.8 141.2 L67.1 142.1 L66.3 142.8 L65.4 143.5 L64.4 144.1 L63.3 144.6 L62.3 144.9 L61.1 145.1 L60.0 145.2 L58.9 145.2 L57.7 145.0 L56.6 144.7 L55.5 144.3 L54.5 143.8 L53.5 143.1 L52.6 142.4 L51.8 141.5 L51.1 140.6 L50.5 139.6 L50.0 138.5 L49.7 137.4 L49.5 136.2 L49.4 135.0 L49.4 133.8 L49.6 132.6 L49.9 131.5 L50.3 130.3 L50.9 129.3 L51.5 128.3 L52.3 127.3 L53.2 126.5 L54.2 125.8 L55.3 125.1 L56.4 124.6 L57.6 124.3 L58.8 124.0 L60.0 123.9 L61.2 124.0 L62.5 124.2 L63.7 124.5 L64.9 124.9 L66.0 125.5 L67.0 126.2 L68.0 127.0 L68.8 128.0 L69.6 129.0 L70.2 130.1 L70.8 131.2 L71.1 132.5 L71.4 133.7 L71.5 135.0 L71.4 136.3 L71.3 137.6 L70.9 138.8 L70.5 140.0 L69.9 141.2 L69.1 142.3 L68.3 143.3 L67.3 144.2 L66.3 145.0 L65.1 145.6 L63.9 146.2 L62.6 146.5 L61.3 146.8 L60.0 146.9 L58.7 146.9 L57.3 146.7 L56.0 146.3 L54.8 145.8 L53.6 145.2 L52.5 144.5 L51.4 143.6 L50.5 142.6 L49.7 141.5 L49.0 140.3 L48.4 139.0 L48.0 137.7 L47.8 136.4 L47.7 135.0 L47.7 133.6 L47.9 132.2 L48.3 130.9 L48.8 129.6 L49.4 128.4 L50.2 127.2 L51.1 126.1 L52.2 125.2 L53.3 124.3 L54.5 123.6 L55.8 123.0 L57.2 122.6 L58.6 122.4 L60.0 122.2 L61.4 122.3 L62.9 122.5 L64.2 122.9 L65.6 123.4 L66.9 124.1 L68.1 124.9 L69.2 125.8 L70.2 126.9 L71.0 128.1 L71.8 129.3 L72.4 130.7 L72.8 132.1 L73.1 133.5 L73.2 135.0 L73.1 136.5 L72.9 137.9 L72.5 139.4 L72.0 140.8 L71.3 142.1 L70.4 143.3 L69.5 144.5 L68.4 145.5 L67.2 146.4 L65.8 147.1 L64.5 147.8 L63.0 148.2 L61.5 148.5 L60.0 148.6 L58.5 148.5 L57.0 148.3 L55.5 147.9 L54.0 147.4 L52.7 146.6 L51.4 145.8 L50.2 144.8 L49.2 143.6 L48.3 142.4 L47.5 141.0 L46.8 139.6 L46.4 138.1 L46.1 136.6 L46.0 135.0 L46.0 133.4 L46.3 131.9 L46.7 130.3 L47.3 128.9 L48.0 127.5 L48.9 126.1 L49.9 124.9 L51.1 123.8 L52.4 122.9 L53.8 122.1 L55.3 121.4 L56.8 121.0 L58.4 120.7 L60.0 120.5 L61.6 120.6 L63.2 120.9 L64.8 121.3 L66.3 121.9 L67.8 122.6 L69.1 123.6 L70.4 124.6 L71.5 125.8 L72.5 127.2 L73.3 128.6 L74.0 130.1 L74.4 131.7 L74.8 133.3 L74.9 135.0 L74.8 136.7 L74.6 138.3 L74.1 139.9 L73.5 141.5 L72.7 143.0 L71.8 144.4 L70.7 145.7 L69.4 146.8 L68.1 147.8 L66.6 148.7 L65.0 149.4 L63.4 149.9 L61.7 150.2 L60.0 150.3 L58.3 150.2 L56.6 150.0 L54.9 149.5 L53.3 148.9 L51.8 148.1 L50.3 147.1 L49.0 146.0 L47.8 144.7 L46.8 143.3 L45.9 141.8 L45.2 140.2 L44.7 138.5 L44.4 136.8 L44.3 135.0"
+            stroke="#24324f"
+            stroke-width=".45"
+            opacity=".9"
+          />
+        </g>
+        <!-- barrel and its bridge -->
+        <circle cx="100" cy="58" r="36" fill="none" stroke="url(#g-gilt)" stroke-width="3" stroke-dasharray="1.3 1.3" />
+        <path d="M28 74 C32 38 66 14 100 14 C134 14 162 32 170 56 L152 84 C140 93 120 96 100 96 C80 96 58 92 44 86 Z" fill="url(#p-cotes)" stroke="#5c4319" stroke-width=".7" />
+        <path d="M31 72 C35 40 67 17 100 17 C132 17 158 33 166 55" fill="none" stroke="#fbeec8" stroke-width=".7" opacity=".7" />
+        <!-- train bridge -->
+        <path d="M114 104 L177 95 C181 120 173 146 157 162 L121 151 C110 141 108 121 114 104 Z" fill="url(#p-cotes)" stroke="#5c4319" stroke-width=".7" />
+        <path d="M116 106 L175 98" stroke="#fbeec8" stroke-width=".6" opacity=".7" />
+        <!-- balance cock -->
+        <path d="M9 118 C14 112 30 118 52 128 C62 131 66 139 60 144 C54 149 40 148 18 156 C12 146 9 132 9 118 Z" fill="url(#p-cotes)" stroke="#5c4319" stroke-width=".7" />
+        <!-- ratchet wheel, polished steel with soleil finish -->
+        <circle cx="100" cy="52" r="22" fill="#cfd3d6" stroke="#80868c" stroke-width="2.2" stroke-dasharray=".9 .9" />
+        <g fill="none" stroke="#9aa0a6" stroke-width=".35" opacity=".8">
+          <circle cx="100" cy="52" r="18" stroke-dasharray=".3 1.2" />
+          <circle cx="100" cy="52" r="14" stroke-dasharray=".3 1" />
+          <circle cx="100" cy="52" r="10" stroke-dasharray=".3 .8" />
+        </g>
+        <circle cx="140" cy="38" r="9" fill="#c4c8cc" stroke="#80868c" stroke-width="1.6" stroke-dasharray=".7 .7" />
+        <use href="#screw" x="100" y="52" />
+        <use href="#screw" x="140" y="38" />
+        <!-- jewels -->
+        <use href="#jewel" x="60" y="135" />
+        <use href="#jewel" x="132" y="118" />
+        <use href="#jewel" x="153" y="134" />
+        <use href="#jewel" x="129" y="146" />
+        <use href="#jewel" x="70" y="34" />
+        <use href="#jewel" x="104" y="142" />
+        <!-- bridge screws -->
+        <use href="#screw" x="42" y="78" />
+        <use href="#screw" x="158" y="64" />
+        <use href="#screw" x="122" y="88" />
+        <use href="#screw" x="168" y="118" />
+        <use href="#screw" x="146" y="155" />
+        <use href="#screw" x="20" y="140" />
+        <use href="#screw" x="44" y="134" />
+        <path id="engrave-arc" d="M18 112 A82 82 0 0 0 182 112" fill="none" />
+        <text font-size="4.6" letter-spacing="1.3" fill="#5a4318" font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif">
+          <textPath href="#engrave-arc" startOffset="50%" text-anchor="middle">CORVANE C-21 · VINGT-SIX RUBIS · 21 600 A/H</textPath>
+        </text>
+      </symbol>
+
+      <!-- Case back engraving and sapphire window. -->
+      <symbol id="w-caseback" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="54" fill="url(#g-window)" stroke="#1d222b" stroke-width="1.4" />
+        <circle cx="100" cy="100" r="62" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".5" />
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".5" />
+        <path id="back-arc" d="M100 26 A74 74 0 1 1 99.99 26" fill="none" />
+        <text font-size="6.4" letter-spacing="2.3" fill="#1c1f24" fill-opacity=".7" font-family="Iowan Old Style, Palatino Linotype, Palatino, Book Antiqua, Georgia, serif">
+          <textPath href="#back-arc">ATELIER CORVANE · VAL DE LUNE · SÉRIE DE 120 · No 037 · ASSEMBLÉE EN UNE SÉANCE ·</textPath>
+        </text>
+      </symbol>
+    </svg>
+
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="Atelier Corvane, back to top">Corvane</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#movement">Movement</a></li>
+          <li><a href="#materials">Materials</a></li>
+          <li><a href="#specifications">Specifications</a></li>
+        </ul>
+      </nav>
+      <a class="masthead-buy" href="#preorder">Pre-order <span class="num">€7,850</span></a>
+    </header>
+
+    <main id="main">
+      <!-- 1. Hero: what it is, what it costs, how to get one. -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <h1 class="hero-title" id="hero-title">Meridian</h1>
+        <p class="hero-spec">
+          Calibre C-21 <span aria-hidden="true">·</span> manual wind <span aria-hidden="true">·</span> 72-hour reserve <span aria-hidden="true">·</span> Atelier Corvane, Val de
+          Lune
+        </p>
+        <figure class="hero-figure">
+          <div class="watch hero-watch" role="img" aria-label="Meridian, front view: midnight sunburst dial, applied gilt indices, hands at ten past ten, polished steel case.">
+            <span class="w-strap"></span>
+            <div class="w-case"><span class="w-lugs"></span><span class="w-crown"></span><span class="w-bezel"></span></div>
+            <div class="w-dial">
+              <svg viewBox="0 0 200 200"><use href="#w-marks" /></svg>
+            </div>
+            <div class="w-hands">
+              <svg viewBox="0 0 200 200"><use href="#w-hands" /></svg>
+            </div>
+            <div class="w-crystal"></div>
+          </div>
+          <figcaption class="hero-note">Meridian <i>n.</i> — the line a star crosses at the highest point of its night.</figcaption>
+        </figure>
+        <p class="hero-lede">Two hundred and four parts, assembled by one watchmaker in one sitting, then regulated to within two seconds a day.</p>
+        <div class="hero-buy">
+          <p class="price"><span class="price-from">From</span> <span class="num">€7,850</span></p>
+          <a class="cta" href="#preorder">Reserve a number</a>
+          <p class="avail">
+            <span class="lume-dot" aria-hidden="true"></span><span><span class="num">37</span> of 120 left for autumn 2027</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Signature: the exploded view. Scrubbed by scroll; a still, legible diagram without motion. -->
+      <section class="x-scene" id="movement" aria-labelledby="x-title">
+        <div class="x-stage">
+          <div class="x-head">
+            <p class="eyebrow">I <span aria-hidden="true">—</span> The movement</p>
+            <h2 id="x-title">Six layers, <em>one pair of hands.</em></h2>
+            <button class="motion-toggle" type="button" aria-pressed="false">Reduce motion</button>
+          </div>
+          <div class="x-view" aria-hidden="true">
+            <div class="watch x-watch">
+              <div class="x-stack">
+                <div class="x-layer" style="--i: 5; --z: -2.5">
+                  <div class="w-caseback">
+                    <svg viewBox="0 0 200 200"><use href="#w-caseback" /></svg>
+                  </div>
+                  <span class="x-tag">06</span>
+                </div>
+                <div class="x-layer" style="--i: 4; --z: -1.5">
+                  <div class="w-case"><span class="w-lugs"></span><span class="w-crown"></span><span class="w-bezel"></span></div>
+                  <span class="x-tag">05</span>
+                </div>
+                <div class="x-layer" style="--i: 3; --z: -0.5">
+                  <div class="w-movement">
+                    <svg viewBox="0 0 200 200"><use href="#w-movement" /></svg>
+                  </div>
+                  <span class="x-tag">04</span>
+                </div>
+                <div class="x-layer" style="--i: 2; --z: 0.5">
+                  <div class="w-dial">
+                    <svg viewBox="0 0 200 200"><use href="#w-marks" /></svg>
+                  </div>
+                  <span class="x-tag">03</span>
+                </div>
+                <div class="x-layer" style="--i: 1; --z: 1.5">
+                  <div class="w-hands">
+                    <svg viewBox="0 0 200 200"><use href="#w-hands" /></svg>
+                  </div>
+                  <span class="x-tag">02</span>
+                </div>
+                <div class="x-layer" style="--i: 0; --z: 2.5">
+                  <div class="w-crystal"></div>
+                  <span class="x-tag">01</span>
+                </div>
+              </div>
+            </div>
+            <div class="x-progress"><span></span></div>
+          </div>
+          <ol class="x-captions">
+            <li style="--i: 0">
+              <span class="x-n num">01</span><b>Sapphire crystal</b><span>Domed, 2.1 mm, anti-reflective on the inside only, so the outer face never hazes.</span>
+            </li>
+            <li style="--i: 1"><span class="x-n num">02</span><b>Hands</b><span>Dauphine, faceted by hand on a boxwood stick; the lume is the only green you will see.</span></li>
+            <li style="--i: 2"><span class="x-n num">03</span><b>Dial</b><span>Rose-engine sunburst, twelve applied gilt indices, sixty printed minutes.</span></li>
+            <li style="--i: 3">
+              <span class="x-n num">04</span><b>Calibre C-21</b><span>Manual wind, 3 Hz, 72-hour reserve. Twenty-six jewels, Côtes de Genève, flame-blued screws.</span>
+            </li>
+            <li style="--i: 4"><span class="x-n num">05</span><b>Case</b><span>39.5 × 10.8 mm. Brushed flanks, a polished bevel, a fluted crown at three.</span></li>
+            <li style="--i: 5"><span class="x-n num">06</span><b>Case back</b><span>Engraved with your number in the series, by the hand that assembled it.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 3. Material close-ups: macro crops of the same drawing. -->
+      <section class="materials" id="materials" aria-labelledby="m-title">
+        <header class="section-head">
+          <p class="eyebrow">II <span aria-hidden="true">—</span> Materials</p>
+          <h2 id="m-title">Seen at ten times, <em>nothing is decoration.</em></h2>
+        </header>
+        <figure class="macro macro-a">
+          <svg
+            class="macro-img"
+            viewBox="112 98 64 52"
+            width="640"
+            height="520"
+            role="img"
+            aria-label="Macro view of the train bridge: diagonal Côtes de Genève ribbons, three ruby jewels and two blued screws."
+          >
+            <use href="#w-movement" width="200" height="200" />
+          </svg>
+          <figcaption>
+            <span class="mag num">×10</span><b>Côtes de Genève</b> Ribbons cut 2.4 mm apart across each gilt bridge with a rotating boxwood peg. After that, no bare finger touches
+            them.
+          </figcaption>
+        </figure>
+        <figure class="macro macro-b">
+          <div class="macro-img macro-dial" role="img" aria-label="Macro view of the dial edge: sunburst guilloché grooves running under a gilt baton index and the minute track.">
+            <div class="w-dial">
+              <svg viewBox="0 0 200 200"><use href="#w-marks" /></svg>
+            </div>
+          </div>
+          <figcaption>
+            <span class="mag num">×6</span><b>Sunburst guilloché</b> 720 grooves radiate from the centre, so the dial lights one stripe at a time as you turn your wrist.
+          </figcaption>
+        </figure>
+        <figure class="macro macro-c">
+          <svg
+            class="macro-img"
+            viewBox="30 108 46 40"
+            width="460"
+            height="400"
+            role="img"
+            aria-label="Macro view of the balance: the gilt rim, a ruby cap jewel and a flame-blued screw on the balance cock."
+          >
+            <use href="#w-movement" width="200" height="200" />
+          </svg>
+          <figcaption>
+            <span class="mag num">×14</span><b>Flame-blued screws</b> Heated over a brass tray to 290 °C until they turn cornflower, then quenched. No paint, no coating.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 4. Specifications -->
+      <section class="specs" id="specifications" aria-labelledby="s-title">
+        <header class="section-head">
+          <p class="eyebrow">III <span aria-hidden="true">—</span> Specifications</p>
+          <h2 id="s-title">The numbers, <em>unrounded.</em></h2>
+        </header>
+        <table>
+          <caption class="sr-only">
+            Meridian technical specifications
+          </caption>
+          <tbody>
+            <tr>
+              <th scope="row">Calibre</th>
+              <td>Corvane C-21, manual winding, in-house</td>
+            </tr>
+            <tr>
+              <th scope="row">Frequency</th>
+              <td><span class="num">21,600</span> vph <span class="sep">·</span> <span class="num">3</span> Hz</td>
+            </tr>
+            <tr>
+              <th scope="row">Power reserve</th>
+              <td><span class="num">72</span> h, single barrel</td>
+            </tr>
+            <tr>
+              <th scope="row">Rate</th>
+              <td><span class="num">−2 / +2</span> s per day, regulated in <span class="num">5</span> positions</td>
+            </tr>
+            <tr>
+              <th scope="row">Jewels <span class="sep">/</span> parts</th>
+              <td><span class="num">26 / 204</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Case</th>
+              <td><span class="num">39.5</span> mm <span class="sep">×</span> <span class="num">10.8</span> mm, lug to lug <span class="num">46.0</span> mm</td>
+            </tr>
+            <tr>
+              <th scope="row">Crystal</th>
+              <td>Sapphire, <span class="num">2.1</span> mm, inner anti-reflective coating</td>
+            </tr>
+            <tr>
+              <th scope="row">Water resistance</th>
+              <td><span class="num">50</span> m <span class="sep">·</span> <span class="num">5</span> bar</td>
+            </tr>
+            <tr>
+              <th scope="row">Weight</th>
+              <td><span class="num">62</span> g, steel head without strap</td>
+            </tr>
+            <tr>
+              <th scope="row">Strap</th>
+              <td>Hand-stitched calf, <span class="num">20 / 18</span> mm, steel pin buckle</td>
+            </tr>
+            <tr>
+              <th scope="row">Series</th>
+              <td>
+                <span class="num">120</span> steel <span class="sep">·</span> <span class="num">40</span> titanium <span class="sep">·</span> <span class="num">20</span> red gold
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 5. Pre-order -->
+      <section class="order" id="preorder" aria-labelledby="o-title">
+        <header class="section-head">
+          <p class="eyebrow">IV <span aria-hidden="true">—</span> Pre-order</p>
+          <h2 id="o-title">Reserve your number.</h2>
+        </header>
+        <div class="order-preview" aria-hidden="true">
+          <div class="watch order-watch">
+            <span class="w-strap"></span>
+            <div class="w-case"><span class="w-lugs"></span><span class="w-crown"></span><span class="w-bezel"></span></div>
+            <div class="w-dial">
+              <svg viewBox="0 0 200 200"><use href="#w-marks" /></svg>
+            </div>
+            <div class="w-hands">
+              <svg viewBox="0 0 200 200"><use href="#w-hands" /></svg>
+            </div>
+            <div class="w-crystal"></div>
+          </div>
+        </div>
+        <form class="order-form" id="order" novalidate>
+          <fieldset>
+            <legend>Dial</legend>
+            <div class="opts">
+              <label class="opt"
+                ><input type="radio" name="dial" value="nocturne" checked style="--sw: #18213a" /><span><b>Nocturne</b> Midnight sunburst</span></label
+              >
+              <label class="opt"
+                ><input type="radio" name="dial" value="ardoise" style="--sw: #4a4d50" /><span><b>Ardoise</b> Slate grey sunburst</span></label
+              >
+              <label class="opt"
+                ><input type="radio" name="dial" value="vellum" style="--sw: #ddd6c5" /><span><b>Vellum</b> Silvered opaline</span></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Case</legend>
+            <div class="opts">
+              <label class="opt"
+                ><input type="radio" name="case" value="steel" checked style="--sw: #b3b9be" /><span><b>904L steel</b> <span class="num">€7,850</span></span></label
+              >
+              <label class="opt"
+                ><input type="radio" name="case" value="titanium" style="--sw: #8f8c86" /><span><b>Grade 5 titanium</b> <span class="num">€8,400</span></span></label
+              >
+              <label class="opt"
+                ><input type="radio" name="case" value="gold" style="--sw: #c99a5e" /><span><b>18k red gold</b> <span class="num">€21,900</span></span></label
+              >
+            </div>
+          </fieldset>
+          <div class="qty-row">
+            <label for="qty">Quantity</label>
+            <div class="qty">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="2" value="1" aria-describedby="qty-note" />
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+            <p id="qty-note" class="fine">Two per client, so the series reaches more wrists.</p>
+          </div>
+          <div class="order-total">
+            <p class="fine">Total <span class="sep">·</span> <span id="summary">Nocturne, 904L steel</span></p>
+            <output id="total" for="qty" aria-live="polite" class="num">€7,850</output>
+            <p class="avail">
+              <span class="lume-dot" aria-hidden="true"></span><span id="avail"><span class="num">37</span> of 120 left for autumn 2027</span>
+            </p>
+            <p class="fine"><span class="num" id="deposit">€500</span> refundable deposit today. The balance is due when your watch leaves the bench.</p>
+          </div>
+          <button class="cta cta-wide" type="submit" id="submit">Reserve — <span class="num" id="cta-price">€7,850</span></button>
+          <p class="order-status" id="order-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="wordmark wordmark-foot">Corvane</p>
+      <p>Atelier Corvane, 7 rue de l’Horloge-Muette, Val de Lune. Open to visitors by appointment, after dark.</p>
+      <p class="fine">Meridian and Atelier Corvane are fictional, drawn for the Creative Design Engine demo. Nothing here is for sale and no payment is taken.</p>
+    </footer>
+  </body>
+</html>

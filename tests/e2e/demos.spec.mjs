@@ -82,7 +82,10 @@ for (const demo of DEMOS) {
       test.skip(!SHOTS, 'set CAPTURE_SHOTS=1 to write review screenshots');
       const dir = path.resolve('docs/screenshots');
       fs.mkdirSync(dir, { recursive: true });
-      for (const [name, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
+      for (const [name, w, h] of [
+        ['desktop', 1440, 900],
+        ['mobile', 390, 844],
+      ]) {
         await page.setViewportSize({ width: w, height: h });
         await page.goto(`/${demo}/?still=1`);
         await page.waitForLoadState('networkidle');

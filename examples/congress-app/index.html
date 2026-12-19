@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <title>Atlantic Cardiology Congress 2027 · Lisbon — Attendee app</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="app" id="app">
+      <header class="appbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="11" fill="#14202b" />
+            <path d="M6 22h8l3-8 5 15 4-11 2 4h6" fill="none" stroke="#f4f6f7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-name">Atlantic Cardiology Congress</h1>
+            <p class="brand-sub">Lisbon<span class="venue"> · Riverside Congress Centre</span> · 17–19 June 2027</p>
+          </div>
+        </div>
+        <p class="clock" aria-label="Venue time: Thursday 17 June, 11:20, Western European Summer Time, UTC plus 1">
+          <span class="clock-time">11:20</span>
+          <span class="clock-zone">WEST <span class="clock-utc">UTC+1</span></span>
+        </p>
+      </header>
+
+      <nav class="tabbar" aria-label="Main">
+        <a class="tab" href="#schedule" data-view="schedule" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+            <path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6" />
+          </svg>
+          <span>Schedule</span>
+        </a>
+        <a class="tab" href="#map" data-view="map">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" />
+            <path d="M9 4v14M15 6v14" />
+          </svg>
+          <span>Map</span>
+        </a>
+        <a class="tab" href="#speakers" data-view="speakers">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.5" r="4" />
+            <path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6" />
+          </svg>
+          <span>Speakers</span>
+        </a>
+        <a class="tab" href="#alerts" data-view="alerts">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" />
+            <path d="M10 21h4" />
+          </svg>
+          <span>Alerts</span>
+          <span class="tab-badge" id="alert-count">2<span class="sr"> new</span></span>
+        </a>
+      </nav>
+
+      <main id="main" class="main" tabindex="-1">
+        <!-- SCHEDULE -->
+        <section class="view view-schedule" id="view-schedule" aria-labelledby="t-schedule" data-view="schedule">
+          <div class="pane pane-list" id="pane-list">
+            <div class="largetitle">
+              <h2 id="t-schedule">Schedule</h2>
+              <p class="tz-note">All times in venue time, <strong>WEST (UTC+1)</strong></p>
+            </div>
+
+            <div class="controls">
+              <div class="segmented" role="group" aria-label="Congress day" id="days"></div>
+              <div class="chips-scroll">
+                <div class="chips" role="group" aria-label="Filter by track" id="tracks"></div>
+              </div>
+            </div>
+
+            <div id="live-region"></div>
+            <div id="session-list" class="session-list"></div>
+            <p class="demo-note">Fictional congress. Venue clock fixed at Thu 17 June, 11:20 WEST for this demo.</p>
+          </div>
+
+          <article class="pane pane-detail" id="detail" aria-label="Session detail"></article>
+        </section>
+
+        <!-- MAP -->
+        <section class="view view-map" id="view-map" aria-labelledby="t-map" data-view="map" hidden>
+          <div class="largetitle">
+            <h2 id="t-map">Venue map</h2>
+            <p class="tz-note">Riverside Congress Centre · Ground floor</p>
+          </div>
+          <div class="map-layout">
+            <figure class="map-figure">
+              <div id="map-svg"></div>
+              <figcaption class="legend">
+                <span><i class="lg lg-here" aria-hidden="true"></i>You are here</span>
+                <span><i class="lg lg-sel" aria-hidden="true"></i>Selected room</span>
+                <span><i class="lg lg-live" aria-hidden="true"></i>Session live now</span>
+              </figcaption>
+            </figure>
+            <div class="rooms">
+              <h3 class="section-label" id="rooms-label">Rooms</h3>
+              <ul class="room-list" id="room-list" aria-labelledby="rooms-label"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPEAKERS -->
+        <section class="view view-speakers" id="view-speakers" aria-labelledby="t-speakers" data-view="speakers" hidden>
+          <div class="largetitle">
+            <h2 id="t-speakers">Speakers</h2>
+            <p class="tz-note"><span id="speaker-count"></span> faculty · tap a name for the bio</p>
+          </div>
+          <ul class="speaker-list" id="speaker-list"></ul>
+        </section>
+
+        <!-- ALERTS -->
+        <section class="view view-alerts" id="view-alerts" aria-labelledby="t-alerts" data-view="alerts" hidden>
+          <div class="largetitle">
+            <h2 id="t-alerts">Alerts</h2>
+            <p class="tz-note">Live session alerts · times in <strong>WEST (UTC+1)</strong></p>
+          </div>
+          <ol class="alert-list" id="alert-list"></ol>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="sheet" id="bio" aria-labelledby="bio-name">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div class="avatar avatar-lg" id="bio-avatar" aria-hidden="true"></div>
+        <div>
+          <h3 id="bio-name" class="sheet-title"></h3>
+          <p id="bio-role" class="sheet-role"></p>
+        </div>
+        <button class="icon-btn" type="button" id="bio-close" aria-label="Close bio">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <p id="bio-text" class="sheet-body"></p>
+      <h4 class="section-label">Sessions</h4>
+      <ul id="bio-sessions" class="bio-sessions"></ul>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
