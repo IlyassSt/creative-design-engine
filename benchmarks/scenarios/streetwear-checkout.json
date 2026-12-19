@@ -1,7 +1,7 @@
 {
   "id": "streetwear-checkout",
   "brief": "Checkout flow for a streetwear sneaker store whose brand is loud and playful.",
-  "holdout": true,
+  "holdout": false,
   "expect": {
     "category": "ecommerce",
     "intensity": [1, 3],

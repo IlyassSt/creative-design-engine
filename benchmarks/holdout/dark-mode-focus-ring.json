@@ -1,0 +1,10 @@
+{
+  "id": "dark-mode-focus-ring",
+  "brief": "The focus ring on the search field is invisible in dark mode.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "task": "quick",
+    "size": "micro"
+  }
+}

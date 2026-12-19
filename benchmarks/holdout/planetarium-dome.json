@@ -1,0 +1,10 @@
+{
+  "id": "planetarium-dome",
+  "brief": "A real-time star field for a planetarium dome show, driven by a timeline the operator scrubs.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category_any": ["immersive-3d", "motion-graphics"],
+    "intensity": [4, 5]
+  }
+}

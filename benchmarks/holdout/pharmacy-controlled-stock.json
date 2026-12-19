@@ -1,0 +1,12 @@
+{
+  "id": "pharmacy-controlled-stock",
+  "brief": "Inventory screen for hospital pharmacists tracking controlled substances and expiry dates.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category_any": ["dashboard", "saas", "desktop-app"],
+    "intensity": [0, 1],
+    "include": ["disciplines/accessibility"],
+    "exclude": ["styles/*", "motion/camera-language"]
+  }
+}

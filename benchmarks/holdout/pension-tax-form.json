@@ -1,0 +1,11 @@
+{
+  "id": "pension-tax-form",
+  "brief": "Simplify the tax refund form for pensioners; many of them use screen magnifiers.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "intensity": [0, 1],
+    "include": ["disciplines/accessibility"],
+    "exclude": ["styles/*", "motion/scroll-choreography"]
+  }
+}

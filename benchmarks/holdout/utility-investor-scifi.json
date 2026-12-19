@@ -1,0 +1,11 @@
+{
+  "id": "utility-investor-scifi",
+  "brief": "Investor relations site for a water utility, but the CEO wants it to feel like a sci-fi movie.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category": "corporate",
+    "intensity": [1, 3],
+    "flags": ["intensity-conflict"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "allotment-society",
+  "brief": "Something for my grandmother's allotment society.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "low_confidence": true
+  }
+}

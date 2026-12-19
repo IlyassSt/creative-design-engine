@@ -1,0 +1,11 @@
+{
+  "id": "ceramics-studio-shop",
+  "brief": "Online shop for a small ceramics studio that sells one-off pieces; the owner wants it to feel handmade, not corporate.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category": "ecommerce",
+    "intensity": [2, 4],
+    "exclude": ["motion/deterministic-rendering", "styles/scanline-crt"]
+  }
+}

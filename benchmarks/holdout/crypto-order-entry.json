@@ -1,0 +1,11 @@
+{
+  "id": "crypto-order-entry",
+  "brief": "Order entry panel for a crypto trading desk where traders have to act within seconds.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category_any": ["dashboard", "desktop-app", "saas"],
+    "intensity": [0, 2],
+    "exclude": ["styles/*"]
+  }
+}

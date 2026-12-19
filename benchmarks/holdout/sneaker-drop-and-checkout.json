@@ -1,0 +1,13 @@
+{
+  "id": "sneaker-drop-and-checkout",
+  "brief": "Sneaker drop campaign page with a live countdown, plus the checkout that follows it.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "categories_include": ["marketing", "ecommerce"],
+    "surfaces": {
+      "marketing": [3, 5],
+      "checkout": [0, 2]
+    }
+  }
+}

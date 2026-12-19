@@ -1,0 +1,10 @@
+{
+  "id": "legal-research-assistant",
+  "brief": "Interface for a research assistant chatbot that cites case law for litigation lawyers.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category": "ai-assistant",
+    "intensity": [1, 2]
+  }
+}

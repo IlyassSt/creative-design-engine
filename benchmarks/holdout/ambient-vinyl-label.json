@@ -1,0 +1,10 @@
+{
+  "id": "ambient-vinyl-label",
+  "brief": "Website for an independent vinyl record label releasing ambient and experimental electronic music.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category_any": ["marketing", "portfolio", "storytelling"],
+    "intensity": [3, 5]
+  }
+}

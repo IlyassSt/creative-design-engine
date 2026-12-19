@@ -1,0 +1,14 @@
+{
+  "id": "analytics-three-surfaces",
+  "brief": "For our analytics startup: a bold launch page for the new release, the in-app reporting dashboard, and a three-step onboarding.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "categories_include": ["marketing", ["dashboard", "saas"]],
+    "surfaces": {
+      "marketing": [3, 5],
+      "dashboard": [0, 2],
+      "onboarding": [1, 3]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "atlas-hotel-directions",
+  "brief": "Give me three genuinely different visual directions for a boutique hotel in the Atlas mountains.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "task": "explore",
+    "category_any": ["marketing", "corporate", "portfolio"],
+    "intensity": [2, 4]
+  }
+}

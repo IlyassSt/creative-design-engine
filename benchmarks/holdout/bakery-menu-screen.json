@@ -1,0 +1,10 @@
+{
+  "id": "bakery-menu-screen",
+  "brief": "Make the menu on the TV behind our bakery counter look nicer.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "low_confidence": true,
+    "exclude": ["motion/camera-language"]
+  }
+}

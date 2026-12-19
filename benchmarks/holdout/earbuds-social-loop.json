@@ -1,0 +1,11 @@
+{
+  "id": "earbuds-social-loop",
+  "brief": "Render a 15-second product loop of our earbuds for social media, frame-accurate to the music.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "task": "motion-production",
+    "category": "motion-graphics",
+    "include": ["motion/deterministic-rendering", "motion/audiovisual-sync"]
+  }
+}

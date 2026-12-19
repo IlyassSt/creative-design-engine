@@ -1,0 +1,11 @@
+{
+  "id": "tram-history-exhibition",
+  "brief": "Scroll-driven online exhibition about the history of Lisbon's tram network, with archival photographs and maps.",
+  "holdout": true,
+  "written": "2026-12-19",
+  "expect": {
+    "category": "storytelling",
+    "intensity": [3, 5],
+    "include": ["motion/scroll-choreography"]
+  }
+}
