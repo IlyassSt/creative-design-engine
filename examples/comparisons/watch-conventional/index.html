@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corvane Meridian — Pre-order</title>
+    <meta name="description" content="Comparison level 1 (conventional): same brief, content and assets as the engine-guided product showcase." />
+    <link rel="icon" href="data:," />
+    <style>
+      /* Level: conventional. A competent, standard build: system font, light theme,
+         blue primary actions, centred sections, cards. Same content and assets. */
+      :root {
+        --text: #1f2933;
+        --muted: #52606d;
+        --bg: #ffffff;
+        --alt: #f5f7fa;
+        --line: #dde3ea;
+        --primary: #1f5fbf;
+        --primary-dark: #174a96;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--primary);
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header.top {
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav ul {
+        display: flex;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: var(--primary);
+      }
+      .btn {
+        display: inline-block;
+        background: var(--primary);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 0.7rem 1.3rem;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--primary-dark);
+      }
+      :focus-visible {
+        outline: 3px solid #f0b429;
+        outline-offset: 2px;
+      }
+      section {
+        padding: 4rem 0;
+      }
+      section:nth-of-type(even) {
+        background: var(--alt);
+      }
+      h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        margin: 0 0 0.5rem;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        margin: 0 0 1.5rem;
+        text-align: center;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .hero img {
+        width: min(100%, 460px);
+        height: auto;
+        justify-self: center;
+      }
+      .spec-line {
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      .price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 1rem 0;
+      }
+      .avail {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1.25rem;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+      }
+      .card h3 {
+        margin: 0 0 0.4rem;
+        font-size: 1.1rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .num-badge {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.3rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        width: 35%;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      form {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1.5rem;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 1.25rem;
+      }
+      legend {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .opt {
+        display: block;
+        padding: 0.5rem 0;
+      }
+      .qty {
+        display: inline-flex;
+        gap: 0.25rem;
+        align-items: center;
+      }
+      .qty button {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 6px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .qty input {
+        width: 4rem;
+        height: 2.5rem;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: inherit;
+      }
+      .total {
+        font-size: 1.4rem;
+        font-weight: 700;
+        display: block;
+        margin: 0.5rem 0;
+      }
+      .fine {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      footer {
+        padding: 2rem 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      @media (min-width: 800px) {
+        .hero .wrap {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="#top">Corvane</a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#movement">Movement</a></li>
+            <li><a href="#materials">Materials</a></li>
+            <li><a href="#specifications">Specifications</a></li>
+          </ul>
+        </nav>
+        <a class="btn" href="#order-section">Pre-order €7,850</a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Meridian</h1>
+            <p class="spec-line">Calibre C-21 · manual wind · 72-hour reserve · Atelier Corvane, Val de Lune</p>
+            <p>Two hundred and four parts, assembled by one watchmaker in one sitting, then regulated to within two seconds a day.</p>
+            <p class="price">From €7,850</p>
+            <a class="btn" href="#order-section">Reserve a number</a>
+            <p class="avail">37 of 120 left for autumn 2027</p>
+          </div>
+          <img
+            src="../shared/meridian.webp"
+            width="676"
+            height="676"
+            alt="Meridian, front view: midnight sunburst dial, applied gilt indices, hands at ten past ten, polished steel case."
+          />
+        </div>
+      </section>
+
+      <section id="movement">
+        <div class="wrap">
+          <h2>Six layers, one pair of hands.</h2>
+          <div class="grid">
+            <div class="card">
+              <span class="num-badge">01</span>
+              <h3>Sapphire crystal</h3>
+              <p>Domed, 2.1 mm, anti-reflective on the inside only, so the outer face never hazes.</p>
+            </div>
+            <div class="card">
+              <span class="num-badge">02</span>
+              <h3>Hands</h3>
+              <p>Dauphine, faceted by hand on a boxwood stick; the lume is the only green you will see.</p>
+            </div>
+            <div class="card">
+              <span class="num-badge">03</span>
+              <h3>Dial</h3>
+              <p>Rose-engine sunburst, twelve applied gilt indices, sixty printed minutes.</p>
+            </div>
+            <div class="card">
+              <span class="num-badge">04</span>
+              <h3>Calibre C-21</h3>
+              <p>Manual wind, 3 Hz, 72-hour reserve. Twenty-six jewels, Côtes de Genève, flame-blued screws.</p>
+            </div>
+            <div class="card">
+              <span class="num-badge">05</span>
+              <h3>Case</h3>
+              <p>39.5 × 10.8 mm. Brushed flanks, a polished bevel, a fluted crown at three.</p>
+            </div>
+            <div class="card">
+              <span class="num-badge">06</span>
+              <h3>Case back</h3>
+              <p>Engraved with your number in the series, by the hand that assembled it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="materials">
+        <div class="wrap">
+          <h2>Seen at ten times, nothing is decoration.</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Côtes de Genève</h3>
+              <p>Ribbons cut 2.4 mm apart across each gilt bridge with a rotating boxwood peg. After that, no bare finger touches them.</p>
+            </div>
+            <div class="card">
+              <h3>Sunburst guilloché</h3>
+              <p>720 grooves radiate from the centre, so the dial lights one stripe at a time as you turn your wrist.</p>
+            </div>
+            <div class="card">
+              <h3>Flame-blued screws</h3>
+              <p>Heated over a brass tray to 290 °C until they turn cornflower, then quenched. No paint, no coating.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="specifications">
+        <div class="wrap">
+          <h2>The numbers, unrounded.</h2>
+          <table>
+            <caption class="fine">
+              Meridian technical specifications
+            </caption>
+            <tbody>
+              <tr>
+                <th scope="row">Calibre</th>
+                <td>Corvane C-21, manual winding, in-house</td>
+              </tr>
+              <tr>
+                <th scope="row">Frequency</th>
+                <td>21,600 vph · 3 Hz</td>
+              </tr>
+              <tr>
+                <th scope="row">Power reserve</th>
+                <td>72 h, single barrel</td>
+              </tr>
+              <tr>
+                <th scope="row">Rate</th>
+                <td>−2 / +2 s per day, regulated in 5 positions</td>
+              </tr>
+              <tr>
+                <th scope="row">Jewels / parts</th>
+                <td>26 / 204</td>
+              </tr>
+              <tr>
+                <th scope="row">Case</th>
+                <td>39.5 mm × 10.8 mm, lug to lug 46.0 mm</td>
+              </tr>
+              <tr>
+                <th scope="row">Crystal</th>
+                <td>Sapphire, 2.1 mm, inner anti-reflective coating</td>
+              </tr>
+              <tr>
+                <th scope="row">Water resistance</th>
+                <td>50 m · 5 bar</td>
+              </tr>
+              <tr>
+                <th scope="row">Weight</th>
+                <td>62 g, steel head without strap</td>
+              </tr>
+              <tr>
+                <th scope="row">Strap</th>
+                <td>Hand-stitched calf, 20 / 18 mm, steel pin buckle</td>
+              </tr>
+              <tr>
+                <th scope="row">Series</th>
+                <td>120 steel · 40 titanium · 20 red gold</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="order-section">
+        <div class="wrap">
+          <h2>Reserve your number.</h2>
+          <form id="order" novalidate>
+            <fieldset>
+              <legend>Dial</legend>
+              <label class="opt"><input type="radio" name="dial" value="nocturne" checked /> Nocturne — Midnight sunburst</label>
+              <label class="opt"><input type="radio" name="dial" value="ardoise" /> Ardoise — Slate grey sunburst</label>
+              <label class="opt"><input type="radio" name="dial" value="vellum" /> Vellum — Silvered opaline</label>
+            </fieldset>
+            <fieldset>
+              <legend>Case</legend>
+              <label class="opt"><input type="radio" name="case" value="steel" checked /> 904L steel — €7,850</label>
+              <label class="opt"><input type="radio" name="case" value="titanium" /> Grade 5 titanium — €8,400</label>
+              <label class="opt"><input type="radio" name="case" value="gold" /> 18k red gold — €21,900</label>
+            </fieldset>
+            <label for="qty"><strong>Quantity</strong></label>
+            <div class="qty">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="2" value="1" aria-describedby="qty-note" />
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+            <p id="qty-note" class="fine">Two per client, so the series reaches more wrists.</p>
+            <p class="fine">Total · <span id="summary">Nocturne, 904L steel</span></p>
+            <output id="total" class="total" for="qty" aria-live="polite">€7,850</output>
+            <p class="fine"><span id="avail">37 of 120 left for autumn 2027</span></p>
+            <p class="fine"><span id="deposit">€500</span> refundable deposit today. The balance is due when your watch leaves the bench.</p>
+            <button class="btn" type="submit">Reserve — <span id="cta-price">€7,850</span></button>
+            <p id="order-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">Meridian and Atelier Corvane are fictional, drawn for the Creative Design Engine demo. Nothing here is for sale and no payment is taken.</div>
+    </footer>
+    <script src="../shared/order.js"></script>
+  </body>
+</html>

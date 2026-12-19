@@ -400,6 +400,14 @@ svg {
   width: 1px;
   background: var(--rule);
 }
+@media (max-width: 59.99rem) {
+  /* single column: the copy sits above and below the figure, so the meridian stops at
+     the figure instead of running through the headline, lede and price */
+  .hero-figure::before {
+    top: 0;
+    bottom: 0;
+  }
+}
 .hero-figure::after {
   /* two declination circles */
   content: '';

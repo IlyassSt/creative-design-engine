@@ -203,3 +203,26 @@ for (const query of ['', '?fallback=1'])
     expect(middle).toBeLessThan(0.8);
     expect(end).toBeGreaterThan(0.95);
   });
+
+// Comparison pages (conventional and polished-generic levels) must meet the same
+// functional floor as the demos, so that comparisons measure design, not broken basics.
+for (const page_ of ['watch-conventional', 'watch-polished', 'ops-conventional', 'ops-polished']) {
+  test(`comparison ${page_}: offline, no overflow, no console errors, no serious axe violations`, async ({ page }) => {
+    const errors = [];
+    const external = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('request', (r) => !r.url().startsWith('http://localhost') && !r.url().startsWith('data:') && external.push(r.url()));
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/comparisons/${page_}/?still=1`);
+      await page.waitForLoadState('networkidle');
+      await settle(page);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `overflow at ${width}`).toBeLessThanOrEqual(0);
+    }
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(results.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`)).toEqual([]);
+    expect(external).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rivergate Water — Network Operations</title>
+    <meta name="description" content="Comparison level 2 (polished but generic): same brief and data as the engine-guided operations dashboard." />
+    <link rel="icon" href="data:," />
+    <style>
+      /* Level: polished but generic. A careful contemporary analytics dashboard: dark
+         surfaces, Inter, rounded cards, soft gradients, pill badges. Accessible and
+         consistent, but the visual language is shared by most SaaS products. */
+      :root {
+        --bg: #0f1117;
+        --card: #171a23;
+        --card-2: #1d212c;
+        --line: #2a2f3d;
+        --text: #eef0f6;
+        --muted: #a3a9ba;
+        --accent: #6d8cff;
+        --red: #ff8a8a;
+        --amber: #fbbf5a;
+        --sky: #8ab4ff;
+        --green: #5ee0a0;
+        --radius: 16px;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem 2rem;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .live::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+      }
+      main {
+        padding: 1.5rem;
+        display: grid;
+        gap: 1.25rem;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      .kpis {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .kpis li {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(160deg, var(--card-2), var(--card));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+      .kpis li::after {
+        content: '';
+        position: absolute;
+        inset: auto -30% -60% auto;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(109 140 255 / 0.25), transparent 70%);
+      }
+      .kpis .label {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .kpis .value {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0.2rem 0;
+      }
+      .kpis .delta {
+        font-size: 0.8rem;
+        color: var(--green);
+        background: rgb(94 224 160 / 0.1);
+        border-radius: 999px;
+        padding: 0.1rem 0.5rem;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.4rem;
+      }
+      .card h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 1rem;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+      }
+      .badge-critical {
+        background: rgb(255 138 138 / 0.14);
+        color: var(--red);
+      }
+      .badge-warning {
+        background: rgb(251 191 90 / 0.14);
+        color: var(--amber);
+      }
+      .badge-advisory {
+        background: rgb(138 180 255 / 0.14);
+        color: var(--sky);
+      }
+      .badge-ok {
+        background: rgb(94 224 160 / 0.14);
+        color: var(--green);
+      }
+      #alarms {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .alarm {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1rem;
+        background: var(--card-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .alarm p {
+        margin: 0;
+      }
+      .alarm-id {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-left: 0.5rem;
+      }
+      .alarm-title {
+        font-weight: 600;
+        margin-top: 0.2rem !important;
+      }
+      .alarm-meta,
+      .alarm-ack {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .ack {
+        border: 1px solid var(--line);
+        background: rgb(109 140 255 / 0.12);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s;
+      }
+      .ack:hover {
+        background: rgb(109 140 255 / 0.25);
+      }
+      #chart {
+        width: 100%;
+        height: auto;
+      }
+      #chart .band {
+        fill: rgb(109 140 255 / 0.1);
+      }
+      #chart .limit {
+        stroke: rgb(255 138 138 / 0.6);
+        stroke-dasharray: 4 4;
+      }
+      #chart .line {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.5;
+        filter: drop-shadow(0 0 6px rgb(109 140 255 / 0.7));
+      }
+      #chart .now {
+        fill: var(--accent);
+      }
+      #chart .tick {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      .big {
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.7rem 0.6rem;
+        border-bottom: 1px solid var(--line);
+      }
+      thead th {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td.n {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .st-id {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .st-note {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      #crews {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .crew {
+        display: grid;
+        grid-template-columns: 3.5rem 1fr auto;
+        gap: 0.1rem 0.75rem;
+        padding: 0.75rem 1rem;
+        background: var(--card-2);
+        border-radius: 12px;
+        font-size: 0.9rem;
+      }
+      .crew-id {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .crew-where {
+        grid-column: 2 / -1;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .crew-state {
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: rgb(109 140 255 / 0.14);
+        color: var(--sky);
+        border-radius: 999px;
+        padding: 0.1rem 0.55rem;
+        align-self: start;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      @media (min-width: 1000px) {
+        .grid {
+          grid-template-columns: 1.2fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ack {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Network Operations</h1>
+        <p>Rivergate Water · Fri 18 Dec 2026 · Shift B · Duty controller M. Lindqvist</p>
+      </div>
+      <span class="live">Updated 14:32:08</span>
+    </header>
+    <main>
+      <ul class="kpis" aria-label="Key figures">
+        <li><span class="label">Supply delivered</span><span class="value">412.6 ML/d</span><span class="delta">+1.8% vs plan 405.3</span></li>
+        <li><span class="label">Demand, rolling 1 h</span><span class="value">398.2 ML/d</span><span class="delta">+3.1% vs last Friday</span></li>
+        <li><span class="label">Non-revenue water</span><span class="value">14.2%</span><span class="delta">−0.6 pt vs Nov · target 12.0</span></li>
+        <li><span class="label">Active alarms</span><span class="value" data-open-alarms>4</span><span class="delta">unacknowledged · 1 critical</span></li>
+        <li><span class="label">Crews on shift</span><span class="value">6</span><span class="delta">22 staff · 2 available</span></li>
+      </ul>
+      <div class="grid">
+        <section class="card" aria-labelledby="h-alarms">
+          <h2 id="h-alarms">Pressure &amp; plant alarms</h2>
+          <ul id="alarms"></ul>
+        </section>
+        <section class="card" aria-labelledby="h-res">
+          <h2 id="h-res">Reservoir level · Hollins · last 24 h</h2>
+          <p><span class="big">74.2%</span> of 18.4 ML · within band · +2.9 pt in 6 h</p>
+          <svg id="chart" role="img" aria-label="Hollins reservoir level over 24 hours, between 69.4% and 83.9%, now 74.2%, inside the 62 to 92% operating band."></svg>
+          <p style="font-size: 0.85rem; color: var(--muted)">
+            Hollins is at 74.2% of usable capacity, inside its operating band of 62–92%. Over 24 hours it ranged from 69.4% to 83.9%. Alarms trigger at 50% and 96%.
+          </p>
+        </section>
+        <section class="card" aria-labelledby="h-st">
+          <h2 id="h-st">Pump stations</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Station</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Flow L/s</th>
+                  <th scope="col">Pressure bar</th>
+                  <th scope="col">Power kW</th>
+                  <th scope="col">Last update</th>
+                </tr>
+              </thead>
+              <tbody id="stations"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="h-crews">
+          <h2 id="h-crews">Crew dispatch</h2>
+          <ul id="crews"></ul>
+        </section>
+      </div>
+      <p id="announce" class="sr" role="status"></p>
+    </main>
+    <script src="../shared/ops.js"></script>
+  </body>
+</html>

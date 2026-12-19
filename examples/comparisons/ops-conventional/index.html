@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rivergate Water — Network Operations</title>
+    <meta name="description" content="Comparison level 1 (conventional): same brief and data as the engine-guided operations dashboard." />
+    <link rel="icon" href="data:," />
+    <style>
+      /* Level: conventional. A standard admin template: white cards on grey, blue
+         accents, coloured status badges with text labels. Same data and behaviour. */
+      :root {
+        --bg: #f3f4f6;
+        --card: #fff;
+        --line: #e5e7eb;
+        --text: #111827;
+        --muted: #4b5563;
+        --blue: #2563eb;
+        --red: #b91c1c;
+        --amber: #92400e;
+        --sky: #1e40af;
+        --green: #166534;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+      }
+      header {
+        background: #1f2937;
+        color: #fff;
+        padding: 0.9rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      header h1 {
+        font-size: 1.2rem;
+        margin: 0;
+      }
+      header p {
+        margin: 0;
+        color: #d1d5db;
+        font-size: 0.9rem;
+      }
+      main {
+        padding: 1.25rem;
+        display: grid;
+        gap: 1.25rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .kpis li,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1rem 1.1rem;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+      }
+      .kpis .label {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .kpis .value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        display: block;
+      }
+      .kpis .delta {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+      }
+      .card h2 {
+        font-size: 1.05rem;
+        margin: 0 0 0.75rem;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+      }
+      .badge-critical {
+        background: #fee2e2;
+        color: var(--red);
+      }
+      .badge-warning {
+        background: #fef3c7;
+        color: var(--amber);
+      }
+      .badge-advisory {
+        background: #dbeafe;
+        color: var(--sky);
+      }
+      .badge-ok {
+        background: #dcfce7;
+        color: var(--green);
+      }
+      #alarms {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .alarm {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .alarm p {
+        margin: 0;
+      }
+      .alarm-id {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-left: 0.5rem;
+      }
+      .alarm-title {
+        font-weight: 600;
+      }
+      .alarm-meta,
+      .alarm-ack {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .ack {
+        background: var(--blue);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 0.45rem 0.8rem;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .ack:hover {
+        background: #1d4ed8;
+      }
+      #chart {
+        width: 100%;
+        height: auto;
+      }
+      #chart .band {
+        fill: #dbeafe;
+      }
+      #chart .limit {
+        stroke: var(--red);
+        stroke-dasharray: 4 4;
+      }
+      #chart .line {
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 2;
+      }
+      #chart .now {
+        fill: var(--blue);
+      }
+      #chart .tick {
+        font-size: 11px;
+        fill: var(--muted);
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.55rem 0.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+      thead th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td.n {
+        text-align: right;
+      }
+      .st-id {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .st-note {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      #crews {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .crew {
+        display: grid;
+        grid-template-columns: 3.5rem 1fr auto;
+        gap: 0.1rem 0.75rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      .crew-id {
+        font-weight: 600;
+      }
+      .crew-where {
+        grid-column: 2 / -1;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .crew-state {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--blue);
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      @media (min-width: 1000px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Rivergate Water · Network Operations</h1>
+      <p>Fri 18 Dec 2026 · Shift B · Duty controller M. Lindqvist · Updated 14:32:08</p>
+    </header>
+    <main>
+      <ul class="kpis" aria-label="Key figures">
+        <li><span class="label">Supply delivered</span><span class="value">412.6 ML/d</span><span class="delta">+1.8% vs plan 405.3</span></li>
+        <li><span class="label">Demand, rolling 1 h</span><span class="value">398.2 ML/d</span><span class="delta">+3.1% vs last Friday</span></li>
+        <li><span class="label">Non-revenue water</span><span class="value">14.2%</span><span class="delta">−0.6 pt vs Nov · target 12.0</span></li>
+        <li><span class="label">Active alarms</span><span class="value" data-open-alarms>4</span><span class="delta">unacknowledged · 1 critical</span></li>
+        <li><span class="label">Crews on shift</span><span class="value">6</span><span class="delta">22 staff · 2 available</span></li>
+      </ul>
+      <div class="grid">
+        <section class="card" aria-labelledby="h-alarms">
+          <h2 id="h-alarms">Pressure &amp; plant alarms</h2>
+          <ul id="alarms"></ul>
+        </section>
+        <section class="card" aria-labelledby="h-res">
+          <h2 id="h-res">Reservoir level, last 24 h · Hollins</h2>
+          <p><strong>74.2%</strong> of 18.4 ML · within band · +2.9 pt in 6 h</p>
+          <svg id="chart" role="img" aria-label="Hollins reservoir level over 24 hours, between 69.4% and 83.9%, now 74.2%, inside the 62 to 92% operating band."></svg>
+          <p style="font-size: 0.85rem; color: var(--muted)">
+            Hollins is at 74.2% of usable capacity, inside its operating band of 62–92%. Over 24 hours it ranged from 69.4% to 83.9%. Alarms trigger at 50% and 96%.
+          </p>
+        </section>
+        <section class="card" aria-labelledby="h-st">
+          <h2 id="h-st">Pump stations</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Station</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Flow L/s</th>
+                  <th scope="col">Pressure bar</th>
+                  <th scope="col">Power kW</th>
+                  <th scope="col">Last update</th>
+                </tr>
+              </thead>
+              <tbody id="stations"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="h-crews">
+          <h2 id="h-crews">Crew dispatch</h2>
+          <ul id="crews"></ul>
+        </section>
+      </div>
+      <p id="announce" class="sr" role="status"></p>
+    </main>
+    <script src="../shared/ops.js"></script>
+  </body>
+</html>
