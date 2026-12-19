@@ -107,7 +107,11 @@ Screenshots are in `docs/screenshots/*-{desktop,mobile}.png` and the contact she
 
 ## 3. Three-level comparisons (judged, with measured audit)
 
-Sheets: `docs/evaluation/watch-levels-{desktop,mobile}.png` and `docs/evaluation/ops-levels-{desktop,mobile}.png`. Single captures are named `{watch,ops}-{1,2,3}-*.png`.
+![Watch launch page at three levels: conventional white page, polished dark page with gradient text and pills, and the engine version with a serif, brass and the strap.](evaluation/watch-levels-desktop.png)
+
+![Operations dashboard at three levels: conventional light dashboard, dark glass dashboard, and the engine version with sheet codes, shape-coded status and labelled alarm bands.](evaluation/ops-levels-desktop.png)
+
+The middle version in each sheet is deliberately the generic look tools tend to produce; it is the baseline, not a mistake. Mobile sheets: `docs/evaluation/{watch,ops}-levels-mobile.png`. Single captures are named `{watch,ops}-{1,2,3}-*.png`.
 
 Each brief was built at three levels:
 

@@ -20,10 +20,6 @@
 
 <p align="center"><strong>v0.2.0</strong> · MIT · Node.js 22+ · no runtime dependencies</p>
 
-<p align="center">
-  <img src="docs/media/contact-sheet-desktop.png" alt="Four demos built with the engine: a chronometer launch page, a water-utility operations dashboard, a medical congress app and a contour-type motion study." width="100%">
-</p>
-
 ## The problem
 
 Asked for a "beautiful" interface, a coding agent tends to produce the same page every time:
@@ -235,10 +231,6 @@ There are four demos with deliberately different identities, intensities and amb
 | [Congress app](examples/congress-app/DIRECTION.md): legible at arm's length, explicit time zones, 48 px targets | 1 | 2 polished |
 | [Contour motion study](examples/procedural-motion/DIRECTION.md): a deterministic `seek(t)` loop at 120 BPM, rendered frame by frame | 5 | 4 art-directed |
 
-<p align="center">
-  <img src="docs/media/procedural-motion.gif" alt="Letterforms rising out of topographic contour lines and eroding back into terrain." width="60%">
-</p>
-
 To run the demos, start `node scripts/serve.mjs` and open http://localhost:4173.
 
 ### Same brief, three levels
@@ -249,19 +241,11 @@ Two briefs were each built three ways, with the same copy, data, assets and acce
 2. the polished-generic look tools tend to produce
 3. an engine-guided build
 
-<p align="center">
-  <img src="docs/evaluation/watch-levels-desktop.png" alt="Watch launch page at three levels: conventional white page, polished dark page with gradient text and pills, and the engine version with a serif, brass and the strap." width="100%">
-</p>
-
 On the watch brief the engine's gain is identity: its version is the only one that would not survive swapping the logo. The polished baseline is attractive, which is exactly why it is a fair test.
-
-<p align="center">
-  <img src="docs/evaluation/ops-levels-desktop.png" alt="Operations dashboard at three levels: conventional light dashboard, dark glass dashboard, and the engine version with sheet codes, shape-coded status and labelled alarm bands." width="100%">
-</p>
 
 On the dashboard brief the conventional build is already usable, and the engine adds less. Its gain there is information design, not looks. Its version also has more features, so the budgets were not equal.
 
-The full write-up, including where the engine did not help, is in [docs/evaluation-report.md](docs/evaluation-report.md).
+The demos are reference implementations for testing the engine, not showcase work. The full write-up, with screenshots of all three levels and where the engine did not help, is in [docs/evaluation-report.md](docs/evaluation-report.md).
 
 ## Knowledge and methodologies
 
