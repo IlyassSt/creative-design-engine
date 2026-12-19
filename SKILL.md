@@ -40,7 +40,7 @@ Read the listed module files, nothing more. Size governs process:
 - Stay inside the category's intensity envelope ([core/intensity-model.md](core/intensity-model.md)). If the route flags `intensity-conflict`, explain the trade-off to the user. Confine expression to non-critical surfaces.
 - Every animation gets a `prefers-reduced-motion` path. Every interactive element is keyboard-operable with visible focus. Text meets WCAG 2.2 AA contrast.
 - Treat [core/anti-patterns.md](core/anti-patterns.md) as context, not dogma. A technique is fine when you can state its purpose and have paid its accessibility and performance costs.
-- Before handing over UI work, run `creative audit` and pass the distinctiveness test in [core/anti-patterns.md](core/anti-patterns.md): name three decisions that make the design belong to this product and to no other. A `high` template likelihood means going back to art direction, not adding polish.
+- Before handing over UI work, run `creative audit`. Accessibility and broken behaviour are objective failures. Aesthetic patterns are judged in context and in combination: one default can be a choice, several unexplained ones read as a template. Record three product-specific decisions, and any deliberate exception, in `creative-direction.json` with evidence the audit can verify ([core/evaluation.md](core/evaluation.md)).
 - Reuse the installed stack. Add a dependency only for a stated job, and recommend one library per role.
 - Check licenses before copying any third-party component code. Several popular collections forbid redistribution: `creative resources show <id>`.
 

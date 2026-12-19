@@ -30,6 +30,24 @@ for (const demo of DEMOS) {
       expect(errors).toEqual([]);
     });
 
+    // Distinctiveness, rendered: the decisions claimed in creative-direction.json
+    // must show up in computed styles, not only exist somewhere in the source.
+    test('claimed design decisions are visible when rendered', async ({ page }) => {
+      const file = path.join('examples', demo, 'creative-direction.json');
+      const anchors = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).decisions.flatMap((d) => d.evidence.filter((a) => a.selector)) : [];
+      test.skip(!anchors.length, 'no rendered anchors declared');
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/${demo}/?still=1`);
+      for (const a of anchors) {
+        const value = await page
+          .locator(a.selector)
+          .first()
+          .evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), a.property);
+        if (a.includes) expect(value, `${a.selector} ${a.property}`).toContain(a.includes);
+        if (a.min !== undefined) expect(parseFloat(value), `${a.selector} ${a.property}`).toBeGreaterThanOrEqual(a.min);
+      }
+    });
+
     test('keyboard focus is visible and moves', async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`/${demo}/`);

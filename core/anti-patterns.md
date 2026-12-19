@@ -3,12 +3,12 @@ id: core/anti-patterns
 type: core
 title: Contextual anti-patterns
 summary: Recognisable template and generic-AI patterns, why they fail, when they are actually fine, and what to do instead; detectable ones are checked by creative audit.
-related: [core/principles, methodologies/design-critique, disciplines/color, disciplines/typography]
+related: [core/principles, core/evaluation, methodologies/design-critique, disciplines/color, disciplines/typography]
 ---
 
 # Contextual anti-patterns
 
-An anti-pattern here is a _default_: a move made because it is easy or common, not because it serves this project. Each one below lists why it fails, when it is legitimate, and the alternative. Items marked **(audit)** are detected heuristically by `creative audit`.
+An anti-pattern here is a _default_: a move made because it is easy or common, not because it serves this project. None of them is banned. Each row lists why it usually fails, when it is legitimate, and the alternative. Items marked **(audit)** are detected heuristically by `creative audit`, which judges them in context and in combination ([[core/evaluation]]). Accessibility rows are objective failures. Aesthetic rows are contextual, and a deliberate departure can be recorded with evidence in `creative-direction.json`.
 
 | Pattern                                                                        | Why it fails                                                                            | Legitimate when                                                                       | Instead                                                                                          |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |

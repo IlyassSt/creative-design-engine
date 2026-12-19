@@ -32,16 +32,16 @@ The route (also available as `--json`) contains: category with confidence, evide
 
 Use this table when the CLI cannot run. Load the workflow, then the listed modules, and stop there unless the task demands more.
 
-| Situation | Load |
-|---|---|
-| Tiny fix (spacing, color, one state) | [workflows/quick-task](../workflows/quick-task.md) only |
-| Dashboard or operations UI | [data-visualization](../disciplines/data-visualization.md), [color](../disciplines/color.md), [information-architecture](../disciplines/information-architecture.md), [interface-motion](../motion/interface-motion.md) |
-| SaaS screens, settings, forms | [interaction-design](../disciplines/interaction-design.md), [design-tokens](../disciplines/design-tokens.md), [accessibility](../disciplines/accessibility.md) |
-| Mobile app | [platform-conventions](../disciplines/platform-conventions.md), [interaction-design](../disciplines/interaction-design.md), [typography](../disciplines/typography.md), [accessibility](../disciplines/accessibility.md) |
-| Marketing / landing page | [art-direction](../methodologies/art-direction.md), [typography](../disciplines/typography.md), [composition-hierarchy](../disciplines/composition-hierarchy.md), one or two styles that fit the identity |
-| Portfolio, luxury, storytelling | add [scroll-choreography](../motion/scroll-choreography.md), [kinetic-typography](../motion/kinetic-typography.md), [reduced-motion](../motion/reduced-motion.md) |
-| Immersive 3D | [three-d-scenes](../techniques/three-d-scenes.md), [shader-backgrounds](../techniques/shader-backgrounds.md), [camera-language](../motion/camera-language.md) |
-| Showreel / rendered video | [procedural-motion-engineering](../methodologies/procedural-motion-engineering.md), [deterministic-rendering](../motion/deterministic-rendering.md), [audiovisual-sync](../motion/audiovisual-sync.md) |
-| Recreate a reference exactly | [visual-specification-engineering](../methodologies/visual-specification-engineering.md) |
-| Critique screenshots | [design-critique](../methodologies/design-critique.md), [core/anti-patterns](../core/anti-patterns.md) |
-| Design system | [design-tokens](../disciplines/design-tokens.md), [color](../disciplines/color.md), [typography](../disciplines/typography.md), [spacing-rhythm](../disciplines/spacing-rhythm.md) |
+| Situation                            | Load                                                                                                                                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tiny fix (spacing, color, one state) | [workflows/quick-task](../workflows/quick-task.md) only                                                                                                                                                                  |
+| Dashboard or operations UI           | [data-visualization](../disciplines/data-visualization.md), [color](../disciplines/color.md), [information-architecture](../disciplines/information-architecture.md), [interface-motion](../motion/interface-motion.md)  |
+| SaaS screens, settings, forms        | [interaction-design](../disciplines/interaction-design.md), [design-tokens](../disciplines/design-tokens.md), [accessibility](../disciplines/accessibility.md)                                                           |
+| Mobile app                           | [platform-conventions](../disciplines/platform-conventions.md), [interaction-design](../disciplines/interaction-design.md), [typography](../disciplines/typography.md), [accessibility](../disciplines/accessibility.md) |
+| Marketing / landing page             | [art-direction](../methodologies/art-direction.md), [typography](../disciplines/typography.md), [composition-hierarchy](../disciplines/composition-hierarchy.md), one or two styles that fit the identity                |
+| Portfolio, luxury, storytelling      | add [scroll-choreography](../motion/scroll-choreography.md), [kinetic-typography](../motion/kinetic-typography.md), [reduced-motion](../motion/reduced-motion.md)                                                        |
+| Immersive 3D                         | [three-d-scenes](../techniques/three-d-scenes.md), [shader-backgrounds](../techniques/shader-backgrounds.md), [camera-language](../motion/camera-language.md)                                                            |
+| Showreel / rendered video            | [procedural-motion-engineering](../methodologies/procedural-motion-engineering.md), [deterministic-rendering](../motion/deterministic-rendering.md), [audiovisual-sync](../motion/audiovisual-sync.md)                   |
+| Recreate a reference exactly         | [visual-specification-engineering](../methodologies/visual-specification-engineering.md)                                                                                                                                 |
+| Critique screenshots                 | [design-critique](../methodologies/design-critique.md), [core/anti-patterns](../core/anti-patterns.md)                                                                                                                   |
+| Design system                        | [design-tokens](../disciplines/design-tokens.md), [color](../disciplines/color.md), [typography](../disciplines/typography.md), [spacing-rhythm](../disciplines/spacing-rhythm.md)                                       |

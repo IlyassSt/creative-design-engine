@@ -16,13 +16,37 @@
       "cost": null,
       "related": [
         "core/principles",
+        "core/evaluation",
         "methodologies/design-critique",
         "disciplines/color",
         "disciplines/typography"
       ],
       "requires": [],
       "size": null,
-      "tokens": 2639
+      "tokens": 2707
+    },
+    {
+      "id": "core/evaluation",
+      "type": "core",
+      "title": "Contextual creative evaluation",
+      "summary": "How creative audit separates objective failures from contextual aesthetic judgments, weighs generic defaults in combination, and verifies creative-direction.json decisions and exceptions against the code.",
+      "path": "core/evaluation.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/anti-patterns",
+        "core/intensity-model",
+        "methodologies/design-critique",
+        "workflows/audit-project",
+        "workflows/review-screenshots"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1610
     },
     {
       "id": "core/intensity-model",
@@ -109,7 +133,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 899
+      "tokens": 1218
     },
     {
       "id": "intelligence/decision-engine",
@@ -131,7 +155,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1216
+      "tokens": 1535
     },
     {
       "id": "intelligence/project-discovery",
@@ -153,7 +177,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 853
+      "tokens": 1033
     },
     {
       "id": "disciplines/accessibility",

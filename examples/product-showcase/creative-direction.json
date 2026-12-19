@@ -1,0 +1,59 @@
+{
+  "identity": "Launch page for the Corvane Meridian, a 120-piece hand-finished chronometer, for collectors who read movement specifications",
+  "audience": "Watch collectors comparing calibres, finishing and provenance",
+  "palette": {
+    "night": "#0a0e17",
+    "brass": "#c9a35c",
+    "ink": "#ede6d6",
+    "lume": "#8ff0c0"
+  },
+  "surfaces": [
+    {
+      "id": "marketing",
+      "paths": ["**"],
+      "intensity": 4
+    }
+  ],
+  "decisions": [
+    {
+      "claim": "Night-blue and brass taken from the dial and the gilt movement, with lume green as the only cool accent",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--brass"
+        },
+        {
+          "file": "styles.css",
+          "contains": "--night"
+        }
+      ]
+    },
+    {
+      "claim": "An old-style serif for the name and specifications, like an engraved case back",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--serif"
+        },
+        {
+          "selector": "h1",
+          "property": "font-family",
+          "includes": "Iowan"
+        }
+      ]
+    },
+    {
+      "claim": "The movement is shown as an exploded stack of six layers driven by scroll",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": ".x-layer"
+        },
+        {
+          "file": "index.html",
+          "contains": "Calibre C-21"
+        }
+      ]
+    }
+  ]
+}

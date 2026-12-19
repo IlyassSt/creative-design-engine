@@ -1,0 +1,53 @@
+{
+  "identity": "Duty-controller console for Rivergate Water: alarms, reservoir levels, pump stations and crews in one daylit view",
+  "audience": "Duty controllers acting on alarms during a shift",
+  "palette": {
+    "paper": "#edf0f2",
+    "panel": "#fafbfc",
+    "accent": "#1d4fb8"
+  },
+  "surfaces": [
+    {
+      "id": "dashboard",
+      "paths": ["**"],
+      "intensity": 1
+    }
+  ],
+  "decisions": [
+    {
+      "claim": "Cool steel-grey surface from SCADA mimic panels and network drawings, so warm hues mean status only",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--paper"
+        },
+        {
+          "file": "DIRECTION.md",
+          "contains": "SCADA"
+        }
+      ]
+    },
+    {
+      "claim": "Status encoded by shape and line pattern as well as colour: hatched critical, solid warning, dashed advisory",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "repeating-linear-gradient(-45deg, var(--critical)"
+        }
+      ]
+    },
+    {
+      "claim": "Panels carry engineering sheet codes (A1, A2, B1, B2) like a schematic print",
+      "evidence": [
+        {
+          "file": "index.html",
+          "contains": "A1"
+        },
+        {
+          "file": "styles.css",
+          "contains": "--hair"
+        }
+      ]
+    }
+  ]
+}

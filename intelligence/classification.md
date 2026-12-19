@@ -8,25 +8,25 @@ related: [intelligence/project-discovery, intelligence/decision-engine, core/int
 
 # Project and task classification
 
-Classification answers three questions: *what kind of product is this* (category), *what is being asked* (task), and *how much process does it deserve* (size). Data lives in [categories.json](categories.json) and [tasks.json](tasks.json); this page explains the reasoning.
+Classification answers three questions: _what kind of product is this_ (category), _what is being asked_ (task), and _how much process does it deserve_ (size). Data lives in [categories.json](categories.json) and [tasks.json](tasks.json); this page explains the reasoning.
 
 ## Categories
 
-| Id | Intensity (default, range) | Motion profile | Defining concern |
-|---|---|---|---|
-| `marketing` | 3, 1–5 | expressive | Proposition and conversion |
-| `corporate` | 2, 1–3 | functional | Trust and findability |
-| `portfolio` | 4, 2–5 | cinematic | The site is evidence of craft |
-| `ecommerce` | 3, 1–5 | expressive | Desire without slowing purchase |
-| `saas` | 1, 0–2 | functional | Repeated task efficiency |
-| `dashboard` | 1, 0–2 | functional | Dense, changing data under time pressure |
-| `mobile-app` | 2, 0–3 | functional | Platform conventions, thumbs, small type |
-| `desktop-app` | 1, 0–2 | functional | Keyboard, windows, long sessions |
-| `ai-assistant` | 2, 1–4 | expressive | Legible system state and trust |
-| `event-platform` | 2, 1–4 | functional | Schedules, wayfinding, on-site mobile |
-| `storytelling` | 4, 2–5 | cinematic | Narrative pacing and reading |
-| `motion-graphics` | 5, 3–5 | production | Time as the medium |
-| `immersive-3d` | 5, 3–5 | cinematic | Space, material, frame budget |
+| Id                | Intensity (default, range) | Motion profile | Defining concern                         |
+| ----------------- | -------------------------- | -------------- | ---------------------------------------- |
+| `marketing`       | 3, 1–5                     | expressive     | Proposition and conversion               |
+| `corporate`       | 2, 1–3                     | functional     | Trust and findability                    |
+| `portfolio`       | 4, 2–5                     | cinematic      | The site is evidence of craft            |
+| `ecommerce`       | 3, 1–5                     | expressive     | Desire without slowing purchase          |
+| `saas`            | 1, 0–2                     | functional     | Repeated task efficiency                 |
+| `dashboard`       | 1, 0–2                     | functional     | Dense, changing data under time pressure |
+| `mobile-app`      | 2, 0–3                     | functional     | Platform conventions, thumbs, small type |
+| `desktop-app`     | 1, 0–2                     | functional     | Keyboard, windows, long sessions         |
+| `ai-assistant`    | 2, 1–4                     | expressive     | Legible system state and trust           |
+| `event-platform`  | 2, 1–4                     | functional     | Schedules, wayfinding, on-site mobile    |
+| `storytelling`    | 4, 2–5                     | cinematic      | Narrative pacing and reading             |
+| `motion-graphics` | 5, 3–5                     | production     | Time as the medium                       |
+| `immersive-3d`    | 5, 3–5                     | cinematic      | Space, material, frame budget            |
 
 Each category also lists its priority disciplines and acceptance criteria; those are loaded with the route.
 
@@ -46,11 +46,11 @@ Sixteen task kinds each map to a workflow: initialize, audit, explore, design-sy
 
 ## Sizes
 
-| Size | Signals | Effect |
-|---|---|---|
-| micro | short request with local signals ("padding", "button", "fix the", "tooltip") | quick-task workflow, ≤2 modules, no resources, minimal prompt |
-| small | review, refine, discover, learn tasks | ≤5 modules |
-| standard | design, motion, recreate, specify, audit | ≤10 modules |
-| major | explore, redesign, design system, motion production, or scope words ("entire", "from scratch", "rebrand") | ≤14 modules, full process |
+| Size     | Signals                                                                                                   | Effect                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| micro    | short request with local signals ("padding", "button", "fix the", "tooltip")                              | quick-task workflow, ≤2 modules, no resources, minimal prompt |
+| small    | review, refine, discover, learn tasks                                                                     | ≤5 modules                                                    |
+| standard | design, motion, recreate, specify, audit                                                                  | ≤10 modules                                                   |
+| major    | explore, redesign, design system, motion production, or scope words ("entire", "from scratch", "rebrand") | ≤14 modules, full process                                     |
 
 Sizes keep context proportional: a spacing fix never loads art direction.

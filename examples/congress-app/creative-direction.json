@@ -1,0 +1,50 @@
+{
+  "identity": "Attendee app for the Atlantic Cardiology Congress in Lisbon, used by senior clinicians between sessions",
+  "audience": "Cardiologists, many over 55, checking sessions at arm's length",
+  "palette": {
+    "paper": "#f4f6f7",
+    "coral": "#b83a2b",
+    "teal": "#1f5e7a"
+  },
+  "surfaces": [
+    {
+      "id": "app",
+      "paths": ["**"],
+      "intensity": 1
+    }
+  ],
+  "decisions": [
+    {
+      "claim": "Venue time zone (WEST, UTC+1) stated on every schedule view and on the clock",
+      "evidence": [
+        {
+          "file": "index.html",
+          "contains": "WEST"
+        }
+      ]
+    },
+    {
+      "claim": "Cardiology coral reserved for live sessions, with track markers that differ by shape as well as colour",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--coral-700"
+        }
+      ]
+    },
+    {
+      "claim": "Platform system type at large sizes for arm's-length reading instead of a display face",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--font-display"
+        },
+        {
+          "selector": "#t-schedule",
+          "property": "font-size",
+          "min": 28
+        }
+      ]
+    }
+  ]
+}

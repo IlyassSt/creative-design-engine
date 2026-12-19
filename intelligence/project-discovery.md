@@ -14,17 +14,17 @@ Discovery replaces assumptions with evidence. Run it once per project (results p
 
 Reads manifests and probes files without executing anything in the project. It reports:
 
-| Signal | Source | Why it matters |
-|---|---|---|
-| Frameworks | `package.json`, `pubspec.yaml`, `Package.swift`, Gradle, `index.html` | Decides which resources are compatible |
-| Styling | Tailwind, CSS-in-JS, Sass, `@import "tailwindcss"` in CSS | Where tokens should live |
-| UI kits | shadcn `components.json`, Radix, MUI, Chakra, React Aria | Reuse primitives instead of adding new ones |
-| Animation | GSAP, Motion, Lenis, Anime.js, Lottie, three.js, Reanimated | Reuse what is installed; flag duplicates and deprecated packages |
-| Tokens | CSS custom property count | Maturity of the design system |
-| Fonts | `font-family` declarations | Existing typographic voice |
-| Design sources | `DESIGN.md`, `PRODUCT.md`, `CREATIVE.md`, token files, Storybook | Existing decisions to respect |
-| Agent config | `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, skills folders | Where guidance should be installed |
-| Category hint | Dependencies and files matched against category signals | Starting point for classification |
+| Signal         | Source                                                                | Why it matters                                                   |
+| -------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Frameworks     | `package.json`, `pubspec.yaml`, `Package.swift`, Gradle, `index.html` | Decides which resources are compatible                           |
+| Styling        | Tailwind, CSS-in-JS, Sass, `@import "tailwindcss"` in CSS             | Where tokens should live                                         |
+| UI kits        | shadcn `components.json`, Radix, MUI, Chakra, React Aria              | Reuse primitives instead of adding new ones                      |
+| Animation      | GSAP, Motion, Lenis, Anime.js, Lottie, three.js, Reanimated           | Reuse what is installed; flag duplicates and deprecated packages |
+| Tokens         | CSS custom property count                                             | Maturity of the design system                                    |
+| Fonts          | `font-family` declarations                                            | Existing typographic voice                                       |
+| Design sources | `DESIGN.md`, `PRODUCT.md`, `CREATIVE.md`, token files, Storybook      | Existing decisions to respect                                    |
+| Agent config   | `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, skills folders             | Where guidance should be installed                               |
+| Category hint  | Dependencies and files matched against category signals               | Starting point for classification                                |
 
 ## Manual: what the code cannot tell you
 

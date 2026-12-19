@@ -1,0 +1,66 @@
+{
+  "identity": "Contour, a four-second specimen loop for Isobar Type in which letterforms are landforms on a survey sheet",
+  "audience": "Type and motion designers watching a social specimen",
+  "palette": {
+    "paper": "#eee7d8",
+    "ink": "#161512",
+    "accent": "#c23a17"
+  },
+  "surfaces": [
+    {
+      "id": "motion",
+      "paths": ["**"],
+      "intensity": 5
+    }
+  ],
+  "decisions": [
+    {
+      "claim": "Letters are drawn as contour lines with marching squares over a noise terrain, not set as text",
+      "evidence": [
+        {
+          "file": "app.js",
+          "contains": "marching squares"
+        }
+      ]
+    },
+    {
+      "claim": "One vermilion survey overprint that strikes only on beats 1 and 5",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--accent"
+        },
+        {
+          "file": "app.js",
+          "contains": "#c23a17"
+        }
+      ]
+    },
+    {
+      "claim": "Sheet labels, tick marks and monospace readouts set like a printed topographic map legend",
+      "evidence": [
+        {
+          "file": "styles.css",
+          "contains": "--mono"
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "cream-default-surface",
+      "paths": ["styles.css", "app.js"],
+      "reason": "Unbleached survey map stock: quadrangle sheets and plotter paper are warm, and black contours with one red overprint is the printed topographic vocabulary; cool white read as screen UI and a dark ground became a neon wireframe.",
+      "evidence": [
+        {
+          "file": "DIRECTION.md",
+          "contains": "unbleached"
+        },
+        {
+          "file": "styles.css",
+          "contains": "--paper: #eee7d8"
+        }
+      ]
+    }
+  ]
+}
