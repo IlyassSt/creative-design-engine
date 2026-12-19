@@ -71,3 +71,36 @@ jobs:
         with:
           name: playwright-results
           path: test-results/
+
+  frames:
+    name: Motion frames (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/frame-hashes.mjs frame-hashes-${{ matrix.os }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-hashes-${{ matrix.os }}
+          path: frame-hashes-${{ matrix.os }}.json
+
+  frames-compare:
+    name: Motion frames identical across operating systems
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-hashes-*
+          merge-multiple: true
+      - run: node scripts/compare-frame-hashes.mjs frame-hashes-ubuntu-latest.json frame-hashes-windows-latest.json frame-hashes-macos-latest.json
