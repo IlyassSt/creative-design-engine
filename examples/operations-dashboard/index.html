@@ -8,6 +8,8 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
+    <!-- The panels are rendered by app.js; blocking=render keeps the empty shell from painting first (layout shift was 0.18). -->
+    <script src="app.js" defer blocking="render"></script>
   </head>
   <body>
     <a class="skip" href="#alarms">Skip to alarms</a>
@@ -195,7 +197,5 @@
 
     <div class="visually-hidden" aria-live="polite" aria-atomic="true" id="announce-polite"></div>
     <div class="visually-hidden" aria-live="assertive" aria-atomic="true" id="announce-critical"></div>
-
-    <script src="app.js"></script>
   </body>
 </html>

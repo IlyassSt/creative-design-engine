@@ -148,6 +148,33 @@ async function measureOverflow(page) {
   });
 }
 
+// Layout stability: cumulative layout shift from first paint until the page settles, on a
+// phone and a desktop viewport. A single local reading of 0.178 on the dashboard prompted this.
+for (const demo of DEMOS)
+  test(`${demo}: layout shift stays below 0.1 while loading`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__cls = [];
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries())
+          if (!e.hadRecentInput)
+            window.__cls.push({ value: e.value, sources: e.sources.map((s) => s.node?.nodeName + '.' + (s.node?.className?.baseVal ?? s.node?.className ?? '')) });
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    for (const [width, height] of [
+      [375, 800],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${demo}/`);
+      await page.waitForLoadState('networkidle');
+      await settle(page);
+      await page.waitForTimeout(500);
+      const shifts = await page.evaluate(() => window.__cls);
+      const total = shifts.reduce((a, s) => a + s.value, 0);
+      expect(total, `CLS at ${width}px: ${JSON.stringify(shifts)}`).toBeLessThan(0.1);
+    }
+  });
+
 test('procedural motion: frames are deterministic and never use system text rendering', async ({ page }) => {
   await page.addInitScript(() => {
     window.__textCalls = 0;
