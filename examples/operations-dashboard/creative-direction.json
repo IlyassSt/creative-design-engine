@@ -24,6 +24,11 @@
         {
           "file": "DIRECTION.md",
           "contains": "SCADA"
+        },
+        {
+          "selector": "body",
+          "property": "background-color",
+          "includes": "rgb(237, 240, 242)"
         }
       ]
     },
@@ -33,6 +38,12 @@
         {
           "file": "styles.css",
           "contains": "repeating-linear-gradient(-45deg, var(--critical)"
+        },
+        {
+          "selector": ".alarm-critical",
+          "pseudo": "::before",
+          "property": "background-image",
+          "includes": "repeating-linear-gradient(-45deg"
         }
       ]
     },
@@ -46,6 +57,11 @@
         {
           "file": "styles.css",
           "contains": "--hair"
+        },
+        {
+          "selector": ".panel-code",
+          "property": "font-family",
+          "includes": "monospace"
         }
       ]
     }

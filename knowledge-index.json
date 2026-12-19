@@ -46,7 +46,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 1610
+      "tokens": 1795
     },
     {
       "id": "core/intensity-model",
@@ -113,6 +113,29 @@
       "requires": [],
       "size": null,
       "tokens": 800
+    },
+    {
+      "id": "core/quality-levels",
+      "type": "core",
+      "title": "Creative ambition levels",
+      "summary": "Five levels of design quality (functional, polished, distinctive, art-directed, exceptional), independent of creative intensity, with what each requires, what machines can verify and what only people can judge.",
+      "path": "core/quality-levels.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [],
+      "intensity": null,
+      "keywords": [],
+      "cost": null,
+      "related": [
+        "core/intensity-model",
+        "core/evaluation",
+        "methodologies/design-critique",
+        "methodologies/art-direction",
+        "methodologies/visual-quality-assurance"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 1573
     },
     {
       "id": "intelligence/classification",

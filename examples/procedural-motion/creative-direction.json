@@ -33,6 +33,11 @@
         {
           "file": "app.js",
           "contains": "#c23a17"
+        },
+        {
+          "selector": ".beats li.accent.on",
+          "property": "background-color",
+          "includes": "rgb(194, 58, 23)"
         }
       ]
     },
@@ -42,6 +47,11 @@
         {
           "file": "styles.css",
           "contains": "--mono"
+        },
+        {
+          "selector": ".spec dt",
+          "property": "font-family",
+          "includes": "ui-monospace"
         }
       ]
     }

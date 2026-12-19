@@ -103,5 +103,20 @@ test('evaluation: distinctiveness claims are verified against the implementation
     r.summary.direction.decisions.map((d) => d.verified),
     [true, false, false],
   );
-  assert.notEqual(r.summary.verdict, 'distinct and verified');
+  assert.notEqual(r.summary.verdict, 'decisions verified');
+});
+
+test('strengths: avoiding defaults earns nothing; evidence earns strengths; exceptional is never machine-assigned', () => {
+  // Clean but empty of intent: no generic patterns, and therefore also no strengths.
+  const bland = auditProject(project({ 'a.css': 'body{margin:0;color:#222}\nbutton:focus-visible{outline:2px solid #222}\n', 'index.html': '<main><h1>Hello</h1></main>' }));
+  assert.equal(bland.summary.verdict, 'no generic combination');
+  assert.deepEqual(bland.summary.strengths, []);
+  assert.ok(bland.summary.ambition.ceiling <= 1);
+
+  // The engine's own art-directed demo: broad evidence, ceiling capped below exceptional.
+  const demo = auditProject('examples/product-showcase');
+  const ids = demo.summary.strengths.map((s) => s.id);
+  for (const id of ['verified-decisions', 'brand-palette', 'token-system', 'type-system', 'motion-craft']) assert.ok(ids.includes(id), id);
+  assert.equal(demo.summary.ambition.label, 'art-directed');
+  assert.ok(demo.summary.ambition.ceiling < 5);
 });

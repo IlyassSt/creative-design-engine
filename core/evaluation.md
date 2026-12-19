@@ -90,9 +90,15 @@ Presence is not prominence. A token can be used twice and still be invisible. Th
 | `objective failures` | Fix accessibility or behaviour first. |
 | `generic combination` | Several unexplained defaults together: revisit art direction before polishing. |
 | `review` | Some unexplained defaults: each may be fine, so decide and record why. |
-| `distinct and verified` | No objective failures, no generic combination, and at least three decisions verified in code. |
-| `no generic combination` | Clean, but distinctiveness is unverified (no direction file, or decisions unverified). |
+| `decisions verified` | No objective failures, no generic combination, and at least three decisions verified in code. |
+| `no generic combination` | No defaults detected, which on its own says nothing about quality. Distinctiveness is unverified (no direction file, or decisions unverified). |
+
+## Strengths and ambition
+
+The verdict describes risks. Next to it, the audit lists **verified strengths**: evidence the code demonstrably contains. Examples are decisions verified in code, a palette cited by those decisions, a token system, a type scale with typographic detail, motion with custom easing and a reduced-motion path, designed interaction states, and authored SVG or sized images. Avoiding a pattern is never a strength.
+
+From these it derives an **ambition ceiling**: the highest of the five quality levels the evidence does not rule out. Exceptional is never assigned by the audit. See [[core/quality-levels]] for the levels and for why quality is separate from intensity.
 
 ## Limits
 
-These are static heuristics over source text, and they can be fooled. Evidence anchors prove that a string exists, not that a designer thought hard. A verdict of `distinct and verified` is a necessary condition for good work, not a sufficient one. Pair the audit with rendered screenshots and critique ([[methodologies/design-critique]]).
+These are static heuristics over source text, and they can be fooled. Evidence anchors prove that a string exists, not that a designer thought hard. A verdict of `decisions verified` is a necessary condition for good work, not a sufficient one. Pair the audit with rendered screenshots and critique ([[methodologies/design-critique]]).

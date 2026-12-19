@@ -10,6 +10,18 @@ import path from 'node:path';
 const DEMOS = ['product-showcase', 'operations-dashboard', 'congress-app', 'procedural-motion'];
 const WIDTHS = [320, 375, 1440];
 const SHOTS = process.env.CAPTURE_SHOTS === '1';
+// Measure the resting state: finite time-based entry animations (fades, settles) must finish
+// first. Scroll-driven animations never finish on their own and are excluded.
+// Without this, axe intermittently measured congress-app text mid-fade at 3.6-4.2:1.
+const settle = (page) =>
+  page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => null)),
+    ),
+  );
 
 for (const demo of DEMOS) {
   test.describe(demo, () => {
@@ -23,8 +35,21 @@ for (const demo of DEMOS) {
         await page.setViewportSize({ width, height: width < 800 ? 800 : 900 });
         await page.goto(`/${demo}/`);
         await page.waitForLoadState('networkidle');
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(0);
+        await settle(page);
+        const m = await page.evaluate(() => {
+          const root = document.documentElement;
+          const limit = root.clientWidth;
+          const culprits = [...document.querySelectorAll('body *')]
+            .map((el) => ({ el, r: el.getBoundingClientRect() }))
+            .filter(({ r }) => r.right > limit + 0.5 && r.width > 0)
+            .slice(0, 8)
+            .map(
+              ({ el, r }) =>
+                `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${r.right.toFixed(1)} w=${r.width.toFixed(1)} "${(el.textContent ?? '').trim().slice(0, 40)}"`,
+            );
+          return { overflow: root.scrollWidth - limit, viewport: `${innerWidth}x${innerHeight}`, clientWidth: limit, culprits };
+        });
+        expect(m.overflow, `horizontal overflow at ${width}px: ${JSON.stringify(m)}`).toBeLessThanOrEqual(0);
       }
       expect(external, 'demos must work offline').toEqual([]);
       expect(errors).toEqual([]);
@@ -42,7 +67,7 @@ for (const demo of DEMOS) {
         const value = await page
           .locator(a.selector)
           .first()
-          .evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop), a.property);
+          .evaluate((el, [prop, pseudo]) => getComputedStyle(el, pseudo ?? null).getPropertyValue(prop), [a.property, a.pseudo]);
         if (a.includes) expect(value, `${a.selector} ${a.property}`).toContain(a.includes);
         if (a.min !== undefined) expect(parseFloat(value), `${a.selector} ${a.property}`).toBeGreaterThanOrEqual(a.min);
       }
@@ -71,6 +96,7 @@ for (const demo of DEMOS) {
     test('no serious or critical axe violations', async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`/${demo}/`);
+      await settle(page);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
       expect(serious.map((v) => `${v.id}: ${v.nodes.length} nodes`)).toEqual([]);

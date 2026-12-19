@@ -16,6 +16,8 @@ export default defineConfig({
   // Visual baselines are platform-specific; they are compared only where they exist.
   snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{arg}{ext}',
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: 'disabled' } },
-  use: { baseURL: `http://localhost:${port}`, browserName: 'chromium' },
+  // Evidence on failure (traces, screenshots); no retries, so flakes stay visible.
+  retries: 0,
+  use: { baseURL: `http://localhost:${port}`, browserName: 'chromium', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: { command: `node scripts/serve.mjs ${port}`, url: `http://localhost:${port}/`, reuseExistingServer: true },
 });
