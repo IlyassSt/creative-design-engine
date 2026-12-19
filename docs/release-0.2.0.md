@@ -14,7 +14,7 @@ All results below are from Windows 11, Node 24 and Chromium 161.
 | Congress flake stress test | 4 workers, repeat-each 4, run three times | 276 runs, 0 failures (before the fix: 1 of 92 and 5 of 92) |
 | Routing benchmarks | `creative benchmark` | Tuned 31 scenarios, 99%. Holdout 17 scenarios, 86% (reported, not gated) |
 | Knowledge validation | `creative validate` | 108 modules, 37 resources, 0 errors, 0 warnings |
-| Clean install | `node scripts/smoke-install.mjs` | PASS: clone, pack, global install, init, a second init that changes nothing, uninstall |
+| Clean install | `node scripts/smoke-install.mjs` | PASS, re-run on the 0.2.0 commit: clone, pack, global install, init, a second init that changes nothing, uninstall that restores the original bytes |
 | Frame determinism, same OS | `scripts/frame-hashes.mjs` run twice | Identical hashes at all five sample times |
 
 ### Skipped e2e tests
