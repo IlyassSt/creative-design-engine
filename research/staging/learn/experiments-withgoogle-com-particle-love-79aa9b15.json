@@ -1,0 +1,72 @@
+{
+  "id": "experiments-withgoogle-com-particle-love-79aa9b15",
+  "ref": "https://experiments.withgoogle.com/particle-love",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "79aa9b15e92df3467110c12e6e885404a2ded00319a5d89695cbaad905b1fdda",
+  "lines": 1,
+  "signals": [
+    "aria attributes"
+  ],
+  "dependencies": [],
+  "family": null,
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "styles/blurred-photography",
+      "type": "style",
+      "score": 2,
+      "evidence": [
+        "blur",
+        "motion blur"
+      ]
+    },
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 2,
+      "evidence": [
+        "3d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "motion/deterministic-rendering",
+      "type": "motion",
+      "score": 1,
+      "evidence": [
+        "motion blur"
+      ]
+    },
+    {
+      "id": "motion/shape-morphing",
+      "type": "motion",
+      "score": 1,
+      "evidence": [
+        "sdf"
+      ]
+    },
+    {
+      "id": "styles/liquid-chrome",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "chrome"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

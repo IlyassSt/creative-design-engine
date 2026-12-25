@@ -1020,6 +1020,54 @@
       "tokens": 2458
     },
     {
+      "id": "methodologies/experiential-design-engineering",
+      "type": "methodology",
+      "title": "Experiential design engineering",
+      "summary": "Build interactive 3D environments that respond to input and adapt to hardware: state maps, input models, quality tiers, asset pipelines, loading sequences, and fallback paths from WebGPU to a static image.",
+      "path": "methodologies/experiential-design-engineering.md",
+      "categories": [],
+      "avoid": [],
+      "tasks": [
+        "design",
+        "specify",
+        "motion",
+        "refine",
+        "review",
+        "learn-technique"
+      ],
+      "intensity": null,
+      "keywords": [
+        "3d experience",
+        "immersive",
+        "interactive 3d",
+        "webgl experience",
+        "spatial experience",
+        "experiential",
+        "real-time 3d",
+        "physics",
+        "simulation",
+        "adaptive quality",
+        "progressive loading"
+      ],
+      "cost": null,
+      "related": [
+        "methodologies/visual-specification-engineering",
+        "methodologies/procedural-motion-engineering",
+        "methodologies/art-direction",
+        "techniques/three-d-scenes",
+        "techniques/webgpu",
+        "techniques/shader-backgrounds",
+        "motion/scroll-choreography",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "disciplines/accessibility",
+        "disciplines/responsive-layout"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 3131
+    },
+    {
       "id": "methodologies/procedural-motion-engineering",
       "type": "methodology",
       "title": "Procedural motion engineering",
@@ -3570,6 +3618,89 @@
       ]
     },
     {
+      "id": "patterns/fluid-interaction-canvas",
+      "type": "pattern",
+      "title": "Fluid interaction canvas",
+      "summary": "A full-bleed fluid simulation driven by the pointer or device tilt: the visitor paints light, ink or smoke across the page, and the fluid settles into a branded palette when idle, so the surface remembers the visit.",
+      "path": "patterns/fluid-interaction-canvas.md",
+      "categories": [
+        "immersive-3d",
+        "marketing",
+        "portfolio",
+        "event-platform",
+        "storytelling"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "mobile-app",
+        "ai-assistant",
+        "corporate",
+        "ecommerce"
+      ],
+      "tasks": [],
+      "intensity": [
+        4,
+        5
+      ],
+      "keywords": [
+        "fluid simulation",
+        "interactive fluid",
+        "navier stokes",
+        "velocity field",
+        "ink",
+        "smoke",
+        "pointer fluid",
+        "tilt fluid",
+        "webgl fluid",
+        "ping pong buffer"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/shader-backgrounds",
+        "techniques/webgpu",
+        "techniques/three-d-scenes",
+        "motion/reduced-motion",
+        "methodologies/experiential-design-engineering",
+        "patterns/procedural-material-surface"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 3396,
+      "material": [
+        "atmospheric"
+      ],
+      "composition": "full-bleed-media",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "medium",
+      "conflicts": [
+        "patterns/procedural-material-surface",
+        "patterns/physics-particle-sculpture"
+      ],
+      "uses": [
+        "techniques/shader-backgrounds",
+        "techniques/webgpu",
+        "motion/reduced-motion"
+      ],
+      "stack": [
+        "webgl2 framebuffers or webgpu compute",
+        "glsl or wgsl",
+        "deviceorientationevent (mobile)"
+      ],
+      "typography": "High-contrast text on a solid or frosted panel overlaying the fluid. Never place body text directly over the fluid; contrast is unpredictable when the surface changes colour.",
+      "assets": "No photographs or models. The simulation is seeded from a palette (3-5 colours as vec3 uniforms) and an initial dye pattern (a gradient or a brand shape mask). A captured still for fallback.",
+      "tradeoff": "The most tactile web surface: the visitor feels the page respond to their hand. High GPU cost, physics that can go wrong visually, and content that must float above the chaos.",
+      "verification": "synthesized",
+      "sources": [
+        "docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25",
+        "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|CC-BY|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|CC-BY-SA|2026-12-25",
+        "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25",
+        "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"
+      ]
+    },
+    {
       "id": "patterns/image-filled-type-displacement",
       "type": "pattern",
       "title": "Image-filled type with scroll-linked displacement",
@@ -4028,6 +4159,93 @@
       ]
     },
     {
+      "id": "patterns/physics-particle-sculpture",
+      "type": "pattern",
+      "title": "Physics-particle sculpture",
+      "summary": "Thousands of GPU-driven particles confined to a signed-distance-field surface form a brand shape that breathes, reacts to the pointer and dissolves on transition, so the geometry itself is the identity.",
+      "path": "patterns/physics-particle-sculpture.md",
+      "categories": [
+        "immersive-3d",
+        "marketing",
+        "portfolio",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "mobile-app",
+        "ai-assistant",
+        "corporate"
+      ],
+      "tasks": [],
+      "intensity": [
+        4,
+        5
+      ],
+      "keywords": [
+        "gpu particles",
+        "particle system",
+        "sdf",
+        "signed distance field",
+        "curl noise",
+        "brand geometry",
+        "physics particles",
+        "particle sculpture",
+        "fbo particles",
+        "compute particles"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/three-d-scenes",
+        "techniques/webgpu",
+        "techniques/shader-backgrounds",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "methodologies/experiential-design-engineering",
+        "patterns/procedural-material-surface"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 3884,
+      "material": [
+        "metal-chrome",
+        "atmospheric"
+      ],
+      "composition": "object-centred",
+      "motion_language": "pointer-reactive",
+      "a11y_risk": "high",
+      "conflicts": [
+        "patterns/procedural-material-surface",
+        "patterns/voice-reactive-surface"
+      ],
+      "uses": [
+        "techniques/three-d-scenes",
+        "techniques/webgpu",
+        "techniques/shader-backgrounds",
+        "motion/camera-language",
+        "motion/reduced-motion"
+      ],
+      "stack": [
+        "three.js gpucomputationrenderer or webgpu compute",
+        "glsl or wgsl",
+        "draco for base mesh",
+        "detect-gpu for tiering"
+      ],
+      "typography": "Title and body text sit on a solid or blurred panel outside the particle field. No text is placed over moving particles; contrast against a shifting cloud is unmeasurable.",
+      "assets": "A base mesh (the brand shape) in .glb with normals; the SDF is derived at runtime or baked as a 3D texture. No photographs. Particle sprites are procedural (circles or soft dots).",
+      "tradeoff": "The most distinctive brand hero on the web: the shape lives and breathes. Expensive to run, inaccessible without a fallback, and easy to do badly (too many particles, too fast, too random).",
+      "verification": "synthesized",
+      "sources": [
+        "docs|experiments.withgoogle.com/surface-floater (SDF + curl noise physics system surrounding a 3D model, by Edan Kwan / Lusion, 2018)|proprietary|2026-12-25",
+        "docs|experiments.withgoogle.com/particle-love (SDF particle physics with real-time metaball rendering, by Edan Kwan)|proprietary|2026-12-25",
+        "docs|commarts.com/project/36283/lusion (studio names flip solver for fluids, ray marching, accelerometer; third version of site)|proprietary|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, Three.js confirmed, 2019)|CC-BY-SA|2026-12-25",
+        "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25",
+        "own|methodologies/experiential-design-engineering (quality tiers, governor, input model)|MIT|2026-12-25"
+      ]
+    },
+    {
       "id": "patterns/pinned-cinematic-stage",
       "type": "pattern",
       "title": "Pinned cinematic stage with scroll windows",
@@ -4259,6 +4477,97 @@
         "own|examples/operations-dashboard (sheet codes A1-B2, hatched critical, solid warning, dashed advisory, banded chart with text summary)|MIT|2026-12-19",
         "own|examples/comparisons/ops-conventional and ops-polished (same data at three levels)|MIT|2026-12-19",
         "own|disciplines/data-visualization|MIT|2026-12-19"
+      ]
+    },
+    {
+      "id": "patterns/scroll-driven-3d-journey",
+      "type": "pattern",
+      "title": "Scroll-driven 3D journey",
+      "summary": "Scrolling moves a camera through a continuous 3D environment — approaching, entering, exploring — so the page is a place the visitor travels through, not a stack of sections they read.",
+      "path": "patterns/scroll-driven-3d-journey.md",
+      "categories": [
+        "immersive-3d",
+        "storytelling",
+        "marketing",
+        "event-platform"
+      ],
+      "avoid": [
+        "dashboard",
+        "saas",
+        "desktop-app",
+        "mobile-app",
+        "ai-assistant",
+        "corporate",
+        "ecommerce"
+      ],
+      "tasks": [],
+      "intensity": [
+        5,
+        5
+      ],
+      "keywords": [
+        "3d scroll",
+        "scroll camera",
+        "scroll through scene",
+        "spatial scroll",
+        "3d journey",
+        "scroll environment",
+        "webgl scroll",
+        "scroll driven 3d",
+        "three.js scroll",
+        "camera path scroll"
+      ],
+      "cost": "high",
+      "related": [
+        "techniques/three-d-scenes",
+        "motion/scroll-choreography",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "methodologies/experiential-design-engineering",
+        "methodologies/procedural-motion-engineering",
+        "patterns/pinned-cinematic-stage",
+        "patterns/scroll-scrubbed-sequence"
+      ],
+      "requires": [],
+      "size": null,
+      "tokens": 4440,
+      "material": [
+        "atmospheric",
+        "photographic"
+      ],
+      "composition": "spatial-canvas",
+      "motion_language": "scroll-scrubbed",
+      "a11y_risk": "high",
+      "conflicts": [
+        "patterns/pinned-cinematic-stage",
+        "patterns/scroll-scrubbed-sequence"
+      ],
+      "uses": [
+        "techniques/three-d-scenes",
+        "motion/scroll-choreography",
+        "motion/camera-language",
+        "motion/reduced-motion",
+        "methodologies/experiential-design-engineering"
+      ],
+      "stack": [
+        "three.js with webgl2 or webgpu renderer",
+        "draco gltf",
+        "ktx2 textures",
+        "lenis or native scroll",
+        "detect-gpu for tiering"
+      ],
+      "typography": "HTML overlays on solid or frosted panels at waypoints; one headline and one sentence per stop, entering and exiting with the camera, never during fast transitions.",
+      "assets": "A continuous 3D environment in .glb (Draco-compressed), broken into loadable sections. Lightmaps or baked ambient occlusion for indirect light. KTX2 textures. Total budget: 3-8 MB compressed.",
+      "tradeoff": "The most immersive scroll experience: the visitor is inside the design. Expensive to produce, heavy to load, and only right when the story is genuinely spatial.",
+      "verification": "synthesized",
+      "sources": [
+        "docs|commarts.com/project/36283/lusion (astronaut follows scroll through portals, reverses on scroll-back, breaks glass at the end; accelerometer on mobile)|proprietary|2026-12-25",
+        "source|github.com/lusionltd/WebGL-Scroll-Sync/README.md (canvas position:absolute with per-frame scroll offset; padding mitigates clipping; MIT)|MIT|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, 2019)|CC-BY-SA|2026-12-25",
+        "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25",
+        "own|methodologies/experiential-design-engineering (spatial states, quality tiers, loading sequence)|MIT|2026-12-25",
+        "own|motion/scroll-choreography (storyboard in vh, scrub vs trigger, pin behaviour)|MIT|2026-12-25",
+        "own|motion/camera-language (motivated moves, shot size, focal length, ease)|MIT|2026-12-25"
       ]
     },
     {

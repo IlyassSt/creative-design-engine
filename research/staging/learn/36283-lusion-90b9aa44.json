@@ -1,0 +1,52 @@
+{
+  "id": "36283-lusion-90b9aa44",
+  "ref": "https://www.commarts.com/project/36283/lusion",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "90b9aa44cd0228f6114cc4a70e9680733d64286e80647eb6da79574dce4ed8ac",
+  "lines": 361,
+  "signals": [],
+  "dependencies": [],
+  "family": null,
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "styles/liquid-chrome",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "chrome"
+      ]
+    },
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "techniques/webgpu",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "simulation"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

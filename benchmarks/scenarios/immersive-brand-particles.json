@@ -1,0 +1,11 @@
+{
+  "id": "immersive-brand-particles",
+  "brief": "An immersive 3D hero with GPU particles forming the brand logo that react to the pointer, for a creative agency portfolio",
+  "holdout": false,
+  "expect": {
+    "category": "immersive-3d",
+    "task": "design",
+    "intensity": [4, 5],
+    "include": ["techniques/three-d-scenes"]
+  }
+}

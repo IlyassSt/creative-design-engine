@@ -1,0 +1,70 @@
+{
+  "id": "https-lusion-co-2c11d830",
+  "ref": "https://lusion.co/",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "2c11d830e186624ef651bd451ece84171886f6916051a12a71bcf584ba6eb349",
+  "lines": 6,
+  "signals": [
+    "aria attributes"
+  ],
+  "dependencies": [],
+  "family": null,
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "styles/felt-textures",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "craft"
+      ]
+    },
+    {
+      "id": "styles/grass-textures",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "field"
+      ]
+    },
+    {
+      "id": "techniques/canvas-2d",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "canvas"
+      ]
+    },
+    {
+      "id": "techniques/image-treatment",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "blend mode"
+      ]
+    },
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "3d"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

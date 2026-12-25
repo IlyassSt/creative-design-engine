@@ -1,0 +1,72 @@
+{
+  "id": "experiments-withgoogle-com-surface-floater-88cb670c",
+  "ref": "https://experiments.withgoogle.com/surface-floater",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "88cb670c511f6267c38c944ec4739cbacf1882c3adb0a8da60c29c52eedc92a3",
+  "lines": 1,
+  "signals": [
+    "aria attributes"
+  ],
+  "dependencies": [],
+  "family": null,
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 3,
+      "evidence": [
+        "three.js",
+        "3d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "styles/grass-textures",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "field"
+      ]
+    },
+    {
+      "id": "styles/liquid-chrome",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "chrome"
+      ]
+    },
+    {
+      "id": "styles/noise-textures",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "noise"
+      ]
+    },
+    {
+      "id": "techniques/variable-fonts",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "wght"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pointer field — adaptive quality governor</title>
+    <meta
+      name="description"
+      content="A particle field driven by pointer position with a hysteresis-based quality governor that scales resolution and particle count in response to frame time."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --bg: #0a0c14;
+        --fg: #d8d4ce;
+        --accent: #6cb4ee;
+        --warn: #ee9944;
+        color: var(--fg);
+        background: var(--bg);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+      }
+      h1 {
+        font-size: clamp(1.2rem, 0.8rem + 2vw, 2rem);
+        margin-bottom: 0.5rem;
+      }
+      p {
+        max-width: 55ch;
+        text-align: center;
+        opacity: 0.8;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      canvas {
+        width: min(700px, 100%);
+        aspect-ratio: 4/3;
+        border-radius: 8px;
+        background: var(--bg);
+        cursor: crosshair;
+      }
+      .status {
+        display: flex;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+      .status span {
+        opacity: 0.8;
+      }
+      .status .label {
+        opacity: 0.8;
+        margin-right: 0.3rem;
+      }
+      .tier-badge {
+        padding: 0.15rem 0.5rem;
+        border-radius: 3px;
+        font-weight: 600;
+      }
+      .tier-3 {
+        background: #1a3a1a;
+        color: #6be06b;
+      }
+      .tier-2 {
+        background: #3a3a1a;
+        color: #e0d06b;
+      }
+      .tier-1 {
+        background: #3a2a1a;
+        color: #e0a06b;
+      }
+      .tier-0 {
+        background: #3a1a1a;
+        color: #e06b6b;
+      }
+      .controls {
+        margin-top: 0.75rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      button {
+        background: none;
+        border: 1px solid var(--fg);
+        color: var(--fg);
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .motion-note {
+        display: none;
+        font-size: 0.8rem;
+        color: var(--accent);
+        margin-top: 0.5rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .motion-note {
+          display: block;
+        }
+      }
+      @media (forced-colors: active) {
+        canvas {
+          border: 1px solid CanvasText;
+        }
+        .tier-badge {
+          border: 1px solid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pointer field with quality governor</h1>
+    <p>
+      Move the pointer over the canvas. The governor monitors frame time and adjusts resolution and particle count with hysteresis to prevent oscillation. Use keyboard arrows as an
+      alternative.
+    </p>
+    <canvas id="c" width="840" height="630" role="img" aria-label="A field of particles that follow the pointer, with adaptive quality scaling"></canvas>
+    <div class="status">
+      <span><span class="label">Tier:</span><span id="tier" class="tier-badge tier-3">3</span></span>
+      <span><span class="label">Particles:</span><span id="pcount">0</span></span>
+      <span><span class="label">Frame:</span><span id="ftime">0</span> ms</span>
+      <span><span class="label">DPR:</span><span id="dpr">1.0</span></span>
+    </div>
+    <div class="controls">
+      <button id="stress" aria-label="Toggle stress test mode">Stress test</button>
+      <button id="reset" aria-label="Reset to tier 3">Reset tier</button>
+    </div>
+    <p class="motion-note">Reduced motion: particles are shown in a static arrangement. Move the pointer to shift them gently.</p>
+    <script type="module">
+      const canvas = document.getElementById('c');
+      const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'default' });
+      if (!gl) {
+        document.body.innerHTML = '<p>WebGL2 is required.</p>';
+        throw new Error('no webgl2');
+      }
+
+      const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // --- Quality tiers ---
+      const TIERS = [
+        { particles: 2000, dpr: 0.5, label: '1' },
+        { particles: 8000, dpr: 0.75, label: '2' },
+        { particles: 20000, dpr: 1.0, label: '3' },
+      ];
+      let currentTier = 2;
+      let stressMode = false;
+
+      // --- Governor (hysteresis) ---
+      const GOVERNOR = {
+        demoteThreshold: 18, // ms average to trigger demotion
+        promoteThreshold: 10, // ms average to trigger promotion
+        demoteWindow: 120, // frames to sustain before demoting (2s at 60fps)
+        promoteWindow: 300, // frames to sustain before promoting (5s at 60fps)
+        ignoreFrames: 60, // skip first N frames (shader compile)
+      };
+      let frameTimes = [];
+      let frameCount = 0;
+      let demoteStreak = 0;
+      let promoteStreak = 0;
+      let startupTier = 2;
+
+      function governorUpdate(dt) {
+        frameCount++;
+        if (frameCount <= GOVERNOR.ignoreFrames) return;
+        frameTimes.push(dt);
+        if (frameTimes.length > 30) frameTimes.shift();
+        const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+
+        if (avg > GOVERNOR.demoteThreshold) {
+          demoteStreak++;
+          promoteStreak = 0;
+          if (demoteStreak >= GOVERNOR.demoteWindow && currentTier > 0) {
+            setTier(currentTier - 1);
+            demoteStreak = 0;
+          }
+        } else if (avg < GOVERNOR.promoteThreshold) {
+          promoteStreak++;
+          demoteStreak = 0;
+          if (promoteStreak >= GOVERNOR.promoteWindow && currentTier < startupTier) {
+            setTier(currentTier + 1);
+            promoteStreak = 0;
+          }
+        } else {
+          demoteStreak = Math.max(0, demoteStreak - 1);
+          promoteStreak = Math.max(0, promoteStreak - 1);
+        }
+      }
+
+      // --- Particle system ---
+      let particles = [];
+      let positions, velocities;
+
+      function initParticles(count) {
+        positions = new Float32Array(count * 2);
+        velocities = new Float32Array(count * 2);
+        for (let i = 0; i < count; i++) {
+          positions[i * 2] = (Math.random() - 0.5) * 2;
+          positions[i * 2 + 1] = (Math.random() - 0.5) * 2;
+          velocities[i * 2] = 0;
+          velocities[i * 2 + 1] = 0;
+        }
+      }
+
+      // --- WebGL setup ---
+      const vs = `#version 300 es
+        in vec2 aPos;
+        uniform float uPointSize;
+        out float vDist;
+        void main() {
+          gl_Position = vec4(aPos, 0.0, 1.0);
+          gl_PointSize = uPointSize;
+          vDist = length(aPos);
+        }`;
+
+      const fs = `#version 300 es
+        precision mediump float;
+        in float vDist;
+        out vec4 fragColor;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0;
+          if (d > 1.0) discard;
+          float alpha = (1.0 - d * d) * (1.0 - vDist * 0.4);
+          vec3 cool = vec3(0.42, 0.7, 0.93);
+          vec3 warm = vec3(0.93, 0.6, 0.27);
+          vec3 col = mix(cool, warm, vDist * 0.6);
+          fragColor = vec4(col * alpha, alpha);
+        }`;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      const uPointSize = gl.getUniformLocation(prog, 'uPointSize');
+      const posBuf = gl.createBuffer();
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      function setTier(t) {
+        currentTier = Math.max(0, Math.min(TIERS.length - 1, t));
+        const tier = TIERS[currentTier];
+        initParticles(tier.particles);
+        const dpr = tier.dpr * devicePixelRatio;
+        canvas.width = Math.round(canvas.clientWidth * dpr);
+        canvas.height = Math.round(canvas.clientHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        frameTimes = [];
+        demoteStreak = 0;
+        promoteStreak = 0;
+
+        document.getElementById('tier').textContent = tier.label;
+        document.getElementById('tier').className = 'tier-badge tier-' + tier.label;
+        document.getElementById('pcount').textContent = tier.particles.toLocaleString();
+        document.getElementById('dpr').textContent = (tier.dpr * devicePixelRatio).toFixed(1);
+      }
+
+      // --- Input ---
+      let pointer = { x: 0, y: 0 };
+      let pointerActive = false;
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+        pointerActive = true;
+      });
+      canvas.addEventListener('pointerleave', () => {
+        pointerActive = false;
+      });
+
+      // Keyboard alternative
+      document.addEventListener('keydown', (e) => {
+        const step = 0.05;
+        if (e.key === 'ArrowLeft') pointer.x = Math.max(-1, pointer.x - step);
+        else if (e.key === 'ArrowRight') pointer.x = Math.min(1, pointer.x + step);
+        else if (e.key === 'ArrowUp') pointer.y = Math.min(1, pointer.y + step);
+        else if (e.key === 'ArrowDown') pointer.y = Math.max(-1, pointer.y - step);
+        else return;
+        pointerActive = true;
+        e.preventDefault();
+      });
+
+      // --- Controls ---
+      document.getElementById('stress').addEventListener('click', () => {
+        stressMode = !stressMode;
+        document.getElementById('stress').textContent = stressMode ? 'Stop stress' : 'Stress test';
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        startupTier = 2;
+        setTier(2);
+      });
+
+      // --- Render loop ---
+      let lastTs = 0;
+      let visible = true;
+      const obs = new IntersectionObserver(
+        ([e]) => {
+          visible = e.isIntersecting;
+        },
+        { threshold: 0 },
+      );
+      obs.observe(canvas);
+
+      setTier(2);
+
+      function draw(ts) {
+        requestAnimationFrame(draw);
+        if (!visible || document.hidden) {
+          lastTs = 0;
+          return;
+        }
+        const dtMs = lastTs ? Math.min(ts - lastTs, 100) : 16;
+        lastTs = ts;
+        const dt = dtMs / 1000;
+
+        // Stress test: add expensive busy-wait
+        if (stressMode) {
+          const end = performance.now() + 12;
+          while (performance.now() < end) {
+            /* burn time */
+          }
+        }
+
+        const count = positions.length / 2;
+
+        // Update particles on CPU (simple, to demonstrate the governor concept)
+        const px = pointerActive ? pointer.x : 999;
+        const py = pointerActive ? pointer.y : 999;
+        const reduced = prefersReduced;
+
+        for (let i = 0; i < count; i++) {
+          const ix = i * 2;
+          const iy = ix + 1;
+          const dx = px - positions[ix];
+          const dy = py - positions[iy];
+          const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+
+          if (!reduced) {
+            // Attraction to pointer
+            const force = pointerActive ? Math.min(0.5, 0.02 / (dist * dist)) : 0;
+            velocities[ix] += (dx / dist) * force;
+            velocities[iy] += (dy / dist) * force;
+
+            // Gentle return toward original position (seeded)
+            const homeX = ((i * 7919 + 1) % 10000) / 5000 - 1;
+            const homeY = ((i * 6271 + 1) % 10000) / 5000 - 1;
+            velocities[ix] += (homeX - positions[ix]) * 0.002;
+            velocities[iy] += (homeY - positions[iy]) * 0.002;
+
+            // Damping
+            velocities[ix] *= 0.96;
+            velocities[iy] *= 0.96;
+
+            positions[ix] += velocities[ix] * dt * 60;
+            positions[iy] += velocities[iy] * dt * 60;
+          } else {
+            // Reduced motion: gentle shift only when pointer moves
+            if (pointerActive && dist < 0.5) {
+              positions[ix] += dx * 0.001;
+              positions[iy] += dy * 0.001;
+            }
+          }
+        }
+
+        gl.clearColor(0.039, 0.047, 0.078, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const tier = TIERS[currentTier];
+        gl.uniform1f(uPointSize, tier.dpr >= 1.0 ? 3.0 : 2.0);
+        gl.drawArrays(gl.POINTS, 0, count);
+
+        governorUpdate(dtMs);
+        document.getElementById('ftime').textContent = dtMs.toFixed(1);
+      }
+      requestAnimationFrame(draw);
+    </script>
+  </body>
+</html>

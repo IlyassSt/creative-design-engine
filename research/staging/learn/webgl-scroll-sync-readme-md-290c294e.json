@@ -1,0 +1,74 @@
+{
+  "id": "webgl-scroll-sync-readme-md-290c294e",
+  "ref": "lusionltd/WebGL-Scroll-Sync@HEAD:README.md",
+  "origin": "github",
+  "license": "MIT",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "290c294ebf4547296e87bd5f0936eb90e9f1ed87821557c34b03b465aaafde7b",
+  "lines": 110,
+  "signals": [
+    "requestAnimationFrame loop"
+  ],
+  "dependencies": [],
+  "family": "scroll and reveal",
+  "classification": {
+    "motion_language": "ambient-loop"
+  },
+  "nearest": [
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 2,
+      "evidence": [
+        "3d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "styles/dithered-imagery",
+      "type": "style",
+      "score": 1,
+      "evidence": [
+        "pixel"
+      ]
+    },
+    {
+      "id": "techniques/canvas-2d",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "canvas"
+      ]
+    },
+    {
+      "id": "techniques/shader-backgrounds",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "shader"
+      ]
+    },
+    {
+      "id": "techniques/webgpu",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "webgpu"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [
+    "no reduced-motion handling found: the pattern must define a still or reduced alternative",
+    "animation loop without a visibility pause: stop it when hidden or off-screen"
+  ],
+  "injection": [],
+  "study_only": false
+}

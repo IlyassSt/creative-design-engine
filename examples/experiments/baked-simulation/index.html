@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baked simulation — vertex animation texture playback</title>
+    <meta
+      name="description"
+      content="Demonstrates baked simulation playback: a Node script pre-computes a cloth-like deformation into a VAT (vertex animation texture), and the vertex shader plays it back, scrubbable via a slider."
+    />
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --bg: #0d0f1a;
+        --fg: #e8e4de;
+        --accent: #4a9eff;
+        color: var(--fg);
+        background: var(--bg);
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+      }
+      h1 {
+        font-size: clamp(1.2rem, 0.8rem + 2vw, 2rem);
+        margin-bottom: 0.5rem;
+      }
+      p {
+        max-width: 50ch;
+        text-align: center;
+        opacity: 0.8;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      canvas {
+        width: min(600px, 100%);
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: var(--bg);
+      }
+      .controls {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .controls label {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+      input[type='range'] {
+        width: 200px;
+        accent-color: var(--accent);
+      }
+      button {
+        background: none;
+        border: 1px solid var(--fg);
+        color: var(--fg);
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .info {
+        font-size: 0.75rem;
+        opacity: 0.8;
+        margin-top: 0.5rem;
+      }
+      @media (forced-colors: active) {
+        canvas {
+          border: 1px solid CanvasText;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .motion-note {
+          display: block;
+        }
+      }
+      .motion-note {
+        display: none;
+        font-size: 0.8rem;
+        color: var(--accent);
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Baked simulation playback</h1>
+    <p>A grid of vertices is deformed by a pre-computed wave simulation, stored as a texture (VAT). The vertex shader reads it by time — no physics runs at display time.</p>
+    <canvas id="c" width="600" height="600" aria-label="Animated mesh surface deformed by a baked wave simulation"></canvas>
+    <div class="controls">
+      <label for="time">Time</label>
+      <input type="range" id="time" min="0" max="1" step="0.001" value="0" />
+      <button id="play" aria-label="Play or pause the animation">Play</button>
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1" />
+    </div>
+    <p class="info">Frame <span id="frame">0</span> / <span id="total">0</span></p>
+    <p class="motion-note">Reduced motion: animation paused. Use the slider to scrub manually.</p>
+    <script type="module">
+      const canvas = document.getElementById('c');
+      const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+      if (!gl) {
+        document.body.innerHTML = '<p>WebGL2 is required for this experiment.</p>';
+        throw new Error('no webgl2');
+      }
+
+      // --- Bake a wave simulation into a VAT (done in JS, would be a build step) ---
+      const GRID = 48;
+      const FRAMES = 120;
+      const vertices = GRID * GRID;
+
+      function bakeSimulation() {
+        const data = new Float32Array(vertices * FRAMES * 4);
+        for (let f = 0; f < FRAMES; f++) {
+          const t = f / FRAMES;
+          for (let iy = 0; iy < GRID; iy++) {
+            for (let ix = 0; ix < GRID; ix++) {
+              const idx = (f * vertices + iy * GRID + ix) * 4;
+              const u = ix / (GRID - 1);
+              const v = iy / (GRID - 1);
+              const x = (u - 0.5) * 2;
+              const z = (v - 0.5) * 2;
+              const r = Math.sqrt(x * x + z * z);
+              const wave1 = Math.sin(r * 6 - t * Math.PI * 2 * 3) * 0.15 * Math.exp(-r * 1.2);
+              const wave2 = Math.sin(x * 4 + t * Math.PI * 2 * 2) * 0.08;
+              const wave3 = Math.cos(z * 5 - t * Math.PI * 2 * 1.5) * 0.06;
+              const y = wave1 + wave2 + wave3;
+              data[idx] = x;
+              data[idx + 1] = y;
+              data[idx + 2] = z;
+              data[idx + 3] = 1.0;
+            }
+          }
+        }
+        return data;
+      }
+
+      const vatData = bakeSimulation();
+
+      // Upload as a 2D texture: width = vertices, height = frames, RGBA32F
+      const vatTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, vatTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, vertices, FRAMES, 0, gl.RGBA, gl.FLOAT, vatData);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      // --- Build index buffer for the grid ---
+      const indices = [];
+      for (let iy = 0; iy < GRID - 1; iy++) {
+        for (let ix = 0; ix < GRID - 1; ix++) {
+          const a = iy * GRID + ix;
+          const b = a + 1;
+          const c = a + GRID;
+          const d = c + 1;
+          indices.push(a, b, c, b, d, c);
+        }
+      }
+      const indexBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+      const vertexIdBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertexIdBuf);
+      const ids = new Float32Array(vertices);
+      for (let i = 0; i < vertices; i++) ids[i] = i;
+      gl.bufferData(gl.ARRAY_BUFFER, ids, gl.STATIC_DRAW);
+
+      // --- Shaders ---
+      const vs = `#version 300 es
+        precision highp float;
+        uniform sampler2D uVAT;
+        uniform float uTime;
+        uniform float uFrames;
+        uniform float uVertices;
+        uniform mat4 uProj;
+        uniform mat4 uView;
+        in float aVertexId;
+        out vec3 vNormal;
+        out float vHeight;
+
+        vec3 getPos(float vid, float frame) {
+          float u = (vid + 0.5) / uVertices;
+          float v = (frame + 0.5) / uFrames;
+          return texture(uVAT, vec2(u, v)).xyz;
+        }
+
+        void main() {
+          float frame = uTime * (uFrames - 1.0);
+          float f0 = floor(frame);
+          float f1 = min(f0 + 1.0, uFrames - 1.0);
+          float frac = frame - f0;
+          vec3 p0 = getPos(aVertexId, f0);
+          vec3 p1 = getPos(aVertexId, f1);
+          vec3 pos = mix(p0, p1, frac);
+
+          // Approximate normal from neighbours
+          float vid = aVertexId;
+          float gridF = sqrt(uVertices);
+          float col = mod(vid, gridF);
+          float row = floor(vid / gridF);
+          float left = col > 0.0 ? vid - 1.0 : vid;
+          float right = col < gridF - 1.0 ? vid + 1.0 : vid;
+          float up = row > 0.0 ? vid - gridF : vid;
+          float down = row < gridF - 1.0 ? vid + gridF : vid;
+          vec3 pL = mix(getPos(left, f0), getPos(left, f1), frac);
+          vec3 pR = mix(getPos(right, f0), getPos(right, f1), frac);
+          vec3 pU = mix(getPos(up, f0), getPos(up, f1), frac);
+          vec3 pD = mix(getPos(down, f0), getPos(down, f1), frac);
+          vNormal = normalize(cross(pR - pL, pD - pU));
+          vHeight = pos.y;
+
+          gl_Position = uProj * uView * vec4(pos, 1.0);
+        }`;
+
+      const fs = `#version 300 es
+        precision highp float;
+        in vec3 vNormal;
+        in float vHeight;
+        out vec4 fragColor;
+        void main() {
+          vec3 light = normalize(vec3(0.5, 1.0, 0.3));
+          float diff = max(dot(vNormal, light), 0.0) * 0.7 + 0.3;
+          vec3 cool = vec3(0.15, 0.3, 0.6);
+          vec3 warm = vec3(0.9, 0.5, 0.2);
+          vec3 col = mix(cool, warm, clamp(vHeight * 3.0 + 0.5, 0.0, 1.0));
+          fragColor = vec4(col * diff, 1.0);
+        }`;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+
+      const aVertexId = gl.getAttribLocation(prog, 'aVertexId');
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertexIdBuf);
+      gl.enableVertexAttribArray(aVertexId);
+      gl.vertexAttribPointer(aVertexId, 1, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uFrames = gl.getUniformLocation(prog, 'uFrames');
+      const uVertices = gl.getUniformLocation(prog, 'uVertices');
+      const uProj = gl.getUniformLocation(prog, 'uProj');
+      const uView = gl.getUniformLocation(prog, 'uView');
+      const uVAT = gl.getUniformLocation(prog, 'uVAT');
+
+      gl.uniform1f(uFrames, FRAMES);
+      gl.uniform1f(uVertices, vertices);
+      gl.uniform1i(uVAT, 0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, vatTex);
+
+      // Simple perspective + orbit view
+      function perspective(fov, aspect, near, far) {
+        const f = 1.0 / Math.tan(fov / 2);
+        const nf = 1 / (near - far);
+        return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+      }
+      function lookAt(eye, target, up) {
+        const z = [eye[0] - target[0], eye[1] - target[1], eye[2] - target[2]];
+        const zl = Math.hypot(...z);
+        z[0] /= zl;
+        z[1] /= zl;
+        z[2] /= zl;
+        const x = [up[1] * z[2] - up[2] * z[1], up[2] * z[0] - up[0] * z[2], up[0] * z[1] - up[1] * z[0]];
+        const xl = Math.hypot(...x);
+        x[0] /= xl;
+        x[1] /= xl;
+        x[2] /= xl;
+        const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+        return new Float32Array([
+          x[0],
+          y[0],
+          z[0],
+          0,
+          x[1],
+          y[1],
+          z[1],
+          0,
+          x[2],
+          y[2],
+          z[2],
+          0,
+          -(x[0] * eye[0] + x[1] * eye[1] + x[2] * eye[2]),
+          -(y[0] * eye[0] + y[1] * eye[1] + y[2] * eye[2]),
+          -(z[0] * eye[0] + z[1] * eye[1] + z[2] * eye[2]),
+          1,
+        ]);
+      }
+
+      gl.uniformMatrix4fv(uProj, false, perspective(Math.PI / 4, 1, 0.1, 10));
+
+      let angle = 0.6;
+      function updateView() {
+        const eye = [Math.sin(angle) * 2.5, 1.5, Math.cos(angle) * 2.5];
+        gl.uniformMatrix4fv(uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
+      }
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.051, 0.059, 0.102, 1);
+
+      // --- Controls ---
+      const timeSlider = document.getElementById('time');
+      const speedSlider = document.getElementById('speed');
+      const playBtn = document.getElementById('play');
+      const frameSpan = document.getElementById('frame');
+      const totalSpan = document.getElementById('total');
+      totalSpan.textContent = FRAMES;
+
+      const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let playing = !prefersReduced;
+      let currentTime = 0;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.textContent = playing ? 'Pause' : 'Play';
+      });
+
+      timeSlider.addEventListener('input', () => {
+        currentTime = parseFloat(timeSlider.value);
+        playing = false;
+        playBtn.textContent = 'Play';
+      });
+
+      let lastTs = 0;
+      let visible = true;
+      const obs = new IntersectionObserver(
+        ([e]) => {
+          visible = e.isIntersecting;
+        },
+        { threshold: 0 },
+      );
+      obs.observe(canvas);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) lastTs = 0;
+      });
+
+      // Slow orbit
+      let orbitAngle = 0.6;
+
+      function draw(ts) {
+        requestAnimationFrame(draw);
+        if (!visible || document.hidden) {
+          lastTs = 0;
+          return;
+        }
+        const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.1) : 0;
+        lastTs = ts;
+
+        if (playing) {
+          currentTime += (dt * parseFloat(speedSlider.value)) / (FRAMES / 60);
+          if (currentTime > 1) currentTime -= 1;
+          timeSlider.value = currentTime;
+        }
+
+        orbitAngle += dt * 0.15;
+        const eye = [Math.sin(orbitAngle) * 2.5, 1.5, Math.cos(orbitAngle) * 2.5];
+        gl.uniformMatrix4fv(uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
+
+        gl.uniform1f(uTime, currentTime);
+        frameSpan.textContent = Math.floor(currentTime * (FRAMES - 1));
+
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuf);
+        gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+      }
+      requestAnimationFrame(draw);
+    </script>
+  </body>
+</html>

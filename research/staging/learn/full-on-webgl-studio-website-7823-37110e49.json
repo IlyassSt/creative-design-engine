@@ -1,0 +1,48 @@
+{
+  "id": "full-on-webgl-studio-website-7823-37110e49",
+  "ref": "https://discourse.threejs.org/t/full-on-webgl-studio-website/7823",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "37110e495ff608da0eeca8780d527ee8ca5f16412b5c50a282173e81964d2026",
+  "lines": 697,
+  "signals": [
+    "aria attributes"
+  ],
+  "dependencies": [],
+  "family": "3d and webgl",
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "techniques/three-d-scenes",
+      "type": "technique",
+      "score": 3,
+      "evidence": [
+        "three.js",
+        "3d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "techniques/canvas-2d",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "canvas"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

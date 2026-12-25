@@ -132,3 +132,40 @@ test('learn: robots that exclude only Claude agents, and network failures, are r
   assert.equal(down.status, 'inaccessible');
   assert.match(down.reason, /network/);
 });
+
+test('atlas: experiential patterns surface for immersive briefs, not for ordinary ones', () => {
+  const patterns = loadPatterns();
+  const experiential = patterns.filter((p) => ['patterns/physics-particle-sculpture', 'patterns/fluid-interaction-canvas', 'patterns/scroll-driven-3d-journey'].includes(p.id));
+  assert.equal(experiential.length, 3, 'all three experiential patterns must load');
+  for (const p of experiential) {
+    assert.ok(p.intensity[0] >= 4, `${p.id} intensity floor must be >= 4`);
+    assert.ok(p.avoid.includes('dashboard'), `${p.id} must avoid dashboard`);
+    assert.ok(p.avoid.includes('saas'), `${p.id} must avoid saas`);
+    assert.ok(!p.categories.includes('dashboard'), `${p.id} must not target dashboard`);
+  }
+
+  // Immersive brief with particles keyword finds the physics pattern
+  const hits = searchPatterns('gpu particles forming a brand logo');
+  assert.ok(
+    hits.some((r) => r.pattern.id === 'patterns/physics-particle-sculpture'),
+    'particle search should find physics-particle-sculpture',
+  );
+
+  // Fluid keyword finds the fluid pattern
+  const fluid = searchPatterns('interactive fluid simulation background');
+  assert.ok(
+    fluid.some((r) => r.pattern.id === 'patterns/fluid-interaction-canvas'),
+    'fluid search should find fluid-interaction-canvas',
+  );
+
+  // Ordinary briefs produce no directions with these patterns
+  const saas = proposeArtDirections('SaaS pricing page with feature comparison');
+  const experientialIds = new Set(experiential.map((p) => p.id));
+  for (const d of saas.directions) {
+    assert.ok(!experientialIds.has(d.lead), `SaaS brief should not lead with ${d.lead}`);
+  }
+  const banking = proposeArtDirections('banking settings and account management');
+  for (const d of banking.directions) {
+    assert.ok(!experientialIds.has(d.lead), `banking brief should not lead with ${d.lead}`);
+  }
+});
