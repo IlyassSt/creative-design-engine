@@ -130,8 +130,8 @@
   <body>
     <h1>Pointer field with quality governor</h1>
     <p>
-      Move the pointer over the canvas. The governor monitors frame time and adjusts resolution and particle count with hysteresis to prevent oscillation. Use keyboard arrows as an
-      alternative.
+      Move the pointer over the canvas. The governor compares frame intervals against the display's refresh rate and adjusts resolution and particle count with hysteresis. Focus
+      the canvas and use arrow keys as an alternative.
     </p>
     <canvas id="c" width="840" height="630" tabindex="0" role="img" aria-label="A field of particles that follow the pointer, with adaptive quality scaling"></canvas>
     <div class="status">
@@ -144,7 +144,7 @@
       <button id="stress" aria-label="Toggle stress test mode">Stress test</button>
       <button id="reset" aria-label="Reset to tier 3">Reset tier</button>
     </div>
-    <p class="motion-note">Reduced motion: particles are shown in a static arrangement. Move the pointer to shift them gently.</p>
+    <p class="motion-note">Reduced motion: particles are shown in a static arrangement.</p>
     <script type="module">
       const canvas = document.getElementById('c');
       const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'default' });
@@ -155,48 +155,56 @@
 
       const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // --- Quality tiers ---
+      // --- Quality tiers (governor floors at 1; 0 is reserved for no WebGL2) ---
       const TIERS = [
-        { particles: 0, dpr: 0.5, label: '0' },
         { particles: 2000, dpr: 0.5, label: '1' },
         { particles: 8000, dpr: 0.75, label: '2' },
         { particles: 20000, dpr: 1.0, label: '3' },
       ];
-      let currentTier = 3;
+      let currentTier = 2;
       let stressMode = false;
 
-      // --- Governor (hysteresis) ---
-      const GOVERNOR = {
-        demoteThreshold: 10, // ms work time to trigger demotion (60% of 16.7ms budget)
-        promoteThreshold: 5, // ms work time to trigger promotion (30% of budget)
-        demoteWindow: 120, // frames to sustain before demoting (2s at 60fps)
-        promoteWindow: 300, // frames to sustain before promoting (5s at 60fps)
-        ignoreFrames: 60, // skip first N frames (shader compile)
-      };
+      // --- Governor (rAF-delta comparison with hysteresis) ---
       let frameTimes = [];
       let frameCount = 0;
       let demoteStreak = 0;
       let promoteStreak = 0;
-      let startupTier = 3;
+      let startupTier = 2;
+      let refreshMs = 16.67;
+      const calibrationSamples = [];
+      let calibrated = false;
+      let promoteWait = 300;
 
-      function governorUpdate(dt) {
+      function governorUpdate(dtMs) {
         frameCount++;
-        if (frameCount <= GOVERNOR.ignoreFrames) return;
-        frameTimes.push(dt);
+        if (frameCount <= 60) return;
+
+        if (!calibrated) {
+          calibrationSamples.push(dtMs);
+          if (calibrationSamples.length >= 20) {
+            const sorted = calibrationSamples.slice().sort((a, b) => a - b);
+            refreshMs = sorted[Math.floor(sorted.length / 2)];
+            calibrated = true;
+          }
+          return;
+        }
+
+        frameTimes.push(dtMs);
         if (frameTimes.length > 30) frameTimes.shift();
         const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
 
-        if (avg > GOVERNOR.demoteThreshold) {
+        if (avg > refreshMs * 1.25) {
           demoteStreak++;
           promoteStreak = 0;
-          if (demoteStreak >= GOVERNOR.demoteWindow && currentTier > 0) {
+          if (demoteStreak >= 120 && currentTier > 0) {
             setTier(currentTier - 1);
             demoteStreak = 0;
+            promoteWait = Math.min(promoteWait * 2, 1200);
           }
-        } else if (avg < GOVERNOR.promoteThreshold) {
+        } else if (avg < refreshMs * 1.05) {
           promoteStreak++;
           demoteStreak = 0;
-          if (promoteStreak >= GOVERNOR.promoteWindow && currentTier < startupTier) {
+          if (promoteStreak >= promoteWait && currentTier < startupTier) {
             setTier(currentTier + 1);
             promoteStreak = 0;
           }
@@ -269,7 +277,7 @@
       function setTier(t) {
         currentTier = Math.max(0, Math.min(TIERS.length - 1, t));
         const tier = TIERS[currentTier];
-        if (tier.particles > 0) initParticles(tier.particles);
+        initParticles(tier.particles);
         const dpr = tier.dpr * devicePixelRatio;
         canvas.width = Math.round(canvas.clientWidth * dpr);
         canvas.height = Math.round(canvas.clientHeight * dpr);
@@ -280,7 +288,7 @@
 
         document.getElementById('tier').textContent = tier.label;
         document.getElementById('tier').className = 'tier-badge tier-' + tier.label;
-        document.getElementById('pcount').textContent = tier.particles === 0 ? 'static' : tier.particles.toLocaleString();
+        document.getElementById('pcount').textContent = tier.particles.toLocaleString();
         document.getElementById('dpr').textContent = (tier.dpr * devicePixelRatio).toFixed(1);
       }
 
@@ -316,8 +324,9 @@
         document.getElementById('stress').textContent = stressMode ? 'Stop stress' : 'Stress test';
       });
       document.getElementById('reset').addEventListener('click', () => {
-        startupTier = 3;
-        setTier(3);
+        startupTier = 2;
+        setTier(2);
+        promoteWait = 300;
       });
 
       // --- Render loop ---
@@ -331,7 +340,7 @@
       );
       obs.observe(canvas);
 
-      setTier(3);
+      setTier(2);
 
       function draw(ts) {
         requestAnimationFrame(draw);
@@ -343,62 +352,36 @@
         lastTs = ts;
         const dt = dtMs / 1000;
 
-        const workStart = performance.now();
-
-        // Stress test: add expensive busy-wait
         if (stressMode) {
-          const end = performance.now() + 12;
+          const burn = refreshMs * 1.5;
+          const end = performance.now() + burn;
           while (performance.now() < end) {
             /* burn time */
           }
         }
 
-        const tier = TIERS[currentTier];
-        if (tier.particles === 0) {
-          // Tier 0: static fallback — draw nothing, just show background
-          gl.clearColor(0.039, 0.047, 0.078, 1);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          return;
-        }
-
         const count = positions.length / 2;
 
-        // Update particles on CPU (simple, to demonstrate the governor concept)
-        const px = pointerActive ? pointer.x : 999;
-        const py = pointerActive ? pointer.y : 999;
-        const reduced = prefersReduced;
-
-        for (let i = 0; i < count; i++) {
-          const ix = i * 2;
-          const iy = ix + 1;
-          const dx = px - positions[ix];
-          const dy = py - positions[iy];
-          const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
-
-          if (!reduced) {
-            // Attraction to pointer
+        if (!prefersReduced) {
+          const px = pointerActive ? pointer.x : 999;
+          const py = pointerActive ? pointer.y : 999;
+          for (let i = 0; i < count; i++) {
+            const ix = i * 2;
+            const iy = ix + 1;
+            const dx = px - positions[ix];
+            const dy = py - positions[iy];
+            const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
             const force = pointerActive ? Math.min(0.5, 0.02 / (dist * dist)) : 0;
             velocities[ix] += (dx / dist) * force;
             velocities[iy] += (dy / dist) * force;
-
-            // Gentle return toward original position (seeded)
             const homeX = ((i * 7919 + 1) % 10000) / 5000 - 1;
             const homeY = ((i * 6271 + 1) % 10000) / 5000 - 1;
             velocities[ix] += (homeX - positions[ix]) * 0.002;
             velocities[iy] += (homeY - positions[iy]) * 0.002;
-
-            // Damping
             velocities[ix] *= 0.96;
             velocities[iy] *= 0.96;
-
             positions[ix] += velocities[ix] * dt * 60;
             positions[iy] += velocities[iy] * dt * 60;
-          } else {
-            // Reduced motion: gentle shift only when pointer moves
-            if (pointerActive && dist < 0.5) {
-              positions[ix] += dx * 0.001;
-              positions[iy] += dy * 0.001;
-            }
           }
         }
 
@@ -410,12 +393,12 @@
         gl.enableVertexAttribArray(aPos);
         gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
+        const tier = TIERS[currentTier];
         gl.uniform1f(uPointSize, tier.dpr >= 1.0 ? 3.0 : 2.0);
         gl.drawArrays(gl.POINTS, 0, count);
 
-        const workMs = performance.now() - workStart;
-        governorUpdate(workMs);
-        document.getElementById('ftime').textContent = workMs.toFixed(1);
+        governorUpdate(dtMs);
+        document.getElementById('ftime').textContent = dtMs.toFixed(1);
       }
       requestAnimationFrame(draw);
     </script>

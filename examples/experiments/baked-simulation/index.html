@@ -133,8 +133,8 @@
       function bakeSimulation() {
         const data = new Float32Array(vertices * FRAMES * 4);
         const spacing = 2.0 / (GRID - 1);
-        const K = 600;
-        const D = 2.5;
+        const K = 300;
+        const D = 12;
         const substeps = 4;
         const dt = 1.0 / 60 / substeps;
         const driveCycles = 3;
@@ -142,7 +142,7 @@
 
         const py = new Float32Array(vertices);
         const vy = new Float32Array(vertices);
-        const warmup = FRAMES * 3;
+        const warmup = FRAMES * 5;
 
         function step(frame) {
           for (let iy = 1; iy < GRID - 1; iy++) {
@@ -152,7 +152,7 @@
               const cx = ix / (GRID - 1) - 0.5;
               const cy = iy / (GRID - 1) - 0.5;
               const r2 = cx * cx + cy * cy;
-              if (r2 < 0.09) f += Math.exp(-r2 * 30) * Math.sin(frame * omega) * 5;
+              if (r2 < 0.09) f += Math.exp(-r2 * 20) * Math.sin(frame * omega) * 15;
               f -= vy[i] * D;
               vy[i] += f * dt;
               py[i] += vy[i] * dt;
@@ -162,18 +162,26 @@
 
         for (let f = 0; f < warmup; f++) for (let s = 0; s < substeps; s++) step(f);
 
+        const raw = new Float32Array(FRAMES * vertices);
+        for (let f = 0; f < FRAMES; f++) {
+          for (let i = 0; i < vertices; i++) raw[f * vertices + i] = py[i];
+          for (let s = 0; s < substeps; s++) step(warmup + f);
+        }
+        let maxY = 0;
+        for (let i = 0; i < raw.length; i++) maxY = Math.max(maxY, Math.abs(raw[i]));
+        const scale = maxY > 0 ? 0.3 / maxY : 1;
+
         for (let f = 0; f < FRAMES; f++) {
           for (let iy = 0; iy < GRID; iy++) {
             for (let ix = 0; ix < GRID; ix++) {
               const i = iy * GRID + ix;
               const idx = (f * vertices + i) * 4;
               data[idx] = (ix / (GRID - 1) - 0.5) * 2;
-              data[idx + 1] = py[i];
+              data[idx + 1] = raw[f * vertices + i] * scale;
               data[idx + 2] = (iy / (GRID - 1) - 0.5) * 2;
               data[idx + 3] = 1.0;
             }
           }
-          for (let s = 0; s < substeps; s++) step(warmup + f);
         }
         return data;
       }
@@ -230,10 +238,10 @@
         }
 
         void main() {
-          float frame = uTime * (uFrames - 1.0);
-          float f0 = floor(frame);
-          float f1 = min(f0 + 1.0, uFrames - 1.0);
-          float frac = frame - f0;
+          float frame = uTime * uFrames;
+          float f0 = mod(floor(frame), uFrames);
+          float f1 = mod(f0 + 1.0, uFrames);
+          float frac = fract(frame);
           vec3 p0 = getPos(aVertexId, f0);
           vec3 p1 = getPos(aVertexId, f1);
           vec3 pos = mix(p0, p1, frac);
@@ -407,12 +415,12 @@
           timeSlider.value = currentTime;
         }
 
-        if (!prefersReduced) orbitAngle += dt * 0.15;
+        if (!prefersReduced && playing) orbitAngle += dt * 0.15;
         const eye = [Math.sin(orbitAngle) * 2.5, 1.5, Math.cos(orbitAngle) * 2.5];
         gl.uniformMatrix4fv(uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
 
         gl.uniform1f(uTime, currentTime);
-        frameSpan.textContent = Math.floor(currentTime * (FRAMES - 1));
+        frameSpan.textContent = Math.floor(currentTime * FRAMES) % FRAMES;
 
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuf);

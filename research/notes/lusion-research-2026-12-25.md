@@ -15,13 +15,15 @@ Study of Lusion as a creative technology reference for the Experiential Design E
 | experiments.withgoogle.com/particle-love | Google Experiments | Fetched | SDF particle physics, real-time metaball rendering, multi-directional motion blur |
 | github.com/lusionltd/WebGL-Scroll-Sync | Repo README (MIT) | Fetched via gh + raw | Canvas position:absolute + per-frame offset; padding mitigates clipping; not contributions-open |
 | github.com/lusionltd/ORYZO-1 | Repo (MIT) | gh API | Satirical AI coaster project; open-weight model |
-| github.com/edankwan (30 repos) | Profile | gh API | Personal experiments: WebGL, physics, IBL converter, ibl-converter (MIT), PerspectiveTransform.js, pixi-custom; no Lusion production code |
+| github.com/edankwan (30 repos) | Profile | gh API | Personal experiments: WebGL, physics, IBL converter, ibl-converter (MIT), PerspectiveTransform.js, pixi-custom; no Lusion production code found in the first 30 repos reviewed |
 | github.com/pmndrs/detect-gpu | README (MIT) | Fetched | GPU tier detection: tier 0–3 based on benchmark fps; gfxbench data stopped Dec 2025; API: getGPUTier() |
+| threejsresources.com/blog/webgl-fluid-simulation | Blog post | Not verified firsthand | Navier-Stokes ping-pong pipeline guide; license not verified |
+| Juejin (Chinese tech blog) | Reconstruction article | Via web search | Claims the screen fluid is a texture-trail trick, not a full solver |
 
 ## Technical findings (by topic)
 
 ### Physics-driven visual compositions
-- **Firsthand (CommArts):** Lusion studio names a flip solver for fluid dynamics on their About page.
+- **Firsthand (CommArts):** Lusion studio names a flip solver as a general site feature. A separate paragraph describes "a fluid simulation at the bottom of the About Us page." **Inferred:** the flip solver likely powers the About-page fluid, but the text does not explicitly connect the two.
 - **Firsthand (Google Experiments):** Surface Floater (2018) uses signed distance fields and curl noise to create a physics system where particles are confined to the implicit surface of a 3D model. Particle Love uses SDF particle physics with Leap Motion input.
 - **Independent analysis (Juejin article):** A reconstruction author claims the screen fluid effect is a texture-trail trick using ping-pong render targets, not a full fluid solver. This may describe a different effect or a different version of the site.
 - **Inferred:** The two claims (flip solver vs. texture trick) may describe different effects: the About page fluid (flip solver, stated by studio) vs. the screen-space trail effect (texture, reverse-engineered by third party). They should not be merged.
@@ -52,7 +54,7 @@ Study of Lusion as a creative technology reference for the Experiential Design E
 
 ### Ray marching
 - **Firsthand (CommArts):** Lusion studio names ray marching for real-time 3D scenes and ray tracing for lighting/reflections.
-- **Independent (Codrops tutorials):** TSL-based ray marching in Three.js for metaball shapes; SDF operations (smooth union, subtraction).
+- **Search snippet (Codrops tutorials):** TSL-based ray marching in Three.js for metaball shapes; SDF operations (smooth union, subtraction). Note: the Codrops article about Lusion was blocked by robots.txt; this information comes from web search results about other Codrops content.
 
 ### Creative philosophy (from Codrops, via web search summaries — article itself refused by robots)
 - Build from scratch; each project gets its own system.

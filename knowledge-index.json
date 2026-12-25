@@ -1065,7 +1065,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 3343
+      "tokens": 3471
     },
     {
       "id": "methodologies/procedural-motion-engineering",
@@ -3666,7 +3666,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 3539,
+      "tokens": 3632,
       "material": [
         "atmospheric"
       ],
@@ -3692,7 +3692,7 @@
       "tradeoff": "The most tactile web surface: the visitor feels the page respond to their hand. High GPU cost, physics that can go wrong visually, and content that must float above the chaos.",
       "verification": "synthesized",
       "sources": [
-        "docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25",
+        "docs|commarts.com/project/36283/lusion (studio names flip solver as a site feature; a separate paragraph describes a fluid simulation on the About page; accelerometer on mobile)|proprietary|2026-12-25",
         "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|unknown|2026-12-25",
         "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25",
         "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25",
@@ -4527,7 +4527,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 4601,
+      "tokens": 4664,
       "material": [
         "atmospheric",
         "photographic"

@@ -20,7 +20,7 @@ typography: 'High-contrast text on a solid or frosted panel overlaying the fluid
 assets: 'No photographs or models. The simulation is seeded from a palette (3-5 colours as vec3 uniforms) and an initial dye pattern (a gradient or a brand shape mask). A captured still for fallback.'
 tradeoff: 'The most tactile web surface: the visitor feels the page respond to their hand. High GPU cost, physics that can go wrong visually, and content that must float above the chaos.'
 verification: synthesized
-sources: ["docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25", "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|unknown|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"]
+sources: ["docs|commarts.com/project/36283/lusion (studio names flip solver as a site feature; a separate paragraph describes a fluid simulation on the About page; accelerometer on mobile)|proprietary|2026-12-25", "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|unknown|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"]
 ---
 
 # Fluid interaction canvas
@@ -48,7 +48,7 @@ The fluid is decorative, not informational. Nothing is communicated by its motio
 
 ## Implementation
 
-**WebGL2 path (primary).** Each pipeline stage is a full-screen fragment shader writing to a framebuffer. The pattern requires at least 6 framebuffers (velocity × 2, dye × 2, divergence, pressure), plus one more for the output composite. Use `RGBAFormat` with `FloatType` for velocity and pressure (requires `EXT_color_buffer_float`, which is universally available in WebGL2). Dye can use `HalfFloatType` to save memory.
+**WebGL2 path (primary).** Each pipeline stage is a full-screen fragment shader writing to a framebuffer. The pattern requires at least 6 framebuffers (velocity × 2, dye × 2, divergence, pressure), plus one more for the output composite. Use `HalfFloatType` throughout: bilinear filtering of float textures requires `OES_texture_float_linear`, which is often absent on mobile GPUs; half-float filtering (`OES_texture_half_float_linear`) is universally available in WebGL2. Rendering to half-float framebuffers requires `EXT_color_buffer_half_float` (also universal in WebGL2). Half-float precision (16-bit) is sufficient for the velocity and pressure ranges in a decorative fluid.
 
 **WebGPU path (tier 3).** Replace the fragment-shader ping-pong with compute shaders writing to storage textures. The pressure solve can use a faster multi-grid approach (halve the grid, solve, upsample, refine) for fewer iterations.
 
@@ -94,7 +94,7 @@ No photographs, models, or external textures. The pattern is fully procedural:
 
 **Accessibility.** The canvas is `aria-hidden="true"`. The fluid is decorative; screen readers see only the overlaid HTML content. No information is conveyed solely by the fluid's motion or colour. Text overlays use a solid or blurred panel (`backdrop-filter: blur(16px)` with a semi-opaque background) to guarantee contrast regardless of the fluid's state. Focus order skips the canvas entirely. The reduced-motion fallback is a static image with no animation.
 
-**Performance.** The pipeline is entirely GPU-bound; main-thread cost is one uniform upload and one `drawArrays` call per stage. Target frame budget: under 16 ms at 512² with 30 Jacobi iterations on a tier-3 GPU; profile on target hardware to confirm. Memory: ~24 MB of GPU textures (6 framebuffers × 512² × 4 channels × 4 bytes for RGBA32F). Using `HalfFloatType` for the dye pair brings this to ~20 MB. Halving the grid to 256² reduces memory to ~6 MB.
+**Performance.** The pipeline is entirely GPU-bound; main-thread cost is one uniform upload and one `drawArrays` call per stage. Target frame budget: under 16 ms at 512² with 30 Jacobi iterations on a tier-3 GPU; profile on target hardware to confirm. Memory: ~12 MB of GPU textures with half-float throughout (6 framebuffers × 512² × 4 channels × 2 bytes). Halving the grid to 256² reduces memory to ~3 MB.
 
 Pause the simulation when off-screen (`IntersectionObserver`) and when the tab is hidden. On mobile, also pause when the device is locked (listen for `visibilitychange`).
 
@@ -120,7 +120,7 @@ When specifying a fluid interaction canvas, include:
 
 This pattern synthesises principles from published references and independent analysis. No proprietary code, shaders or assets are reproduced.
 
-- **Firsthand (Lusion / CommArts):** The studio's Communication Arts page states that it uses a flip solver for fluid dynamics on the About page, and that the mobile version uses the accelerometer. These are the studio's own claims; we have not inspected the production code. The Three.js forum thread (2019) confirms the single-canvas architecture. No fluid shader code is published by Lusion.
+- **Firsthand (Lusion / CommArts):** The Communication Arts page quotes the studio naming a flip solver as a general site feature, and a separate paragraph describes "a fluid simulation at the bottom of the About Us page." The mobile version uses the accelerometer. **Inferred:** the flip solver likely powers the About-page fluid, but the text does not explicitly connect the two. The Three.js forum thread (2019) confirms the single-canvas architecture. No fluid shader code was found in the Lusion repos reviewed.
 - **Independent (threejsresources.com):** A publicly available guide describes the standard Navier–Stokes ping-pong pipeline (add forces, advect, divergence, pressure solve, subtract gradient) and recommends 20–40 Jacobi iterations. License status of this guide was not verified.
 - **Independent (Juejin):** A reconstruction author describes the screen fluid as a texture-trail trick rather than a full solver, which may refer to a simplified version or a different effect.
 - **Inferred:** The ping-pong WebGL2 implementation, tilt input mapping, responsive grid sizing, viscosity tuning, and palette-based dye injection are our own engineering. The pipeline follows the standard Jos Stam "Stable Fluids" (1999) approach, which is a published and widely-implemented algorithm.

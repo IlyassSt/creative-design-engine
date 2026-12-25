@@ -91,7 +91,7 @@ Tier 0: a vertical sequence of still images (one per waypoint, rendered offline)
 
 ## Motion and interaction
 
-- **Scroll forward:** camera moves forward along the path. Speed is proportional to scroll velocity, with a maximum to prevent motion sickness (clamp camera travel to ≤ 5% of path per frame, roughly 300 units/s).
+- **Scroll forward:** camera moves forward along the path. Speed is proportional to scroll velocity, with a maximum to prevent motion sickness (clamp camera travel to ≤ 2% of the path per second, so the full journey takes at least 50 seconds even with continuous fast scrolling).
 - **Scroll backward:** the journey reverses identically. Text overlays reappear at their waypoints. The environment does not change state on reversal (no doors close, no objects despawn).
 - **Idle (no scroll):** the camera holds its current position. A barely perceptible ambient sway (±0.5° rotation, 6-second period, critically damped) keeps the scene alive without suggesting the visitor should do something.
 - **Pointer parallax (optional):** the camera's look-at target offsets slightly toward the pointer position (±2° from the path target), adding a subtle head-tracking effect. Desktop only; disable on mobile (tilt-based parallax is an alternative, see [[methodologies/experiential-design-engineering]] input model).
@@ -114,7 +114,7 @@ An `aria-live="polite"` region announces the current waypoint name when the came
 
 Scroll-driven rendering should be gated to `requestAnimationFrame`: update the camera only once per frame, even if scroll events arrive faster. Use `IntersectionObserver` to pause the renderer entirely when the journey section is not in the viewport. Release textures for zones the camera has passed and will not revisit (if the journey is strictly one-directional; if reversible, keep all loaded zones in memory).
 
-**Loading performance.** First zone loads before first paint. Subsequent zones load in the background as the visitor approaches. Network waterfall on simulated 3G should show first paint (placeholder or zone 1) within 3 seconds, full scene within 15 seconds. The tier-0 fallback loads in under 2 seconds (it is a set of optimised still images, ~500 KB total).
+**Loading performance.** First zone loads before first paint. Subsequent zones load in the background as the visitor approaches. Network waterfall on simulated 3G (1.6 Mbps) should show first paint (placeholder or zone 1) within 3 seconds, meaning the first zone must stay under ~500 KB compressed. Total scene loading time depends on asset size; at 1.6 Mbps, the full 5 MB budget takes ~25 seconds, so the progressive loading sequence is essential. The tier-0 fallback loads in under 2 seconds (a set of optimised still images, ~500 KB total).
 
 ## Failure modes
 
