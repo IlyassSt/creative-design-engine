@@ -2,9 +2,9 @@
 id: patterns/fluid-interaction-canvas
 type: pattern
 title: Fluid interaction canvas
-summary: "A full-bleed fluid simulation driven by the pointer or device tilt: the visitor paints light, ink or smoke across the page, and the fluid settles into a branded palette when idle, so the surface remembers the visit."
+summary: 'A full-bleed fluid simulation driven by the pointer or device tilt: the visitor paints light, ink or smoke across the page, and the fluid settles into a branded palette when idle, so the surface remembers the visit.'
 related: [techniques/shader-backgrounds, techniques/webgpu, techniques/three-d-scenes, motion/reduced-motion, methodologies/experiential-design-engineering, patterns/procedural-material-surface]
-categories: [immersive-3d, marketing, portfolio, event-platform, storytelling]
+categories: [immersive-3d, portfolio, event-platform, storytelling]
 avoid: [dashboard, saas, desktop-app, mobile-app, ai-assistant, corporate, ecommerce]
 intensity: [4, 5]
 keywords: [fluid simulation, interactive fluid, navier stokes, velocity field, ink, smoke, pointer fluid, tilt fluid, webgl fluid, ping pong buffer]
@@ -16,11 +16,11 @@ a11y_risk: medium
 conflicts: [patterns/procedural-material-surface, patterns/physics-particle-sculpture]
 uses: [techniques/shader-backgrounds, techniques/webgpu, motion/reduced-motion]
 stack: [webgl2 framebuffers or webgpu compute, glsl or wgsl, deviceorientationevent (mobile)]
-typography: "High-contrast text on a solid or frosted panel overlaying the fluid. Never place body text directly over the fluid; contrast is unpredictable when the surface changes colour."
-assets: "No photographs or models. The simulation is seeded from a palette (3-5 colours as vec3 uniforms) and an initial dye pattern (a gradient or a brand shape mask). A captured still for fallback."
-tradeoff: "The most tactile web surface: the visitor feels the page respond to their hand. High GPU cost, physics that can go wrong visually, and content that must float above the chaos."
+typography: 'High-contrast text on a solid or frosted panel overlaying the fluid. Never place body text directly over the fluid; contrast is unpredictable when the surface changes colour.'
+assets: 'No photographs or models. The simulation is seeded from a palette (3-5 colours as vec3 uniforms) and an initial dye pattern (a gradient or a brand shape mask). A captured still for fallback.'
+tradeoff: 'The most tactile web surface: the visitor feels the page respond to their hand. High GPU cost, physics that can go wrong visually, and content that must float above the chaos.'
 verification: synthesized
-sources: ["docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25", "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|CC-BY|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|CC-BY-SA|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"]
+sources: ["docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25", "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|unknown|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"]
 ---
 
 # Fluid interaction canvas
@@ -58,19 +58,20 @@ The fluid is decorative, not informational. Nothing is communicated by its motio
 
 **Key parameters:**
 
-| Parameter | Range | Low value | High value |
-|---|---|---|---|
-| Grid resolution | 128–512 | Blurry, cheap | Sharp curls, expensive |
-| Jacobi iterations | 10–40 | Faster, less accurate | Slower, cleaner incompressibility |
-| Viscosity decay | 0.95–0.999 | Quickly still | Perpetual motion |
-| Splat radius | 0.02–0.15 (of grid) | Fine trails | Broad washes |
-| Splat force | 0.1–5.0 | Gentle ink | Explosive splash |
-| Dye diffusion | 0.0–0.01 | Sharp colour edges | Watercolour bleed |
-| Idle injection rate | 0–0.3 splats/frame | Still when idle | Always alive |
+| Parameter           | Range               | Low value             | High value                        |
+| ------------------- | ------------------- | --------------------- | --------------------------------- |
+| Grid resolution     | 128–512             | Blurry, cheap         | Sharp curls, expensive            |
+| Jacobi iterations   | 10–40               | Faster, less accurate | Slower, cleaner incompressibility |
+| Viscosity decay     | 0.95–0.999          | Quickly still         | Perpetual motion                  |
+| Splat radius        | 0.02–0.15 (of grid) | Fine trails           | Broad washes                      |
+| Splat force         | 0.1–5.0             | Gentle ink            | Explosive splash                  |
+| Dye diffusion       | 0.0–0.01            | Sharp colour edges    | Watercolour bleed                 |
+| Idle injection rate | 0–0.3 splats/frame  | Still when idle       | Always alive                      |
 
 ## Assets
 
 No photographs, models, or external textures. The pattern is fully procedural:
+
 - A colour palette (3–5 hex values) passed as uniforms.
 - An optional initial dye mask (a brand shape rasterised to the grid at startup, so the fluid begins in a recognisable form before the visitor disturbs it).
 - A pre-captured still of the fluid at a chosen moment, exported as AVIF, for the reduced-motion and tier-0 fallback.
@@ -93,7 +94,7 @@ No photographs, models, or external textures. The pattern is fully procedural:
 
 **Accessibility.** The canvas is `aria-hidden="true"`. The fluid is decorative; screen readers see only the overlaid HTML content. No information is conveyed solely by the fluid's motion or colour. Text overlays use a solid or blurred panel (`backdrop-filter: blur(16px)` with a semi-opaque background) to guarantee contrast regardless of the fluid's state. Focus order skips the canvas entirely. The reduced-motion fallback is a static image with no animation.
 
-**Performance.** At 512×512 grid with 30 Jacobi iterations: ~3 ms per frame on a laptop discrete GPU, ~6 ms on integrated graphics. The pipeline is entirely GPU-bound; main-thread cost is one uniform upload and one `drawArrays` call per stage (~0.2 ms total). Memory: ~12 MB of GPU textures (6 framebuffers × 512² × 4 channels × 4 bytes). Halving the grid to 256² reduces memory to ~3 MB and frame time to ~1 ms.
+**Performance.** The pipeline is entirely GPU-bound; main-thread cost is one uniform upload and one `drawArrays` call per stage. Target frame budget: under 16 ms at 512² with 30 Jacobi iterations on a tier-3 GPU; profile on target hardware to confirm. Memory: ~24 MB of GPU textures (6 framebuffers × 512² × 4 channels × 4 bytes for RGBA32F). Using `HalfFloatType` for the dye pair brings this to ~20 MB. Halving the grid to 256² reduces memory to ~6 MB.
 
 Pause the simulation when off-screen (`IntersectionObserver`) and when the tab is hidden. On mobile, also pause when the device is locked (listen for `visibilitychange`).
 
@@ -103,11 +104,12 @@ Pause the simulation when off-screen (`IntersectionObserver`) and when the tab i
 - **Colour mud.** If dye colours are too similar or diffusion is too high, everything blends to a brownish average. Use perceptually distinct palette colours (Oklch separation ≥ 40 on the hue axis) and keep diffusion near zero; the natural advection blending is enough.
 - **Input lag on mobile.** Touch events on Android can arrive at 60–120 Hz but tilt events at a lower rate. Interpolate tilt between samples to avoid jerky fluid motion.
 - **No WebGL2 float textures.** Extremely rare in 2026 (all major browsers support `EXT_color_buffer_float` with WebGL2), but if absent, fall back to the still. Do not attempt to simulate in 8-bit textures; the precision loss produces artifacts.
-- **Battery drain.** A running fluid simulation on mobile is 2–4× the power draw of a static page. Pause aggressively.
+- **Battery drain.** A running fluid simulation on mobile draws significantly more power than a static page. Pause aggressively.
 
 ## Prompt fragments
 
 When specifying a fluid interaction canvas, include:
+
 - The palette (3–5 colours) and their emotional register (warm ink, cool fog, neon light).
 - Fluid character: viscous and slow (decay 0.995, low force) or thin and splashy (decay 0.97, high force).
 - Idle behaviour: still (no injection) or alive (slow random splats).
@@ -118,7 +120,7 @@ When specifying a fluid interaction canvas, include:
 
 This pattern synthesises principles from published references and independent analysis. No proprietary code, shaders or assets are reproduced.
 
-- **Firsthand (Lusion):** The studio's Communication Arts page names a flip solver for fluid dynamics on the About page, and states that the mobile version uses the accelerometer. The Three.js forum thread (2019) confirms the single-canvas architecture. No fluid shader code is published by Lusion.
-- **Independent (threejsresources.com):** A publicly available guide describes the standard Navier–Stokes ping-pong pipeline (add forces, advect, divergence, pressure solve, subtract gradient) and recommends 20–40 Jacobi iterations.
+- **Firsthand (Lusion / CommArts):** The studio's Communication Arts page states that it uses a flip solver for fluid dynamics on the About page, and that the mobile version uses the accelerometer. These are the studio's own claims; we have not inspected the production code. The Three.js forum thread (2019) confirms the single-canvas architecture. No fluid shader code is published by Lusion.
+- **Independent (threejsresources.com):** A publicly available guide describes the standard Navier–Stokes ping-pong pipeline (add forces, advect, divergence, pressure solve, subtract gradient) and recommends 20–40 Jacobi iterations. License status of this guide was not verified.
 - **Independent (Juejin):** A reconstruction author describes the screen fluid as a texture-trail trick rather than a full solver, which may refer to a simplified version or a different effect.
 - **Inferred:** The ping-pong WebGL2 implementation, tilt input mapping, responsive grid sizing, viscosity tuning, and palette-based dye injection are our own engineering. The pipeline follows the standard Jos Stam "Stable Fluids" (1999) approach, which is a published and widely-implemented algorithm.

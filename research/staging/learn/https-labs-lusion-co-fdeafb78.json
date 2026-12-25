@@ -1,0 +1,44 @@
+{
+  "id": "https-labs-lusion-co-fdeafb78",
+  "ref": "https://labs.lusion.co/",
+  "origin": "url",
+  "license": "unknown",
+  "retrieved": "2026-12-25",
+  "status": "staged",
+  "trust": "untrusted until reviewed",
+  "kind": "source",
+  "hash": "fdeafb78d2127fe9f41ed947ba953b215bcd1419281036b5037af5a15e213bda",
+  "lines": 1,
+  "signals": [],
+  "dependencies": [],
+  "family": null,
+  "classification": {
+    "motion_language": "static"
+  },
+  "nearest": [
+    {
+      "id": "techniques/canvas-2d",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "canvas"
+      ]
+    },
+    {
+      "id": "techniques/webgpu",
+      "type": "technique",
+      "score": 1,
+      "evidence": [
+        "simulation"
+      ]
+    }
+  ],
+  "duplicate": {
+    "status": "new",
+    "of": null,
+    "reason": "related modules exist but none covers this idea"
+  },
+  "compatibility": [],
+  "injection": [],
+  "study_only": true
+}

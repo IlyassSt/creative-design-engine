@@ -1,8 +1,8 @@
 ---
 id: methodologies/experiential-design-engineering
 type: methodology
-title: "Experiential design engineering"
-summary: "Build interactive 3D environments that respond to input and adapt to hardware: state maps, input models, quality tiers, asset pipelines, loading sequences, and fallback paths from WebGPU to a static image."
+title: 'Experiential design engineering'
+summary: 'Build interactive 3D environments that respond to input and adapt to hardware: state maps, input models, quality tiers, asset pipelines, loading sequences, and fallback paths from WebGPU to a static image.'
 tasks: [design, specify, motion, refine, review, learn-technique]
 keywords: [3d experience, immersive, interactive 3d, webgl experience, spatial experience, experiential, real-time 3d, physics, simulation, adaptive quality, progressive loading]
 related: [methodologies/visual-specification-engineering, methodologies/procedural-motion-engineering, methodologies/art-direction, techniques/three-d-scenes, techniques/webgpu, techniques/shader-backgrounds, motion/scroll-choreography, motion/camera-language, motion/reduced-motion, disciplines/accessibility, disciplines/responsive-layout]
@@ -27,11 +27,11 @@ Do not apply this methodology to functional interfaces (settings, dashboards, ch
 
 **1. Map the spatial states.** An experience is not a linear page; the visitor can be in different spatial states (approaching, inside, inspecting, leaving). Draw a state diagram: nodes are states, edges are transitions, each edge names the input that triggers it and the camera move or scene change that accompanies it. For a scroll-driven journey the states are sequential; for an interactive environment they can be a graph.
 
-| State | Camera | Scene content | Enters via | Exits via |
-|---|---|---|---|---|
-| Approach | dolly forward, FOV 40° | exterior, fog, title overlay | page load / scroll start | scroll past 100 vh |
-| Interior | orbit, FOV 30° | room, product centred | scroll past 100 vh | scroll past 300 vh or click detail |
-| Detail | push-in, FOV 20° | product close-up, annotations | click hotspot | Escape or scroll back |
+| State    | Camera                 | Scene content                 | Enters via               | Exits via                          |
+| -------- | ---------------------- | ----------------------------- | ------------------------ | ---------------------------------- |
+| Approach | dolly forward, FOV 40° | exterior, fog, title overlay  | page load / scroll start | scroll past 100 vh                 |
+| Interior | orbit, FOV 30°         | room, product centred         | scroll past 100 vh       | scroll past 300 vh or click detail |
+| Detail   | push-in, FOV 20°       | product close-up, annotations | click hotspot            | Escape or scroll back              |
 
 Every state has: a camera position and FOV (from [[motion/camera-language]]), a list of visible objects, an input binding, a reduced-motion alternative, and an exit path back. Dead-end states (no exit) are bugs.
 
@@ -47,14 +47,14 @@ Document each input as a row in an interaction table (see [[methodologies/visual
 
 **3. Build a quality-tier table.** Not every device can run the experience. Decide in advance what each tier gets, so degradation is designed rather than discovered.
 
-| Tier | Condition | Resolution scale | Shadows | Particles | Post-processing | Fallback |
-|---|---|---|---|---|---|---|
-| 3 (high) | WebGPU or WebGL2 + tier 3 GPU | 1.0 | soft | full count | bloom, SSAO | — |
-| 2 (medium) | WebGL2 + tier 2 GPU | 0.75 | hard | 50% count | bloom only | — |
-| 1 (low) | WebGL2 + tier 1 GPU | 0.5 | none | 25% count | none | — |
-| 0 (fallback) | No WebGL or tier 0 | — | — | — | — | static image + caption |
+| Tier         | Condition                     | Resolution scale | Shadows | Particles  | Post-processing | Fallback               |
+| ------------ | ----------------------------- | ---------------- | ------- | ---------- | --------------- | ---------------------- |
+| 3 (high)     | WebGPU or WebGL2 + tier 3 GPU | 1.0              | soft    | full count | bloom, SSAO     | —                      |
+| 2 (medium)   | WebGL2 + tier 2 GPU           | 0.75             | hard    | 50% count  | bloom only      | —                      |
+| 1 (low)      | WebGL2 + tier 1 GPU           | 0.5              | none    | 25% count  | none            | —                      |
+| 0 (fallback) | No WebGL or tier 0            | —                | —       | —          | —               | static image + caption |
 
-Detection at startup: use a GPU tier library (e.g. `@pmndrs/detect-gpu`, MIT, tier 0–3 by benchmark fps) for the initial tier, then apply a runtime governor. The governor monitors smoothed frame time (exponential moving average, window ~30 frames, ignoring the first 60 frames for shader compilation stalls). If the average exceeds the frame budget (16.7 ms for 60 fps, 33.3 ms for 30 fps) for 2 consecutive seconds, drop one tier. If it stays under 60% of budget for 5 seconds, promote one tier. Never promote above the startup tier (the benchmark is more reliable than a momentary lull). Hysteresis (different thresholds for demotion and promotion) prevents oscillation.
+Detection at startup: use a GPU tier library (e.g. `@pmndrs/detect-gpu`, MIT, tier 0–3 by benchmark fps) for the initial tier, then apply a runtime governor. The governor measures actual work time per frame (the interval between starting the update and finishing the draw call, excluding the vsync wait) as a smoothed average (window ~30 frames, ignoring the first 60 frames for shader compilation stalls). If the average work time exceeds 60% of the frame budget (10 ms at 60 fps, 20 ms at 30 fps) for 2 consecutive seconds, drop one tier. If it stays under 30% of budget for 5 seconds, promote one tier. When detect-gpu's result was a real benchmark (result type `BENCHMARK`), do not promote above the startup tier; when it was a blocklist fallback, the runtime governor is the authority and may promote freely. Hysteresis (different thresholds for demotion and promotion) prevents oscillation.
 
 Tier changes affect: pixel ratio (`renderer.setPixelRatio`), shadow map resolution, particle count, post-processing passes, LOD bias, and texture resolution. Each change is a single function call, not a scattered set of if-statements.
 

@@ -1065,7 +1065,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 3131
+      "tokens": 3343
     },
     {
       "id": "methodologies/procedural-motion-engineering",
@@ -3625,7 +3625,6 @@
       "path": "patterns/fluid-interaction-canvas.md",
       "categories": [
         "immersive-3d",
-        "marketing",
         "portfolio",
         "event-platform",
         "storytelling"
@@ -3667,7 +3666,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 3396,
+      "tokens": 3539,
       "material": [
         "atmospheric"
       ],
@@ -3694,8 +3693,8 @@
       "verification": "synthesized",
       "sources": [
         "docs|commarts.com/project/36283/lusion (studio names flip solver for fluid dynamics on the About page; accelerometer interaction on mobile)|proprietary|2026-12-25",
-        "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|CC-BY|2026-12-25",
-        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|CC-BY-SA|2026-12-25",
+        "docs|threejsresources.com/blog/webgl-fluid-simulation (Navier-Stokes ping-pong pipeline: add forces, advect, divergence, pressure solve 20-40 Jacobi iterations, subtract gradient)|unknown|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25",
         "docs|github.com/pmndrs/detect-gpu README (GPU tier detection, MIT)|MIT|2026-12-25",
         "own|methodologies/experiential-design-engineering (input model, quality tiers, loading sequence)|MIT|2026-12-25"
       ]
@@ -4166,7 +4165,6 @@
       "path": "patterns/physics-particle-sculpture.md",
       "categories": [
         "immersive-3d",
-        "marketing",
         "portfolio",
         "event-platform"
       ],
@@ -4207,7 +4205,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 3884,
+      "tokens": 4015,
       "material": [
         "metal-chrome",
         "atmospheric"
@@ -4239,9 +4237,9 @@
       "sources": [
         "docs|experiments.withgoogle.com/surface-floater (SDF + curl noise physics system surrounding a 3D model, by Edan Kwan / Lusion, 2018)|proprietary|2026-12-25",
         "docs|experiments.withgoogle.com/particle-love (SDF particle physics with real-time metaball rendering, by Edan Kwan)|proprietary|2026-12-25",
-        "docs|commarts.com/project/36283/lusion (studio names flip solver for fluids, ray marching, accelerometer; third version of site)|proprietary|2026-12-25",
-        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, Three.js confirmed, 2019)|CC-BY-SA|2026-12-25",
-        "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25",
+        "docs|commarts.com/project/36283/lusion (studio names flip solver, ray marching, accelerometer)|proprietary|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25",
+        "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps)|MIT|2026-12-25",
         "own|methodologies/experiential-design-engineering (quality tiers, governor, input model)|MIT|2026-12-25"
       ]
     },
@@ -4488,7 +4486,6 @@
       "categories": [
         "immersive-3d",
         "storytelling",
-        "marketing",
         "event-platform"
       ],
       "avoid": [
@@ -4530,7 +4527,7 @@
       ],
       "requires": [],
       "size": null,
-      "tokens": 4440,
+      "tokens": 4601,
       "material": [
         "atmospheric",
         "photographic"
@@ -4563,7 +4560,7 @@
       "sources": [
         "docs|commarts.com/project/36283/lusion (astronaut follows scroll through portals, reverses on scroll-back, breaks glass at the end; accelerometer on mobile)|proprietary|2026-12-25",
         "source|github.com/lusionltd/WebGL-Scroll-Sync/README.md (canvas position:absolute with per-frame scroll offset; padding mitigates clipping; MIT)|MIT|2026-12-25",
-        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, 2019)|CC-BY-SA|2026-12-25",
+        "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, 2019)|unknown|2026-12-25",
         "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25",
         "own|methodologies/experiential-design-engineering (spatial states, quality tiers, loading sequence)|MIT|2026-12-25",
         "own|motion/scroll-choreography (storyboard in vh, scrub vs trigger, pin behaviour)|MIT|2026-12-25",

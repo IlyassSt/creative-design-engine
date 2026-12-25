@@ -2,9 +2,9 @@
 id: patterns/scroll-driven-3d-journey
 type: pattern
 title: Scroll-driven 3D journey
-summary: "Scrolling moves a camera through a continuous 3D environment — approaching, entering, exploring — so the page is a place the visitor travels through, not a stack of sections they read."
+summary: 'Scrolling moves a camera through a continuous 3D environment — approaching, entering, exploring — so the page is a place the visitor travels through, not a stack of sections they read.'
 related: [techniques/three-d-scenes, motion/scroll-choreography, motion/camera-language, motion/reduced-motion, methodologies/experiential-design-engineering, methodologies/procedural-motion-engineering, patterns/pinned-cinematic-stage, patterns/scroll-scrubbed-sequence]
-categories: [immersive-3d, storytelling, marketing, event-platform]
+categories: [immersive-3d, storytelling, event-platform]
 avoid: [dashboard, saas, desktop-app, mobile-app, ai-assistant, corporate, ecommerce]
 intensity: [5, 5]
 keywords: [3d scroll, scroll camera, scroll through scene, spatial scroll, 3d journey, scroll environment, webgl scroll, scroll driven 3d, three.js scroll, camera path scroll]
@@ -16,11 +16,11 @@ a11y_risk: high
 conflicts: [patterns/pinned-cinematic-stage, patterns/scroll-scrubbed-sequence]
 uses: [techniques/three-d-scenes, motion/scroll-choreography, motion/camera-language, motion/reduced-motion, methodologies/experiential-design-engineering]
 stack: [three.js with webgl2 or webgpu renderer, draco gltf, ktx2 textures, lenis or native scroll, detect-gpu for tiering]
-typography: "HTML overlays on solid or frosted panels at waypoints; one headline and one sentence per stop, entering and exiting with the camera, never during fast transitions."
-assets: "A continuous 3D environment in .glb (Draco-compressed), broken into loadable sections. Lightmaps or baked ambient occlusion for indirect light. KTX2 textures. Total budget: 3-8 MB compressed."
-tradeoff: "The most immersive scroll experience: the visitor is inside the design. Expensive to produce, heavy to load, and only right when the story is genuinely spatial."
+typography: 'HTML overlays on solid or frosted panels at waypoints; one headline and one sentence per stop, entering and exiting with the camera, never during fast transitions.'
+assets: 'A continuous 3D environment in .glb (Draco-compressed), broken into loadable sections. Lightmaps or baked ambient occlusion for indirect light. KTX2 textures. Total budget: 3-8 MB compressed.'
+tradeoff: 'The most immersive scroll experience: the visitor is inside the design. Expensive to produce, heavy to load, and only right when the story is genuinely spatial.'
 verification: synthesized
-sources: ["docs|commarts.com/project/36283/lusion (astronaut follows scroll through portals, reverses on scroll-back, breaks glass at the end; accelerometer on mobile)|proprietary|2026-12-25", "source|github.com/lusionltd/WebGL-Scroll-Sync/README.md (canvas position:absolute with per-frame scroll offset; padding mitigates clipping; MIT)|MIT|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, 2019)|CC-BY-SA|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (spatial states, quality tiers, loading sequence)|MIT|2026-12-25", "own|motion/scroll-choreography (storyboard in vh, scrub vs trigger, pin behaviour)|MIT|2026-12-25", "own|motion/camera-language (motivated moves, shot size, focal length, ease)|MIT|2026-12-25"]
+sources: ["docs|commarts.com/project/36283/lusion (astronaut follows scroll through portals, reverses on scroll-back, breaks glass at the end; accelerometer on mobile)|proprietary|2026-12-25", "source|github.com/lusionltd/WebGL-Scroll-Sync/README.md (canvas position:absolute with per-frame scroll offset; padding mitigates clipping; MIT)|MIT|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, 2019)|unknown|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (spatial states, quality tiers, loading sequence)|MIT|2026-12-25", "own|motion/scroll-choreography (storyboard in vh, scrub vs trigger, pin behaviour)|MIT|2026-12-25", "own|motion/camera-language (motivated moves, shot size, focal length, ease)|MIT|2026-12-25"]
 ---
 
 # Scroll-driven 3D journey
@@ -60,26 +60,26 @@ Do not use this pattern to make an ordinary marketing page "look 3D." The enviro
 
 **Quality tiers (from [[methodologies/experiential-design-engineering]]):**
 
-| Tier | Shadows | Textures | Post-processing | Env map |
-|---|---|---|---|---|
-| 3 (high) | Soft shadow map 2048 | Full KTX2 | Bloom, SSAO, fog | 512 cube |
-| 2 (medium) | Hard shadow map 1024 | 50% res | Bloom only | 256 cube |
-| 1 (low) | None | 25% res | None | None |
-| 0 (fallback) | — | — | — | — |
+| Tier         | Shadows              | Textures  | Post-processing  | Env map  |
+| ------------ | -------------------- | --------- | ---------------- | -------- |
+| 3 (high)     | Soft shadow map 2048 | Full KTX2 | Bloom, SSAO, fog | 512 cube |
+| 2 (medium)   | Hard shadow map 1024 | 50% res   | Bloom only       | 256 cube |
+| 1 (low)      | None                 | 25% res   | None             | None     |
+| 0 (fallback) | —                    | —         | —                | —        |
 
 Tier 0: a vertical sequence of still images (one per waypoint, rendered offline) with the same text overlays, laid out as a normal scrolling page. No canvas. This is the full alternative, not an afterthought.
 
 **Key parameters:**
 
-| Parameter | Range | Effect |
-|---|---|---|
-| Path length (vh) | 400–1200 | Shorter = faster journey, less content; longer = slower, more immersive |
-| Waypoint count | 3–6 | Fewer = pacing; more than 6 risks scroll fatigue |
-| Waypoint hold range | 50–150 vh | How long the camera pauses for reading |
-| FOV at approach | 50–60° | Wide, establishing |
-| FOV at detail | 20–30° | Tight, intimate |
-| Fog start distance | 50–200 units | Near fog = mysterious; far fog = panoramic |
-| Camera ease stiffness | 0.03–0.1 | Lower = smoother, laggier; higher = snappier |
+| Parameter             | Range        | Effect                                                                  |
+| --------------------- | ------------ | ----------------------------------------------------------------------- |
+| Path length (vh)      | 400–1200     | Shorter = faster journey, less content; longer = slower, more immersive |
+| Waypoint count        | 3–6          | Fewer = pacing; more than 6 risks scroll fatigue                        |
+| Waypoint hold range   | 50–150 vh    | How long the camera pauses for reading                                  |
+| FOV at approach       | 50–60°       | Wide, establishing                                                      |
+| FOV at detail         | 20–30°       | Tight, intimate                                                         |
+| Fog start distance    | 50–200 units | Near fog = mysterious; far fog = panoramic                              |
+| Camera ease stiffness | 0.03–0.1     | Lower = smoother, laggier; higher = snappier                            |
 
 ## Assets
 
@@ -128,6 +128,7 @@ Scroll-driven rendering should be gated to `requestAnimationFrame`: update the c
 ## Prompt fragments
 
 When specifying a scroll-driven 3D journey, include:
+
 - The story: what does the visitor discover at each waypoint? (not "cool 3D scene", but "approach the building, enter the lobby, see the product on a pedestal, inspect its material, arrive at the CTA")
 - The environment: architectural, natural, abstract? Indoor, outdoor, both?
 - Waypoint count and content per waypoint (headline + one sentence).

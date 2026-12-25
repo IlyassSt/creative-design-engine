@@ -158,14 +158,18 @@ test('atlas: experiential patterns surface for immersive briefs, not for ordinar
     'fluid search should find fluid-interaction-canvas',
   );
 
-  // Ordinary briefs produce no directions with these patterns
-  const saas = proposeArtDirections('SaaS pricing page with feature comparison');
+  // Ordinary briefs: experiential patterns must not lead
   const experientialIds = new Set(experiential.map((p) => p.id));
-  for (const d of saas.directions) {
-    assert.ok(!experientialIds.has(d.lead), `SaaS brief should not lead with ${d.lead}`);
+  // Dashboard brief produces directions but none should be experiential
+  const dash = proposeArtDirections('operations dashboard with realtime metrics');
+  assert.ok(dash.directions.length > 0, 'dashboard brief should produce at least one direction');
+  for (const d of dash.directions) {
+    assert.ok(!experientialIds.has(d.lead), `dashboard brief should not lead with ${d.lead}`);
   }
+  // Banking returns zero directions — also safe
   const banking = proposeArtDirections('banking settings and account management');
-  for (const d of banking.directions) {
-    assert.ok(!experientialIds.has(d.lead), `banking brief should not lead with ${d.lead}`);
-  }
+  assert.ok(
+    banking.directions.every((d) => !experientialIds.has(d.lead)),
+    'banking brief should not lead with experiential patterns',
+  );
 });

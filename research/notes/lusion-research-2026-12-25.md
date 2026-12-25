@@ -7,7 +7,7 @@ Study of Lusion as a creative technology reference for the Experiential Design E
 | Source | Type | Access | Key findings |
 |---|---|---|---|
 | lusion.co | Homepage | Fetched | 12 projects; disciplines: 3D, motion, animation, AR, web3, game design; "scroll to explore" navigation |
-| labs.lusion.co | Labs | DNS failed | Could not resolve; documented as inaccessible |
+| labs.lusion.co | Labs | Fetched (second attempt) | Experiment gallery; staged via creative learn |
 | tympanus.net/codrops/…/lusion-… | Article | Robots.txt refused | Codrops blocked for Claude agents; recorded in staging |
 | commarts.com/project/36283/lusion | Award page | Fetched | Firsthand studio comments: flip solver for fluids, ray marching, ray tracing; accelerometer on mobile; async loading and compression |
 | discourse.threejs.org/t/…/7823 | Forum thread (2019) | Fetched | Confirmed: single background WebGL canvas, HTML for all UI/text; Three.js; no shader code shared |
@@ -31,19 +31,19 @@ Study of Lusion as a creative technology reference for the Experiential Design E
 - **Firsthand (WebGL-Scroll-Sync, 2025):** The MIT repo demonstrates position:absolute canvas with per-frame scroll offset. The README acknowledges the rAF/scroll-thread desync problem and calls the solution "good enough." Mitigations: vertical padding (25% top/bottom in demo) or framebuffer + edge blending.
 
 ### Baked simulations and vertex animation textures
-- **Observed (Three.js forum):** Houdini VAT 3.0 ported to WGSL for WebGPU playback.
-- **Observed (three-vat repo, 404 on main README):** Could not access; exists on GitHub but README path may differ.
-- **Observed (Babylon.js docs):** Built-in VertexAnimationBaker class. Data layout: each texel holds a vertex position (R=X, G=Y, B=Z) at one frame.
-- **Observed (OpenVAT/Blender):** Blender add-on exports VAT; axis mapping note: sample as xzy for Three.js (Y-up vs Z-up).
+- **Search snippet (Three.js forum):** A forum post mentions Houdini VAT 3.0 ported to WGSL for WebGPU playback. We did not read the full post or inspect the code.
+- **Search snippet (three-vat repo):** Repo exists on GitHub but the main README returned 404; we have not inspected the library.
+- **Search snippet (Babylon.js docs):** Babylon.js has a built-in VertexAnimationBaker class. Data layout (from search result): each texel holds a vertex position (R=X, G=Y, B=Z) at one frame. Not verified firsthand.
+- **Search snippet (OpenVAT/Blender):** A Blender add-on exports VAT; axis mapping note (from search): sample as xzy for Three.js (Y-up vs Z-up). Not verified firsthand.
 
 ### Adaptive graphics quality
-- **Observed (detect-gpu README, MIT):** @pmndrs/detect-gpu classifies GPUs into tiers 0–3 by benchmark fps. Tier 0: no WebGL or blocklisted. Benchmark data from gfxbench.com (stopped updating Dec 2025).
+- **Firsthand (detect-gpu README, MIT):** @pmndrs/detect-gpu classifies GPUs into tiers 0–3 by benchmark fps. Tier 0: no WebGL or blocklisted. Benchmark data from gfxbench.com (stopped updating Dec 2025). README fetched and read directly.
 - **Independent (Three.js forum):** Runtime governors should use smoothed frame-time averages, not single-frame spikes. Apple GPUs report as generic "Apple GPU" with coarse data. Compile-time stalls should be filtered.
 - **Inferred:** Recommended stack: startup tier from detect-gpu, then a hysteresis-based runtime governor that scales pixel ratio and LOD.
 
 ### Progressive asset loading
-- **Observed (Needle gltf-progressive):** 56 MB asset → 300 KB initial + 8 MB streamed. Draco for meshes, KTX2/Basis for textures, streaming layer on top.
-- **Observed (Cesium blog):** Draco decoder has one-time WASM setup cost, then faster streaming.
+- **Search snippet (Needle gltf-progressive):** 56 MB asset → 300 KB initial + 8 MB streamed. Draco for meshes, KTX2/Basis for textures, streaming layer on top. Source: web search result, not inspected firsthand.
+- **Search snippet (Cesium blog):** Draco decoder has one-time WASM setup cost, then faster streaming. Source: web search result, not inspected firsthand.
 - **Firsthand (CommArts):** Lusion names "asynchronous loading and data compression" as their performance strategy.
 
 ### Sensor-driven interactions
@@ -90,8 +90,8 @@ Study of Lusion as a creative technology reference for the Experiential Design E
 3. **Scroll-driven 3D journey** — scroll controls a camera path through a 3D environment; scenes transform seamlessly. Covers: real-time 3D storytelling, environmental storytelling, scene transformations.
 
 ### Experiments (2)
-1. Baked simulation playback — Node script pre-computes, vertex shader plays back, scrubbable.
-2. Pointer field with quality governor — hysteresis-based tier scaling, keyboard and static fallbacks.
+1. Baked simulation playback — mass-spring system computed at load time in JavaScript, stored as a VAT, vertex shader plays back, scrubbable.
+2. Pointer field with quality governor — hysteresis-based tier scaling measuring work time, keyboard alternative and static fallback.
 
 ## Evidence classification
 

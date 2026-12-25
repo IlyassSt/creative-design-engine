@@ -4,7 +4,7 @@ type: pattern
 title: Physics-particle sculpture
 summary: "Thousands of GPU-driven particles confined to a signed-distance-field surface form a brand shape that breathes, reacts to the pointer and dissolves on transition, so the geometry itself is the identity."
 related: [techniques/three-d-scenes, techniques/webgpu, techniques/shader-backgrounds, motion/camera-language, motion/reduced-motion, methodologies/experiential-design-engineering, patterns/procedural-material-surface]
-categories: [immersive-3d, marketing, portfolio, event-platform]
+categories: [immersive-3d, portfolio, event-platform]
 avoid: [dashboard, saas, desktop-app, mobile-app, ai-assistant, corporate]
 intensity: [4, 5]
 keywords: [gpu particles, particle system, sdf, signed distance field, curl noise, brand geometry, physics particles, particle sculpture, fbo particles, compute particles]
@@ -20,7 +20,7 @@ typography: "Title and body text sit on a solid or blurred panel outside the par
 assets: "A base mesh (the brand shape) in .glb with normals; the SDF is derived at runtime or baked as a 3D texture. No photographs. Particle sprites are procedural (circles or soft dots)."
 tradeoff: "The most distinctive brand hero on the web: the shape lives and breathes. Expensive to run, inaccessible without a fallback, and easy to do badly (too many particles, too fast, too random)."
 verification: synthesized
-sources: ["docs|experiments.withgoogle.com/surface-floater (SDF + curl noise physics system surrounding a 3D model, by Edan Kwan / Lusion, 2018)|proprietary|2026-12-25", "docs|experiments.withgoogle.com/particle-love (SDF particle physics with real-time metaball rendering, by Edan Kwan)|proprietary|2026-12-25", "docs|commarts.com/project/36283/lusion (studio names flip solver for fluids, ray marching, accelerometer; third version of site)|proprietary|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, Three.js confirmed, 2019)|CC-BY-SA|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps, MIT)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (quality tiers, governor, input model)|MIT|2026-12-25"]
+sources: ["docs|experiments.withgoogle.com/surface-floater (SDF + curl noise physics system surrounding a 3D model, by Edan Kwan / Lusion, 2018)|proprietary|2026-12-25", "docs|experiments.withgoogle.com/particle-love (SDF particle physics with real-time metaball rendering, by Edan Kwan)|proprietary|2026-12-25", "docs|commarts.com/project/36283/lusion (studio names flip solver, ray marching, accelerometer)|proprietary|2026-12-25", "docs|discourse.threejs.org/t/full-on-webgl-studio-website/7823 (single background canvas, HTML UI, Three.js, 2019)|unknown|2026-12-25", "docs|github.com/pmndrs/detect-gpu README (GPU tier 0-3 by benchmark fps)|MIT|2026-12-25", "own|methodologies/experiential-design-engineering (quality tiers, governor, input model)|MIT|2026-12-25"]
 ---
 
 # Physics-particle sculpture
@@ -81,13 +81,16 @@ vec3 curlNoise(vec3 p, float freq, float time) {
   vec3 dy = vec3(0.0, e, 0.0);
   vec3 dz = vec3(0.0, 0.0, e);
   vec3 pf = p * freq + time;
-  float nx = snoise(pf + dy) - snoise(pf - dy)
-           - (snoise(pf + dz) - snoise(pf - dz));
-  float ny = snoise(pf + dz) - snoise(pf - dz)
-           - (snoise(pf + dx) - snoise(pf - dx));
-  float nz = snoise(pf + dx) - snoise(pf - dx)
-           - (snoise(pf + dy) - snoise(pf - dy));
-  return vec3(nx, ny, nz) / (2.0 * e);
+  // Three decorrelated noise fields (offset seeds) prevent planar collapse.
+  vec3 off1 = vec3(31.416, 47.853, 12.679);
+  vec3 off2 = vec3(89.213, 15.647, 63.721);
+  float n1a = snoise(pf + dy + off1) - snoise(pf - dy + off1);
+  float n1b = snoise(pf + dz + off2) - snoise(pf - dz + off2);
+  float n2a = snoise(pf + dz)        - snoise(pf - dz);
+  float n2b = snoise(pf + dx + off1) - snoise(pf - dx + off1);
+  float n3a = snoise(pf + dx + off2) - snoise(pf - dx + off2);
+  float n3b = snoise(pf + dy)        - snoise(pf - dy);
+  return vec3(n1a - n1b, n2a - n2b, n3a - n3b) / (2.0 * e);
 }
 ```
 
@@ -128,7 +131,7 @@ vec3 confinement = -grad * dist * stiffness;
 
 **Accessibility.** The particle canvas is `aria-hidden="true"`. The brand shape's meaning is conveyed by adjacent text (the brand name and tagline in HTML, not inside the canvas). The tier-0 fallback image has descriptive alt text. Focus never enters the canvas; the next focusable element after the hero is the page's primary CTA or navigation. Pointer interaction is decorative and has no informational consequence; nothing is revealed only by hovering.
 
-**Performance.** At tier 3 (WebGPU, 100k particles): ~2 ms compute, ~3 ms render on a laptop discrete GPU at 1080p. At tier 2 (WebGL2, 50k particles): ~4 ms compute (texture ping-pong is slower than storage buffers), ~4 ms render. Total under 8 ms, leaving headroom for the rest of the page. The SDF 3D texture is the largest GPU allocation (~4 MB at 128³ float); particle buffers are ~6 MB at 100k particles × 8 floats × 4 bytes. Main-thread cost is near zero (one uniform upload per frame).
+**Performance.** Target frame budget: under 8 ms at tier 3 on a laptop with a discrete GPU at 1080p, under 12 ms at tier 2. Actual timings depend on the GPU and must be measured, not assumed. The SDF 3D texture is the largest GPU allocation (~8 MB at 128³ R32F, ~1 MB at 64³); particle buffers are ~6 MB at 100k particles × 8 floats × 4 bytes. Use `R16F` for the SDF when half-float precision suffices. Main-thread cost is near zero (one uniform upload per frame). Note: `OES_texture_float_linear` may be absent on mobile GPUs; prefer `R16F` with explicit nearest-neighbour sampling and manual bilinear interpolation in the shader if needed.
 
 Pause the simulation when the section is not visible (`IntersectionObserver`) and when the tab is hidden (`visibilitychange`). Release the WebGL context on route changes in a SPA.
 
@@ -155,6 +158,6 @@ When specifying a physics-particle sculpture, include in the prompt:
 This pattern synthesises principles from multiple sources. No proprietary code, shaders, or assets from any source are reproduced.
 
 - **Firsthand (Lusion / Edan Kwan):** Surface Floater (2018) demonstrated SDF-confined curl-noise particles surrounding a 3D model, published as a Google Experiment. Particle Love demonstrated SDF particle physics with real-time metaball rendering. The studio's Communication Arts page (undated, describes the third version of the studio site) names a flip solver for fluid dynamics and ray marching for 3D scenes. The Three.js forum thread (2019) confirms the single-canvas + HTML architecture.
-- **Firsthand (Lusion open source):** WebGL-Scroll-Sync (MIT, 2025) demonstrates canvas-DOM sync. ORYZO-1 (MIT) is an unrelated satirical project. No production shaders or particle code is published.
+- **Firsthand (Lusion open source):** WebGL-Scroll-Sync (MIT, 2025) demonstrates canvas-DOM sync. ORYZO-1 (MIT) is an unrelated satirical project. Edan Kwan's personal GitHub includes Icicle-Bubbles (MIT), a particle experiment; production Lusion site shaders are not published in the repos reviewed.
 - **Independent:** A Juejin tutorial reconstructs the screen fluid as a texture-trail trick (ping-pong render targets), which may describe a different effect from the About-page fluid. An unaffiliated reconstruction repo (EchoXigua/webgl-motion-lab) studies Lusion effects but states it is unaffiliated and assets are not reusable.
-- **Inferred:** The curl-noise confinement technique, quality-tier governor, and responsive particle-count scaling are our own engineering based on the observed principles. The GLSL pseudocode is original. The SDF computation from a mesh is standard computer graphics (Bridson et al., "Curl-Noise for Procedural Fluid Flow", 2007, public paper).
+- **Inferred:** The curl-noise confinement technique, quality-tier governor, and responsive particle-count scaling are our own engineering based on the observed principles. The GLSL pseudocode is original. Curl noise follows Bridson et al., "Curl-Noise for Procedural Fluid Flow" (2007, public paper). SDF computation from a mesh is a standard computer-graphics technique (voxelise and compute signed distance per cell).

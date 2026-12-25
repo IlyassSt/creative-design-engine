@@ -6,7 +6,7 @@
     <title>Baked simulation — vertex animation texture playback</title>
     <meta
       name="description"
-      content="Demonstrates baked simulation playback: a Node script pre-computes a cloth-like deformation into a VAT (vertex animation texture), and the vertex shader plays it back, scrubbable via a slider."
+      content="Demonstrates baked simulation playback: a mass-spring system is computed at page load and stored as a VAT (vertex animation texture); the vertex shader plays it back, scrubbable via a slider."
     />
     <link rel="icon" href="data:," />
     <style>
@@ -103,7 +103,10 @@
   </head>
   <body>
     <h1>Baked simulation playback</h1>
-    <p>A grid of vertices is deformed by a pre-computed wave simulation, stored as a texture (VAT). The vertex shader reads it by time — no physics runs at display time.</p>
+    <p>
+      A grid of vertices is deformed by a mass-spring simulation computed at load time, stored as a texture (VAT). The vertex shader reads it by time — no physics runs at display
+      time.
+    </p>
     <canvas id="c" width="600" height="600" aria-label="Animated mesh surface deformed by a baked wave simulation"></canvas>
     <div class="controls">
       <label for="time">Time</label>
@@ -122,33 +125,55 @@
         throw new Error('no webgl2');
       }
 
-      // --- Bake a wave simulation into a VAT (done in JS, would be a build step) ---
+      // --- Bake a mass-spring simulation into a VAT ---
       const GRID = 48;
       const FRAMES = 120;
       const vertices = GRID * GRID;
 
       function bakeSimulation() {
         const data = new Float32Array(vertices * FRAMES * 4);
+        const spacing = 2.0 / (GRID - 1);
+        const K = 600;
+        const D = 2.5;
+        const substeps = 4;
+        const dt = 1.0 / 60 / substeps;
+        const driveCycles = 3;
+        const omega = (2 * Math.PI * driveCycles) / FRAMES;
+
+        const py = new Float32Array(vertices);
+        const vy = new Float32Array(vertices);
+        const warmup = FRAMES * 3;
+
+        function step(frame) {
+          for (let iy = 1; iy < GRID - 1; iy++) {
+            for (let ix = 1; ix < GRID - 1; ix++) {
+              const i = iy * GRID + ix;
+              let f = (py[i - 1] + py[i + 1] + py[i - GRID] + py[i + GRID] - 4 * py[i]) * K;
+              const cx = ix / (GRID - 1) - 0.5;
+              const cy = iy / (GRID - 1) - 0.5;
+              const r2 = cx * cx + cy * cy;
+              if (r2 < 0.09) f += Math.exp(-r2 * 30) * Math.sin(frame * omega) * 5;
+              f -= vy[i] * D;
+              vy[i] += f * dt;
+              py[i] += vy[i] * dt;
+            }
+          }
+        }
+
+        for (let f = 0; f < warmup; f++) for (let s = 0; s < substeps; s++) step(f);
+
         for (let f = 0; f < FRAMES; f++) {
-          const t = f / FRAMES;
           for (let iy = 0; iy < GRID; iy++) {
             for (let ix = 0; ix < GRID; ix++) {
-              const idx = (f * vertices + iy * GRID + ix) * 4;
-              const u = ix / (GRID - 1);
-              const v = iy / (GRID - 1);
-              const x = (u - 0.5) * 2;
-              const z = (v - 0.5) * 2;
-              const r = Math.sqrt(x * x + z * z);
-              const wave1 = Math.sin(r * 6 - t * Math.PI * 2 * 3) * 0.15 * Math.exp(-r * 1.2);
-              const wave2 = Math.sin(x * 4 + t * Math.PI * 2 * 2) * 0.08;
-              const wave3 = Math.cos(z * 5 - t * Math.PI * 2 * 1.5) * 0.06;
-              const y = wave1 + wave2 + wave3;
-              data[idx] = x;
-              data[idx + 1] = y;
-              data[idx + 2] = z;
+              const i = iy * GRID + ix;
+              const idx = (f * vertices + i) * 4;
+              data[idx] = (ix / (GRID - 1) - 0.5) * 2;
+              data[idx + 1] = py[i];
+              data[idx + 2] = (iy / (GRID - 1) - 0.5) * 2;
               data[idx + 3] = 1.0;
             }
           }
+          for (let s = 0; s < substeps; s++) step(warmup + f);
         }
         return data;
       }
@@ -226,7 +251,7 @@
           vec3 pR = mix(getPos(right, f0), getPos(right, f1), frac);
           vec3 pU = mix(getPos(up, f0), getPos(up, f1), frac);
           vec3 pD = mix(getPos(down, f0), getPos(down, f1), frac);
-          vNormal = normalize(cross(pR - pL, pD - pU));
+          vNormal = normalize(cross(pD - pU, pR - pL));
           vHeight = pos.y;
 
           gl_Position = uProj * uView * vec4(pos, 1.0);
@@ -382,7 +407,7 @@
           timeSlider.value = currentTime;
         }
 
-        orbitAngle += dt * 0.15;
+        if (!prefersReduced) orbitAngle += dt * 0.15;
         const eye = [Math.sin(orbitAngle) * 2.5, 1.5, Math.cos(orbitAngle) * 2.5];
         gl.uniformMatrix4fv(uView, false, lookAt(eye, [0, 0, 0], [0, 1, 0]));
 
